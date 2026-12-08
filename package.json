@@ -7,8 +7,8 @@
     "node": ">=24"
   },
   "dependencies": {
-    "@fontsource-variable/bricolage-grotesque": "5.3.0",
     "country-flag-emoji-polyfill": "0.1.10",
+    "firacode": "6.2.0",
     "hls.js": "1.7.4",
     "lit-html": "3.3.3",
     "mediabunny": "1.65.0"

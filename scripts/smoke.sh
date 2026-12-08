@@ -30,7 +30,7 @@ h=$(curl -fsSI "$site/?probe=$nonce") || fail "/ doesn't answer"
 got=$(curl -fsS "$site/version.json?probe=$nonce") || fail "/version.json doesn't answer"
 [ "$got" = "$(cat public/version.json)" ] || fail "/version.json is $got, not this build's $(cat public/version.json)"
 header "$h" cache-control | grep -qi 'must-revalidate\|max-age=0\|no-cache' || fail "/ isn't revalidated: $(header "$h" cache-control)"
-curl -fsS -o /dev/null "$site/store/?probe=$nonce" || fail "/store/ doesn't answer"
+curl -fsS -o /dev/null "$site/inquiries/?probe=$nonce" || fail "/inquiries/ doesn't answer"
 code=$(curl -s -o /dev/null -w '%{http_code}' "$site/no-such-page/?probe=$nonce")
 [ "$code" = 404 ] || fail "/no-such-page/ answered $code, not 404"
 code=$(curl -s -o /dev/null -w '%{http_code}' "$site/admin/")

@@ -13,7 +13,7 @@ export function copyLink(title: Element, url: string) {
     button.title = `Copy link: ${url}`;
     button.setAttribute('aria-label', `Copy a link to ${title.textContent!.trim()}`);
     button.innerHTML = `${LINK_ICON}<span class="copy-link-note absolute top-1/2 left-full ml-[.3rem] -translate-y-1/2 whitespace-nowrap rounded-md bg-mesa px-2 py-[.15rem] `
-        + 'text-[.8rem] font-medium font-stretch-100% tracking-[0] text-turq inset-ring inset-ring-ridge empty:hidden" aria-live="polite"></span>';
+        + 'text-[.8rem] font-medium text-turq inset-ring inset-ring-ridge empty:hidden" aria-live="polite"></span>';
     title.append(' ', button);
     const note = button.querySelector('.copy-link-note')!;
     button.addEventListener('click', async () => {

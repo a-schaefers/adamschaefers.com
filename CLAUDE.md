@@ -284,9 +284,10 @@ videos up on 2026-10-14 were remade with it from what was live (each MP4
 28-48% lighter, SSIM 0.96-0.99 against the old one); the old files are in
 `~/media-originals-2026-10-14/` on Adam's machine.
 
-The fonts are npm packages, listed in `site-fonts` in `site.el`: Bricolage
-Grotesque (Fontsource's variable font, latin and latin-ext subsets; the latin
-one is preloaded) and the flag font, which draws flag emoji Windows lacks.
+The fonts are npm packages, listed in `site-fonts` in `site.el`: Fira Code
+(the firacode package's variable font, preloaded; enchant.games' typeface, and
+the colors are enchant.games' too) and the flag font, which draws flag emoji
+Windows lacks.
 The build publishes each under a hashed name in `fonts/` and points `site.css`
 at it, so browsers keep them for good. Nothing loads from Google Fonts. See
 `static/fonts/README.md`.
@@ -298,6 +299,16 @@ has its script in `src/admin-page.ts` and its styles in `src/admin-page.css`
 makes just those (`make build` makes them too); the Workers' tests, tsc and
 wrangler need them, so the deploy makes them before it runs wrangler.
 
+The Store is switched off (owner, 2026-12-07: nothing is for sale, and Backseat
+Driver is MIT now). Its section in index.org is tagged `:noexport:`, which
+`site--views` in `site.el` skips, so the section, its tab (`site--tabs`), its
+pages and its sitemap rows are off the site, and `src/app.ts` gives a view whose
+sections weren't published no address. Its addresses (`/store/`, `/store/*`,
+`/backseat-driver/`) redirect to `/inquiries/` with a 302 (`site-worker/_redirects`),
+so turning it back on isn't blocked by browsers that remember a permanent redirect.
+The license server, its database and Stripe stay up and cost nothing idle, so keys
+already sold keep working. To sell again, remove the tag and those redirects. The
+rest of this paragraph is how it works when it's on.
 The Store (`/store/`, index.org's Store section) sells licenses: real Stripe,
 real money (there is no sandbox). Each product is an
 `<article class="product" id="product-<id>">` with its image

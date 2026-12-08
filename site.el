@@ -93,15 +93,12 @@ and this file), compiled by scripts/build.ts.  Published as site.<hash>.css, fro
 (defconst site-style-out "build/site.hashed.css"
   "`site-style' with its fonts at their hashed names (`site--style').")
 (defconst site-fonts
-  '(("node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2"
-     . "fonts/bricolage-grotesque-latin.woff2")
-    ("node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-ext-standard-normal.woff2"
-     . "fonts/bricolage-grotesque-latin-ext.woff2")
+  '(("node_modules/firacode/distr/woff2/FiraCode-VF.woff2" . "fonts/FiraCode-VF.woff2")
     ("node_modules/country-flag-emoji-polyfill/dist/TwemojiCountryFlags.woff2"
      . "fonts/TwemojiCountryFlags.woff2"))
   "The fonts (FILE . NAME), each from its npm package (static/fonts/README.md): site.css
 names it /NAME, and `site--style' publishes it under a hashed name instead.")
-(defconst site-font-preload "fonts/bricolage-grotesque-latin.woff2"
+(defconst site-font-preload "fonts/FiraCode-VF.woff2"
   "The font every page needs (its NAME in `site-fonts'), fetched along with the page.")
 
 (defconst site-inline-media-rules
@@ -270,7 +267,9 @@ Org's heading ids are random; SEED keeps them the same from build to build."
 ;;; index.org's views
 
 (defun site--views ()
-  "The :view: sections of the current buffer, in order."
+  "The :view: sections of the current buffer, in order: those also tagged
+:noexport: are switched off (the Store, 2026-12-07), and with them their tab
+(`site--tabs'), pages and sitemap rows; removing the tag switches one back on."
   (let (views)
     (org-map-entries
      (lambda ()
@@ -282,7 +281,7 @@ Org's heading ids are random; SEED keeps them the same from build to build."
                  (description . ,(or (org-entry-get nil "DESCRIPTION") ""))
                  (image . ,(or (org-entry-get nil "IMAGE") "")))
                views)))
-     "view")
+     "view-noexport")
     (nreverse views)))
 
 ;;; Collections
@@ -629,11 +628,19 @@ Missing is an error in CI; a local build without the network writes 0."
 address, label and icon (24x24 paths drawn with currentColor; phones show it over
 the label in the bottom bar).  The first is the home page's.  The labels reach
 src/app.ts in #site-data.")
+(defun site--tabs ()
+  "The tabs of `site-tabs' this build shows: a collection's, or a view's when that
+view is published (in `site--sections'; :noexport: switches it off)."
+  (seq-filter (lambda (tab)
+                (or (assq (intern (car tab)) site-collections)
+                    (assoc (car tab) site--sections)))
+              site-tabs))
+
 (defconst site-tab-class
-  (concat "flex items-center border-b-2 border-transparent py-[.4rem] text-[.95rem] font-semibold text-dust no-underline "
+  (concat "flex items-center border-b-2 border-transparent py-[.4rem] text-[.9375rem] font-semibold text-dust no-underline "
           "hover:text-sand aria-[current]:border-sand aria-[current]:text-sand [&>svg]:hidden "
           "phone:flex-1 phone:flex-col phone:gap-[.2rem] phone:border-b-0 phone:py-[.3rem] phone:text-[.75rem] phone:font-medium "
-          "phone:font-stretch-85% phone:whitespace-nowrap phone:aria-[current]:text-turq phone:[&>svg]:block")
+          "phone:whitespace-nowrap phone:aria-[current]:text-turq phone:[&>svg]:block")
   "A tab's classes (Tailwind's utilities, site.css, which reads this file for them):
 plain words at the top on desktop, the open one underlined; on phones, an icon over
 its label in the bottom bar.")
@@ -791,7 +798,7 @@ first for a page that has one.  The classes are Tailwind's (site.css)."
           (mapconcat (pcase-lambda (`(,route ,href ,label ,icon))
                        (format "<a class=\"%s\" href=\"%s\" data-route=\"%s\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">%s</svg><span>%s</span></a>"
                                site-tab-class href route icon label))
-                     site-tabs "")
+                     (site--tabs) "")
           "</div></nav>"))
 
 (defvar site--sections nil
@@ -936,7 +943,7 @@ and the same page at every view's address under build/."
               (site--sections (mapcar (lambda (v) (cons (alist-get 'id v) (site--section-html v))) views))
               (data `((views . ,(vconcat views))
                       (collections . ,collections)
-                      (tabs . ,(mapcar (lambda (tab) (cons (intern (car tab)) (nth 2 tab))) site-tabs))
+                      (tabs . ,(mapcar (lambda (tab) (cons (intern (car tab)) (nth 2 tab))) (site--tabs)))
                       (feed . ,site-feed)
                       (hlsjs . ,(concat "/" (site--asset site-hls-script "js/hls.js")))))
               (style (site--style))
