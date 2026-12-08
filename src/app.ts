@@ -4,7 +4,8 @@
 // page. Each view has its own address, where site.el writes the same page with that
 // view's link preview (and the view itself drawn, so it shows before this script runs),
 // so the address bar always holds a link that shares as the view on screen:
-//   / (Projects)  /store/  /store/backseat-driver/ (the store at that product)
+//   / (Projects)  /store/  /store/backseat-driver/ (the store at that product; the Store
+//   is switched off since 2026-12-07, below, and its addresses redirect to /inquiries/)
 //   /inquiries/  /sitemap/
 //   /privacy-policy/  /terms-of-service/ (linked from the footer)
 //   /blog/  /blog/2/  /blog/<entry slug>/, and the same under /off-the-clock/
@@ -67,15 +68,18 @@ const SHOWS: Omit<View, 'label'>[] = [
     { route: 'store', sections: ['store'] },
     { route: 'inquiries', sections: ['inquiries'] },
 ];
-const TABS: View[] = SHOWS.map(t => ({ ...t, label: data.tabs[t.route] }));
+// A view whose sections this build didn't publish is switched off: no tab, no address, no
+// sitemap row (index.org's :noexport: on its section; the Store's since 2026-12-07).
+const published = (v: Omit<View, 'label'>) => !v.sections || v.sections.every(id => id in sections);
+const TABS: View[] = SHOWS.filter(published).map(t => ({ ...t, label: data.tabs[t.route] }));
 // Views that aren't in the menu; while one is open, the tab it hangs off is highlighted. A
 // product's route shows the store at that product (its <article id="product-<route>">), at
 // /store/<route>/; its old /<route>/ still leads there.
-const PAGES: View[] = [
+const PAGES: View[] = ([
     { route: 'backseat-driver', label: 'Backseat Driver commercial license', sections: ['store'], under: 'store', product: true },
     { route: 'privacy-policy', label: 'Privacy policy', sections: ['privacy-policy'] },
     { route: 'terms-of-service', label: 'Terms of service', sections: ['terms-of-service'] },
-];
+] as View[]).filter(published);
 const DEFAULT = 'quest-log';
 const RSS_ICON = '<path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.2"/>';
 
@@ -151,7 +155,7 @@ const icon = (paths: string) => unsafeHTML(`<svg viewBox="0 0 24 24" width="24" 
 const TITLE_LINK = 'text-sand no-underline hover:text-turq';
 const NOTE_CARD = 'mt-6 rounded-2xl bg-mesa px-7 py-6 text-dust inset-ring inset-ring-ridge';
 const PAGER_LINK = 'whitespace-nowrap rounded-full bg-mesa px-[1.2rem] py-[.6rem] font-semibold text-sand no-underline inset-ring inset-ring-ridge hover:text-turq hover:inset-ring-turq';
-const POST_LINK = 'block rounded-xl bg-mesa px-5 py-4 leading-[1.35] font-semibold text-sand no-underline inset-ring inset-ring-ridge hover:text-turq hover:inset-ring-turq';
+const POST_LINK = 'block rounded-xl bg-mesa px-5 py-4 leading-[1.5] font-semibold text-sand no-underline inset-ring inset-ring-ridge hover:text-turq hover:inset-ring-turq';
 const POST_LINK_LABEL = 'mb-1 block text-[.85rem] font-medium text-dust';
 
 // An index.org section, wrapped the way Org exports it so index.org's styles apply.
@@ -209,18 +213,18 @@ function linkHeadings(root: ParentNode) {
 // A listing entry: a post's excerpt (and its featured picture, small), or a travelog's video
 // and caption.
 const entry = (route: string, e: Entry) => e.video ? html`
-    <li class="travelog [&_p]:m-0 [&_p]:text-[.9rem] [&_p]:text-dust">
+    <li class="travelog [&_p]:m-0 [&_p]:text-[.85rem] [&_p]:text-dust">
         ${video(e)}
         ${dated(e, 'mt-[.6rem] block text-[.85rem]')}
-        <h3 class="mx-0 mt-[.1rem] mb-[.35rem] text-[1.15rem] leading-[1.2] font-[750] font-stretch-85%"><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h3>
+        <h3 class="mx-0 mt-[.1rem] mb-[.35rem] text-[.9375rem] leading-[1.5] font-semibold"><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h3>
         ${unsafeHTML(e.excerpt)}
     </li>` : html`
     <li class="entry flow-root border-t border-t-ridge py-7 [&_p]:m-0 [&_p]:mb-3 [&_p]:text-bone">
         ${thumb(e) ? html`<a class="float-right mb-2 ml-6 w-32 narrow:w-24" href=${address(route, e.slug)} tabindex="-1" aria-hidden="true"><img class="block aspect-[4/5] w-full bg-mesa object-cover" src=${thumb(e)} alt="" loading="lazy"></a>` : nothing}
-        ${dated(e, 'text-[.9rem]')}
-        <h3 class="mx-0 mt-1 mb-[.6rem] text-[1.45rem] leading-[1.2] font-[750] font-stretch-85% tracking-[-.01em]"><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h3>
+        ${dated(e, 'text-[.85rem]')}
+        <h3 class="mx-0 mt-1 mb-[.6rem] text-[.9375rem] leading-[1.5] font-semibold"><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h3>
         ${unsafeHTML(e.excerpt)}
-        <a class="text-[.95rem] font-semibold" href=${address(route, e.slug)}>Read post →</a>
+        <a class="text-[.9375rem] font-semibold" href=${address(route, e.slug)}>Read post →</a>
     </li>`;
 
 // A page of a listing's entries (or its drafts).
@@ -235,23 +239,23 @@ function listing(route: string, c: Collection, page: number) {
     <div class="outline-2 blog">
         <h2>${c.title}</h2>
         ${unsafeHTML(c.intro)}
-        <p class="m-0"><a class="inline-flex items-center gap-[.4rem] text-[.9rem] font-semibold text-dust no-underline hover:text-turq [&>svg]:size-4" href=${data.feed}>${icon(RSS_ICON)}RSS feed</a></p>
+        <p class="m-0"><a class="inline-flex items-center gap-[.4rem] text-[.85rem] font-semibold text-dust no-underline hover:text-turq [&>svg]:size-4" href=${data.feed}>${icon(RSS_ICON)}RSS feed</a></p>
         ${page === 1 && c.drafts?.length ? html`
         <section class="drafts mt-8" aria-label="Drafts">
-            <h3 class="m-0 text-[1.1rem] font-[750] text-chile">Drafts</h3>
-            <p class="m-0 mt-1 text-[.9rem] text-dust">Only a local build shows these. The site never has them.</p>
+            <h3 class="m-0 text-[.9375rem] font-semibold text-chile">Drafts</h3>
+            <p class="m-0 mt-1 text-[.85rem] text-dust">Only a local build shows these. The site never has them.</p>
             ${entries(route, c.drafts)}
         </section>` : nothing}
         ${shown.length
             ? entries(route, shown)
             : html`<div class=${NOTE_CARD}>
-                <p class="m-0 text-[1.35rem] font-[750] font-stretch-85% text-sand">Nothing here yet.</p>
+                <p class="m-0 text-[.9375rem] font-semibold text-sand">Nothing here yet.</p>
                 <p class="m-0">Watch this space. The RSS feed will tell you when the first post lands.</p>
               </div>`}
         ${pages > 1 ? html`
         <nav class="pager mt-2 grid grid-cols-[1fr_auto_1fr] items-center gap-4 border-t border-t-ridge pt-6 [&>:last-child]:justify-self-end" aria-label="Pages">
             ${page > 1 ? html`<a class=${PAGER_LINK} href=${pageHref(route, page - 1)} rel="prev">← Newer</a>` : html`<span></span>`}
-            <span class="text-[.9rem] text-dust tabular-nums">Page ${page} of ${pages}</span>
+            <span class="text-[.85rem] text-dust tabular-nums">Page ${page} of ${pages}</span>
             ${page < pages ? html`<a class=${PAGER_LINK} href=${pageHref(route, page + 1)} rel="next">Older →</a>` : html`<span></span>`}
         </nav>` : nothing}
     </div>`;
@@ -264,8 +268,8 @@ function single(route: string, label: string, c: Collection, i: number, draft?: 
     return html`
     <article class="outline-2 post flow-root">
         <header class="mb-10">
-            <a class="mb-5 inline-block text-[.9rem] font-semibold text-dust no-underline hover:text-turq" href=${pageHref(route, draft ? 1 : Math.floor(i / c.perPage) + 1)}>← ${label}</a>
-            <h2 class="mx-0 mt-0 mb-[.9rem] text-[clamp(2rem,4.6vw,3rem)] leading-[1.02] font-extrabold font-stretch-75% tracking-[-.02em]">${e.title}</h2>
+            <a class="mb-5 inline-block text-[.85rem] font-semibold text-dust no-underline hover:text-turq" href=${pageHref(route, draft ? 1 : Math.floor(i / c.perPage) + 1)}>← ${label}</a>
+            <h2 class="mx-0 mt-0 mb-[.9rem] text-[.9375rem] leading-[1.5] font-semibold">${e.title}</h2>
             ${dated(e, 'block')}
         </header>
         ${e.video ? video(e, 'mb-6') : nothing}
@@ -307,7 +311,7 @@ function notFound(path: string) {
     <div class="outline-2 not-found">
         <h2>Page not found</h2>
         <div class=${NOTE_CARD}>
-            <p class="m-0 mb-2 text-[1.35rem] font-[750] font-stretch-85% text-sand">Nothing lives at <code>${decode(path)}</code>.</p>
+            <p class="m-0 mb-2 text-[.9375rem] font-semibold text-sand">Nothing lives at <code>${decode(path)}</code>.</p>
             <p class="m-0">The link may be mistyped, or the page may have moved. Try ${near
                 ? html`<a href=${address(near.route)}>${near.label}</a>, `
                 : nothing}the <a href="/">home page</a> or the <a href="/sitemap/">sitemap</a>.</p>

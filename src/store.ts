@@ -27,15 +27,15 @@ const CARD = 'rounded-2xl bg-mesa px-7 py-6 inset-ring inset-ring-ridge';
 const ROW = 'flex flex-wrap gap-3';
 const FIELD = 'box-border rounded-[10px] border border-ridge bg-sky px-[.85rem] py-[.6rem] text-sand '
     + 'focus-visible:border-transparent focus-visible:outline-[2px] focus-visible:outline-offset-1 focus-visible:outline-turq';
-const BUTTON = 'cursor-pointer rounded-full border-0 bg-turq px-[1.6rem] py-[.7rem] font-bold text-sky hover:bg-surf';
+const BUTTON = 'cursor-pointer rounded-full border-0 bg-turq px-[1.6rem] py-[.7rem] font-semibold text-sky hover:bg-surf';
 const DISABLED = 'disabled:cursor-not-allowed disabled:opacity-50';
-const TOTAL = 'text-[1.1rem]';
-const NOTE = 'text-[.9rem] text-dust';
+const TOTAL = 'text-[.9375rem]';
+const NOTE = 'text-[.85rem] text-dust';
 const STATUS = 'text-sand empty:hidden';
 const ANSWER = 'm-0 mb-[.6rem]';
-const SAVE = 'ml-[.4rem] whitespace-nowrap rounded-full bg-turq px-[.55rem] py-[.1rem] text-[.8rem] font-bold text-sky';
-const HINT = 'mt-1 block text-[.9rem] text-dust';
-const OPENER = 'cursor-pointer border-0 bg-transparent p-0 text-[.95rem] text-dust underline decoration-dust/40 decoration-1 underline-offset-3 '
+const SAVE = 'ml-[.4rem] whitespace-nowrap rounded-full bg-turq px-[.55rem] py-[.1rem] text-[.8rem] font-semibold text-sky';
+const HINT = 'mt-1 block text-[.85rem] text-dust';
+const OPENER = 'cursor-pointer border-0 bg-transparent p-0 text-[.9375rem] text-dust underline decoration-dust/40 decoration-1 underline-offset-3 '
     + 'hover:text-turq focus-visible:text-turq';
 
 // A product's prices, from its mount's data-* attributes.
@@ -135,9 +135,9 @@ function mountBuy(mount: HTMLElement) {
     const p = pricing(mount);
     mount.innerHTML = `
 <form class="buy-card mt-7 ${CARD}" novalidate>
-  <label class="mb-[.35rem] block text-[.9rem] text-dust" for="buy-seats-${p.product}">Seats</label>
+  <label class="mb-[.35rem] block text-[.85rem] text-dust" for="buy-seats-${p.product}">Seats</label>
   <div class="buy-row ${ROW}">
-    <input class="${FIELD} w-28 text-[1.1rem]" id="buy-seats-${p.product}" type="number" inputmode="numeric" min="1" max="${MAX_SEATS}" step="1" value="1" required>
+    <input class="${FIELD} w-28 text-[.9375rem]" id="buy-seats-${p.product}" type="number" inputmode="numeric" min="1" max="${MAX_SEATS}" step="1" value="1" required>
     <button class="${BUTTON} ${DISABLED}" type="submit">Buy with Stripe</button>
   </div>
   <p class="buy-total m-0 mt-4 ${TOTAL}" aria-live="polite"></p>
@@ -179,8 +179,8 @@ function mountKey(mount: HTMLElement) {
     mount.innerHTML = `
 <button type="button" class="key-open mt-[1.1rem] ${OPENER}" aria-expanded="false" aria-controls="key-card-${p.product}">${title}</button>
 <form class="key-card mt-4 ${CARD} motion-safe:[&.is-opening]:origin-top-left motion-safe:[&.is-opening]:animate-card-pop" id="key-card-${p.product}" novalidate hidden>
-  <h4 class="key-title m-0 mb-[.4rem] text-[1.15rem] font-[750] font-stretch-85% text-sand">${title}</h4>
-  <label class="mb-3 block text-[.9rem] text-dust" for="key-${p.product}">Growing team? Paste your license key, pick how many more seats, and pay for just those. ${money(p.price)} a seat, 25% off every seat once your license has ${p.volumeSeats} or more. You get one new key covering them all.</label>
+  <h4 class="key-title m-0 mb-[.4rem] text-[.9375rem] font-semibold text-sand">${title}</h4>
+  <label class="mb-3 block text-[.85rem] text-dust" for="key-${p.product}">Growing team? Paste your license key, pick how many more seats, and pay for just those. ${money(p.price)} a seat, 25% off every seat once your license has ${p.volumeSeats} or more. You get one new key covering them all.</label>
   <textarea class="${FIELD} w-full resize-y break-all font-mono text-[.85rem] leading-[1.5]" id="key-${p.product}" rows="3" spellcheck="false" autocomplete="off" placeholder="Paste your license key"></textarea>
   <div class="key-result mt-4 empty:hidden" aria-live="polite"></div>
 </form>`;
@@ -216,7 +216,7 @@ function mountKey(mount: HTMLElement) {
         if (!info.isNewest) html += `<p class="key-note ${ANSWER} ${NOTE}">This is an older key. Your newest key covers ${plural(info.seats)}; both keep working.</p>`;
         html += `
 <div class="buy-row mt-3 ${ROW}">
-  <input class="${FIELD} w-28 text-[1.1rem]" type="number" inputmode="numeric" min="1" max="${MAX_SEATS - info.seats}" step="1" value="1" aria-label="Seats to add">
+  <input class="${FIELD} w-28 text-[.9375rem]" type="number" inputmode="numeric" min="1" max="${MAX_SEATS - info.seats}" step="1" value="1" aria-label="Seats to add">
   <button class="${BUTTON} ${DISABLED}" type="button">Add seats with Stripe</button>
 </div>
 <p class="buy-total ${ANSWER} ${TOTAL}"></p>
@@ -268,11 +268,11 @@ function mountRecover(mount: HTMLElement) {
 <div class="recover-card mt-10 border-t border-t-ridge pt-7">
   <button type="button" class="recover-open ${OPENER}" aria-expanded="false">Lost your license key?</button>
   <div class="recover-body" hidden>
-  <h3 class="m-0 mb-[.4rem] text-[1.15rem] font-[750] font-stretch-85%">Lost your key?</h3>
+  <h3 class="m-0 mb-[.4rem] text-[.9375rem] font-semibold">Lost your key?</h3>
   <form novalidate>
     <p class="m-0 mb-3 text-dust">Enter the email you bought with, and we'll email it every license key on file for it, for every product.</p>
     <div class="buy-row ${ROW}">
-      <input class="${FIELD} w-72 max-w-full text-[1.1rem]" type="email" autocomplete="email" placeholder="you@company.com" aria-label="Email" required>
+      <input class="${FIELD} w-72 max-w-full text-[.9375rem]" type="email" autocomplete="email" placeholder="you@company.com" aria-label="Email" required>
       <button class="${BUTTON} ${DISABLED}" type="submit">Email my keys</button>
     </div>
     <div class="cf-turnstile mt-[.9rem]"></div>
@@ -283,11 +283,11 @@ function mountRecover(mount: HTMLElement) {
     <div>
       <p class="${SENT_TITLE}">Sent. Check your inbox.</p>
       <p class="${SENT_NOTE}"></p>
-      <p class="recover-again m-0 mt-3 flex items-center gap-4 text-[.9rem] text-dust"><button class="cursor-pointer rounded-full border-0 bg-transparent px-4 py-[.45rem] font-semibold text-sand inset-ring inset-ring-ridge enabled:hover:text-turq enabled:hover:inset-ring-turq disabled:cursor-default disabled:text-dust disabled:tabular-nums" type="button" disabled></button> <a href="/inquiries/">Contact form</a></p>
+      <p class="recover-again m-0 mt-3 flex items-center gap-4 text-[.85rem] text-dust"><button class="cursor-pointer rounded-full border-0 bg-transparent px-4 py-[.45rem] font-semibold text-sand inset-ring inset-ring-ridge enabled:hover:text-turq enabled:hover:inset-ring-turq disabled:cursor-default disabled:text-dust disabled:tabular-nums" type="button" disabled></button> <a href="/inquiries/">Contact form</a></p>
     </div>
   </div>
   </div>
-  <p class="store-help m-0 mt-[.9rem] text-[.95rem] text-dust [.recover-body:not([hidden])+&]:mt-6">Questions, or trouble with a purchase or a key? <a href="/inquiries/">Get in touch</a>. I read every message myself.</p>
+  <p class="store-help m-0 mt-[.9rem] text-[.9375rem] text-dust [.recover-body:not([hidden])+&]:mt-6">Questions, or trouble with a purchase or a key? <a href="/inquiries/">Get in touch</a>. I read every message myself.</p>
 </div>`;
     const form = mount.querySelector('form')!;
     const input = form.querySelector('input')!;
@@ -396,7 +396,7 @@ export function mountStore(root: ParentNode) {
 }
 
 // The key page's lines: the lead, and the card's facts (each a term over its value).
-const LEAD = 'license-lead text-[1.1rem]';
+const LEAD = 'license-lead text-[.9375rem]';
 const TERM = 'text-[.85rem] text-dust';
 const VALUE = 'm-0 font-semibold wrap-anywhere';
 
@@ -417,7 +417,7 @@ function keyCard(l: License) {
   <pre class="license-key m-0 whitespace-pre-wrap break-all rounded-[10px] bg-sky px-[1.1rem] py-4 font-mono text-[.85rem] leading-[1.5] select-all inset-ring inset-ring-ridge">${esc(l.key)}</pre>
   <div class="license-actions mt-4 flex gap-3">
     <button class="${BUTTON}" type="button" data-do="copy">Copy key</button>
-    <button class="cursor-pointer rounded-full border-0 bg-transparent px-[1.6rem] py-[.7rem] font-bold text-sand inset-ring inset-ring-ridge hover:text-turq hover:inset-ring-turq" type="button" data-do="print">Print</button>
+    <button class="cursor-pointer rounded-full border-0 bg-transparent px-[1.6rem] py-[.7rem] font-semibold text-sand inset-ring inset-ring-ridge hover:text-turq hover:inset-ring-turq" type="button" data-do="print">Print</button>
   </div>
 </div>
 <p>We've also emailed it to <b>${esc(l.email)}</b> from licenses@adamschaefers.com. Please don't reply to that email: nobody reads that address. If anything's wrong or you have a question, <a href="/inquiries/">use the contact form</a>.</p>

@@ -23,3 +23,11 @@
 /blog/2026-10-30-embracing-the-dark-side-part-2/ /blog/2026-11-06-machines-of-borrowed-grace/#aristotle 301
 /blog/2026-10-30-whatever-made-the-body /blog/2026-11-06-machines-of-borrowed-grace/#evolution 301
 /blog/2026-10-30-whatever-made-the-body/ /blog/2026-11-06-machines-of-borrowed-grace/#evolution 301
+# The Store is switched off (2026-12-07; content/index.org says how to switch it back on).
+# Its addresses, in Backseat Driver's docs and in its installed copies, lead to the contact
+# page. 302, not 301: browsers keep a 301 for good, and the store may open again.
+/store /inquiries/ 302
+/store/ /inquiries/ 302
+/store/* /inquiries/ 302
+/backseat-driver /inquiries/ 302
+/backseat-driver/ /inquiries/ 302

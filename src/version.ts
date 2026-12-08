@@ -36,7 +36,7 @@ function offer(build: string) {
     try { if (sessionStorage.getItem('version-later') === build) return; } catch { /* private mode */ }
     if (bar || typing()) return;   // offered again at the next check
     bar = document.createElement('div');
-    bar.className = 'fixed right-4 bottom-4 z-50 flex items-center gap-3 rounded-lg bg-mesa px-4 py-2.5 text-[.9rem] text-sand shadow-lg ring-1 ring-ridge phone:left-4 phone:bottom-[calc(5rem+env(safe-area-inset-bottom))]';
+    bar.className = 'fixed right-4 bottom-4 z-50 flex items-center gap-3 rounded-lg bg-mesa px-4 py-2.5 text-[.85rem] text-sand shadow-lg ring-1 ring-ridge phone:left-4 phone:bottom-[calc(5rem+env(safe-area-inset-bottom))]';
     bar.setAttribute('role', 'status');
     const msg = document.createElement('span');
     msg.textContent = 'A new version of the site is ready.';

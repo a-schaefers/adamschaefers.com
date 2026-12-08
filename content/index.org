@@ -92,7 +92,7 @@
   - *[[https://merecatholicity.com][merecatholicity.com]]* ([[https://github.com/merecatholicity/merecatholicity.com][Git]]): my eclectic ecumenical project. It includes a self-published book, /Mere Catholicity/ (public domain, typeset in LaTeX for PDF, paperback and Logos), a library of the Fathers, councils and classics re-typeset from public-domain sources, and *merecat* 🐈, an AI research librarian that answers from the library with citations. I built it serverless: a PureScript, lit-js and Tailwind front end over a custom headless API backend on Cloudflare Workers, with D1 (SQLite), R2 (S3-compatible storage) and Durable Objects for real-time chat. A GitHub Actions CI/CD system ships both the application and its Terraform infrastructure, with approval gates before production, staged rollouts and nightly tests against production. For the community side I borrowed the best bits of the old internet: 4chan-style auth, Snapchat-style DMs, Signal-style end-to-end encryption, and Facebook-style profiles and walls.
   - *[[https://stasislinux.org][stasislinux.org]]* ([[https://codeberg.org/sta_sis/stasis][Git]]): my own Linux distro, the natural follow-through of my years as a package maintainer on KISS Linux with Dylan Araps.
   - *[[https://github.com/a-schaefers/claudes-workbench][claudes-workbench]]*: Claude leading the local coding models on my own GPU. Claude plans the project, breaks it into tasks small enough for a local model, hands each one to an agent in OpenCode, and reviews every diff before it lands. Frontier judgment, local horsepower.
-  - *[[https://github.com/a-schaefers/backseat-driver][backseat-driver]]*: my tutor for keeping AI-era programmers' fundamentals sharp. Free for personal use; @@html:<a href="/store/backseat-driver/">commercial licenses in the store</a>@@ for businesses.
+  - *[[https://github.com/a-schaefers/backseat-driver][backseat-driver]]*: my tutor for keeping AI-era programmers' fundamentals sharp. Free and open source under the [[https://github.com/a-schaefers/backseat-driver/blob/main/LICENSE][MIT license]].
   - *[[https://github.com/a-schaefers/.emacs.d][.emacs.d]]*: my Emacs config. It starts in about 0.2s, with everything deferred through use-package. It prefers built-ins (eglot, flymake), runs on vertico/corfu/tree-sitter, and binds the same SLIME-style keys in every language.
 - *2020 – 2025 · ☁️ DevOps @ Upgrade, Inc. · Immaculata Studios, LLC · Skvare, LLC* \\
   Herded Kubernetes, Terraform (5k+ lines of homegrown modules), AWS, CI/CD pipelines, monitoring, and a Postfix server that sent a million emails a month without landing in spam. Rode the industry's evolution from LAMP-stack monoliths to IaC-driven cloud microservices, right up to the arrival of AI automation, which is when I turned to solo gamedev.
@@ -115,10 +115,16 @@ My secondary GitHub, [[https://github.com/el-sloppo][@el-sloppo]], is where I pu
 
 -----
 
-** 🛒 Store :view:
+** 🛒 Store :view:noexport:
 :PROPERTIES:
 :CUSTOM_ID: store
 :END:
+
+# Switched off 2026-12-07: nothing is for sale. :noexport: keeps this section, its
+# tab, its pages and its sitemap rows off the site (site--views in site.el); its old
+# addresses redirect to /inquiries/ (site-worker/_redirects). The license server and
+# Stripe stay as they are, so keys already sold keep working. To sell again, remove
+# :noexport: here and those redirects.
 
 Things I make and sell. Payment is through Stripe; keys arrive the moment you've paid, and by email.
 
@@ -161,7 +167,7 @@ If a business uses Backseat Driver or has its people use it, training included, 
 ** ✉️ Inquiries :view:
 :PROPERTIES:
 :CUSTOM_ID: inquiries
-:DESCRIPTION: Get in touch with Adam Schaefers: work, licenses, or just to say hi.
+:DESCRIPTION: Get in touch with Adam Schaefers: work, or just to say hi.
 :END:
 
 #+BEGIN_EXPORT html
@@ -173,11 +179,11 @@ If a business uses Backseat Driver or has its people use it, training included, 
 :CUSTOM_ID: privacy-policy
 :END:
 
-This site has no ads, analytics or tracking cookies. I collect only what you give me: your name, email address and message when you use the contact form, and when you buy a license, the licensee's name, your email address, the seats and the purchase record, plus an anonymous ID for each install that checks in, used only to count seats. I use it to answer you and to deliver, manage and refund licenses, and I never sell or rent it. It's disclosed only to the services that run the site, each sent over an encrypted connection only what it needs to do its job: Stripe takes payments (I never see your card), Cloudflare hosts the site and its videos (and, like any web host, may log your IP address) and runs the contact form, license server, its database and the bot check, Resend sends license emails, iCloud Mail receives contact messages, and YouTube sees videos you choose to play. Otherwise I disclose it only when the law requires. Everything travels over HTTPS and is stored with those providers in access-controlled accounts, and the site's admin pages sit behind Cloudflare Access; the contact form keeps an unsent draft only in your own browser. To see, correct or delete your information, @@html:<a href="/inquiries/">get in touch</a>@@. /Last updated October 11, 2026./
+This site has no ads, analytics or tracking cookies. I collect only what you give me: your name, email address and message when you use the contact form, and if you bought a license while I sold them, the licensee's name, your email address, the seats and the purchase record, plus an anonymous ID for each install that checks in with one, used only to count seats. I use it to answer you and to manage and refund those licenses, and I never sell or rent it. It's disclosed only to the services that run the site, each sent over an encrypted connection only what it needs to do its job: Stripe took payments (I never saw your card), Cloudflare hosts the site and its videos (and, like any web host, may log your IP address) and runs the contact form, license server, its database and the bot check, Resend sends license emails, iCloud Mail receives contact messages, and YouTube sees videos you choose to play. Otherwise I disclose it only when the law requires. Everything travels over HTTPS and is stored with those providers in access-controlled accounts, and the site's admin pages sit behind Cloudflare Access; the contact form keeps an unsent draft only in your own browser. To see, correct or delete your information, @@html:<a href="/inquiries/">get in touch</a>@@. /Last updated December 7, 2026./
 
 ** Terms of service :view:
 :PROPERTIES:
 :CUSTOM_ID: terms-of-service
 :END:
 
-By using this site you agree to these terms. Everything here, including text, code, images, video and software, is © Adam Schaefers, all rights reserved, unless it says otherwise; open-source projects carry their own licenses, and each license sold in the store is governed by its own terms, linked from its product there (for Backseat Driver, [[https://github.com/a-schaefers/backseat-driver/blob/main/COMMERCIAL-LICENSE.md][its commercial license]]). The site, its content and anything sold here are provided "as is" and "as available", without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose and non-infringement. To the fullest extent the law allows, I'm not liable for any indirect, incidental, special, consequential or punitive damages, and my total liability for any claim is limited to what you paid me in the twelve months before it. Sales are final unless I choose to refund or the law requires it, and a refunded license is revoked. Don't misuse the site: no attacking or overloading it, abusing the contact form or license server, or sharing license keys beyond their seats; you'll indemnify me against claims arising from your misuse or breach of these terms. I may change, suspend or end the site, any product or these terms at any time and refuse service to anyone, and using the site after a change means you accept it. These terms are governed by the laws of New Mexico and the United States, with any dispute heard in the state or federal courts located in New Mexico. /Last updated October 10, 2026./
+By using this site you agree to these terms. Everything here, including text, code, images, video and software, is © Adam Schaefers, all rights reserved, unless it says otherwise; open-source projects carry their own licenses (Backseat Driver's is MIT), and a license sold here before is governed by the terms it was sold under. The site, its content and anything sold here are provided "as is" and "as available", without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose and non-infringement. To the fullest extent the law allows, I'm not liable for any indirect, incidental, special, consequential or punitive damages, and my total liability for any claim is limited to what you paid me in the twelve months before it. Sales are final unless I choose to refund or the law requires it, and a refunded license is revoked. Don't misuse the site: no attacking or overloading it, abusing the contact form or license server, or sharing license keys beyond their seats; you'll indemnify me against claims arising from your misuse or breach of these terms. I may change, suspend or end the site, any product or these terms at any time and refuse service to anyone, and using the site after a change means you accept it. These terms are governed by the laws of New Mexico and the United States, with any dispute heard in the state or federal courts located in New Mexico. /Last updated December 7, 2026./

@@ -31,36 +31,36 @@
 @custom-variant tall (@media (min-height: 56rem));
 
 @theme {
-  /* New Mexico at dusk: night sky, mesa, ridge, sand, dust, turquoise, chile. */
+  /* enchant.games' colors (../enchant.games, css/style.css). The names are the roles the
+     markup already uses: sky the page, mesa a raised surface, ridge a hairline; sand, bone
+     and dust the three text roles; turq the link and action blue, surf its lighter hover;
+     chile enchant's pink, for the quest under way and for errors. */
   --color-*: initial;
-  --color-sky: #161A33;
-  --color-mesa: #1F2445;
-  --color-ridge: #2C3260;
-  --color-sand: #EEE7D7;
-  --color-dust: #A8A6BE;
-  --color-turq: #46D3C3;
-  --color-chile: #E5533D;
-  --color-bone: #D9D3C6;      /* body text a shade under sand: lists, excerpts, notes */
-  --color-surf: #7BE3D7;      /* turquoise, lit: a button under the pointer */
-  --color-dusk: #262B5C;      /* the glow at the top of the page */
+  --color-sky: #121212;
+  --color-mesa: #1A1A1A;
+  --color-ridge: #2A2A2A;
+  --color-sand: #E0E0E0;
+  --color-dust: #AAAAAA;
+  --color-turq: #89B4FA;
+  --color-chile: #FF9DA4;
+  --color-bone: #CCCCCC;      /* body text a shade under sand: lists, excerpts, notes */
+  --color-surf: #ADD2FF;      /* the blue, lit: a link or button under the pointer */
 
   --font-*: initial;
   /* Flags first: Windows has no flag emoji (fonts/README.md). */
-  --font-sans: "Twemoji Country Flags", "Bricolage Grotesque", system-ui, sans-serif;
-  --font-mono: ui-monospace, monospace;
-  /* Font sizes are each element's own (text-[.9rem]): the default scale would set line heights too. */
+  --font-sans: "Twemoji Country Flags", "Fira Code", ui-monospace, monospace;
+  --font-mono: "Fira Code", ui-monospace, monospace;
+  /* Font sizes are each element's own (text-[.85rem]): the default scale would set line heights too. */
   --text-*: initial;
 
   --animate-backdrop-in: backdrop-in .35s ease-out;
-  --animate-active-quest: active-quest 2.4s ease-in-out infinite;
   --animate-form-leave: form-leave .75s cubic-bezier(.55, 0, .75, .1) forwards;
-  --animate-sent-arrive: sent-arrive .7s cubic-bezier(.2, 1.35, .4, 1) both;
+  --animate-sent-arrive: sent-arrive .7s cubic-bezier(.2, .9, .25, 1) both;
   --animate-draw-circle: draw .6s .25s ease-out both;
   --animate-draw-tick: draw .35s .7s ease-out both;
   --animate-card-pop: card-pop .3s cubic-bezier(.2, .9, .25, 1) both;
 
   @keyframes backdrop-in { from { opacity: 0; } }
-  @keyframes active-quest { 50% { box-shadow: 0 0 0 2px var(--color-chile), 0 0 0 10px rgba(229, 83, 61, .08); } }
   /* Sent: the form flips away and the sent card swings in, its check drawing itself. */
   @keyframes form-leave {
     0% { transform: none; }
@@ -73,26 +73,19 @@
 }
 
 /* The fonts, served from here (site-fonts in site.el gives each a hashed name and publishes
-   it from its npm package; fonts/README.md). Bricolage Grotesque, variable in weight, width
-   and optical size, in Google Fonts' latin and latin-ext subsets: the second is fetched only
-   for a character the first lacks. Without them, the system font until each arrives. */
+   it from its npm package; fonts/README.md). Fira Code, enchant.games' typeface: the
+   variable font from firacode, the font project's own release, every weight and glyph in
+   one file. Its line metrics are enchant.games' (the Google Fonts copy's), so both sites
+   set it alike. Without it, the system's monospace until it arrives. */
 @font-face {
-  font-family: "Bricolage Grotesque";
+  font-family: "Fira Code";
   font-style: normal;
-  font-weight: 200 800;
-  font-stretch: 75% 100%;
+  font-weight: 300 700;
   font-display: swap;
-  src: url("/fonts/bricolage-grotesque-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Bricolage Grotesque";
-  font-style: normal;
-  font-weight: 200 800;
-  font-stretch: 75% 100%;
-  font-display: swap;
-  src: url("/fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url("/fonts/FiraCode-VF.woff2") format("woff2");
+  ascent-override: 99%;
+  descent-override: 32.2%;
+  line-gap-override: 0%;
 }
 @font-face {
   font-family: "Twemoji Country Flags";
@@ -103,20 +96,20 @@
 
 @layer base {
   html {
-    @apply bg-sky bg-[radial-gradient(70rem_45rem_at_0%_-15%,var(--color-dusk)_0%,transparent_70%)] text-sand motion-safe:scroll-smooth;
+    @apply bg-sky text-sand motion-safe:scroll-smooth;
   }
   body {
-    @apply m-0 font-sans text-[1.0625rem] leading-[1.6] font-normal antialiased;
+    @apply m-0 font-sans text-[.9375rem] leading-[1.5] font-normal antialiased;
     /* Room for the bottom tab bar. */
     @apply phone:pb-[calc(4.5rem+env(safe-area-inset-bottom))];
   }
   ::selection { @apply bg-dust/35 text-sand; }
   a { @apply text-turq underline decoration-turq/40 decoration-1 underline-offset-3; }
-  a:hover { @apply decoration-current; }
+  a:hover { @apply text-surf decoration-current; }
   :focus-visible { @apply rounded-[3px] outline-[2px] outline-turq outline-offset-3; }
-  b, strong { @apply font-bold; }
-  code { @apply rounded-sm bg-mesa px-[.35em] py-[.1em] font-mono text-[.85em] leading-[normal] font-normal not-italic font-stretch-normal; }
-  h2 { @apply m-0 mb-5 text-[1.6rem] leading-[1.15] font-[750] font-stretch-85% tracking-[-.01em]; }
+  b, strong { @apply font-semibold; }
+  code { @apply rounded-sm bg-mesa px-[.35em] py-[.1em] font-mono text-[.85em] leading-[normal] font-normal not-italic; }
+  h2 { @apply m-0 mb-5 text-[.9375rem] leading-[1.5] font-semibold; }
   /* Form controls take the page's type, as every one here always has. */
   button, input, textarea { font: inherit; }
   /* hidden hides, whatever display a class gives. */
@@ -144,8 +137,8 @@
   /* ---- The sidebar: the profile photo (it grows into a large view on a click,
      js/profile.ts), the name as a link home, the roles. */
   .hello-profile { @apply block size-34 rounded-[50%] object-cover object-[50%_30%] ring-1 ring-sand/25 ring-offset-3 ring-offset-sky; }
-  .name { @apply mx-0 mt-7 mb-[.6rem] text-[2.75rem] leading-[.95] font-extrabold font-stretch-75% tracking-[-.02em]; }
-  .roles { @apply mx-0 mt-0 mb-7 text-[.95rem] text-dust; }
+  .name { @apply mx-0 mt-6 mb-2 text-[.9375rem] leading-[1.5] font-semibold; }
+  .roles { @apply mx-0 mt-0 mb-7 text-[.9375rem] text-dust; }
   .roles span { @apply whitespace-nowrap; }
   .profile-zoom { all: unset; @apply block w-fit cursor-zoom-in rounded-[50%] focus-visible:outline-[2px] focus-visible:outline-turq focus-visible:outline-offset-6; }
   .profile-zoom.is-open img { @apply invisible; }
@@ -155,7 +148,7 @@
   .photo-dialog:focus { @apply outline-none; }
   .photo-dialog img { @apply block h-auto max-h-[86vh] w-auto max-w-[min(86vw,640px)] shadow-[0_30px_80px_rgba(0,0,0,.55)] ring-1 ring-sand/15; }
   /* --drag: how far the photo has been swiped (zoom.ts), 0 to 1. */
-  .photo-dialog::backdrop { @apply bg-[rgba(14,16,36,.82)] backdrop-blur-[6px]; opacity: calc(1 - .7 * var(--drag, 0)); }
+  .photo-dialog::backdrop { @apply bg-[rgba(18,18,18,.9)] backdrop-blur-[6px]; opacity: calc(1 - .7 * var(--drag, 0)); }
   .photo-dialog.is-closing::backdrop { @apply opacity-0 [transition:opacity_.35s]; }
   @variant motion-safe {
     .photo-dialog[open]::backdrop { @apply animate-backdrop-in; }
@@ -164,12 +157,12 @@
 
   /* The contact list: the latest work and a way to get in touch as featured links, the
      socials as a row of icons (their labels stay, for screen readers). */
-  #text-contact > ul { @apply m-0 flex list-none flex-wrap gap-[.6rem] p-0; }
+  #text-contact > ul { @apply m-0 flex list-none flex-wrap gap-2 p-0; }
   #text-contact > ul > li { @apply text-[0px]; }
-  #text-contact > ul > li:nth-child(-n+2) { @apply basis-full border-t border-t-ridge px-0 py-[.9rem] text-[.85rem] text-dust; }
-  #text-contact > ul > li:nth-child(2) { @apply mx-0 mt-[-.6rem] mb-2 border-b border-b-ridge; }
-  #text-contact > ul > li:nth-child(-n+2) a { @apply block text-[1.1rem] font-semibold text-sand no-underline; }
-  #text-contact > ul > li:nth-child(n+3) a { @apply flex size-[2.6rem] items-center justify-center rounded-[50%] bg-mesa text-sand no-underline inset-ring inset-ring-ridge; }
+  #text-contact > ul > li:nth-child(-n+2) { @apply basis-full border-t border-t-ridge px-0 py-4 text-[.85rem] text-dust; }
+  #text-contact > ul > li:nth-child(2) { @apply mx-0 -mt-2 mb-2 border-b border-b-ridge; }
+  #text-contact > ul > li:nth-child(-n+2) a { @apply block text-[.9375rem] font-semibold text-sand no-underline; }
+  #text-contact > ul > li:nth-child(n+3) a { @apply flex size-10 items-center justify-center rounded-[50%] bg-mesa text-sand no-underline inset-ring inset-ring-ridge; }
   #text-contact > ul > li:nth-child(n+3) a::before { content: ""; @apply size-[1.1rem] bg-current mask-(--icon) mask-contain mask-center mask-no-repeat; }
   #text-contact > ul > li a:hover { @apply text-turq; }
   #text-contact > ul > li:nth-child(n+3) a:hover { @apply inset-ring-turq; }
@@ -178,7 +171,7 @@
 
   /* The Emacs course: a thumbnail until played, then YouTube's player (js/course.ts). */
   .course { @apply mt-8; }
-  .course-title { @apply mx-0 mt-0 mb-3 text-[1.05rem] font-bold; }
+  .course-title { @apply mx-0 mt-0 mb-3 text-[.9375rem] font-semibold; }
   .course-title a { @apply text-sand no-underline; }
   .course-title a:hover { @apply text-turq; }
   .course-player { @apply aspect-video overflow-hidden rounded-xl bg-mesa; }
@@ -188,27 +181,27 @@
   .course-play img { @apply block size-full object-cover; }
   .course-play::after {
     content: "";
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23161A33' d='M4.5 2.5v11l9-5.5z'/%3E%3C/svg%3E");
-    @apply absolute inset-0 m-auto size-13 rounded-[50%] bg-turq bg-size-[1.2rem] bg-position-[58%_50%] bg-no-repeat shadow-[0_0_0_6px_rgba(22,26,51,.45)];
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23121212' d='M4.5 2.5v11l9-5.5z'/%3E%3C/svg%3E");
+    @apply absolute inset-0 m-auto size-13 rounded-[50%] bg-turq bg-size-[1.2rem] bg-position-[58%_50%] bg-no-repeat shadow-[0_0_0_6px_rgba(18,18,18,.45)];
   }
   .course-play:hover::after { @apply bg-surf; }
-  .course-now { @apply mx-0 my-[.65rem] min-h-[2.8em] text-[.85rem] leading-[1.4] text-bone; }
-  .course-now b { @apply mr-[.2rem] text-turq tabular-nums; }
+  .course-now { @apply mx-0 my-3 min-h-[2.8em] text-[.85rem] leading-[1.5] text-bone; }
+  .course-now b { @apply mr-1 text-turq tabular-nums; }
   .course-now .len { @apply whitespace-nowrap text-dust; }
-  .course-episodes { @apply m-0 flex list-none flex-wrap gap-[.35rem] p-0; }
+  .course-episodes { @apply m-0 flex list-none flex-wrap gap-2 p-0; }
   .course-episodes button {
-    @apply size-[2.1rem] cursor-pointer rounded-lg border-0 bg-mesa text-[.8rem] leading-[normal] font-semibold text-dust tabular-nums inset-ring inset-ring-ridge;
+    @apply size-8 cursor-pointer rounded-lg border-0 bg-mesa text-[.8rem] leading-[normal] font-semibold text-dust tabular-nums inset-ring inset-ring-ridge;
   }
   .course-episodes button:hover { @apply text-sand inset-ring-turq; }
   .course-episodes button[aria-current] { @apply bg-turq text-sky inset-ring-0; }
 
   /* ---- Projects: About's TL;DR as the headline of the view, the Quest Log as a timeline
      (chile: the quest under way; turquoise: side quests; dust: done), the slop shelf. */
-  #text-about p { @apply m-0 text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.08] font-[750] font-stretch-80% tracking-[-.02em]; }
-  #text-about p b { @apply mb-3 block text-[1rem] font-medium font-stretch-100% tracking-[0] text-dust; }
+  #text-about p { @apply m-0 text-[.9375rem] leading-[1.5] font-semibold; }
+  #text-about p b { @apply mb-3 block text-[.9375rem] font-medium text-dust; }
   #outline-container-about { @apply mb-18; }
   /* The sponsor button under the TL;DR: GitHub Sponsors' pill, in the site's colors. */
-  .sponsor { @apply mt-6 inline-flex items-center gap-2 rounded-full bg-mesa px-[1.1rem] py-[.55rem] text-[.95rem] font-semibold text-sand no-underline inset-ring inset-ring-ridge; }
+  .sponsor { @apply mt-6 inline-flex items-center gap-2 rounded-full bg-mesa px-4 py-2 text-[.9375rem] font-semibold text-sand no-underline inset-ring inset-ring-ridge; }
   .sponsor svg { @apply text-chile; }
   .sponsor:hover { @apply text-turq inset-ring-turq; }
   #text-quest-log > ul { @apply m-0 list-none p-0; }
@@ -218,18 +211,15 @@
     content: "";
     @apply absolute top-[.35rem] -left-2 size-[10px] rounded-[50%] border-2 border-sky bg-dust [box-shadow:0_0_0_2px_var(--color-dust)];
   }
-  #text-quest-log > ul > li:first-child::before { @apply bg-chile [box-shadow:0_0_0_2px_var(--color-chile),0_0_0_7px_rgba(229,83,61,.25)]; }
+  #text-quest-log > ul > li:first-child::before { @apply bg-chile [box-shadow:0_0_0_2px_var(--color-chile)]; }
   #text-quest-log > ul > li:nth-child(2)::before { @apply bg-sky [box-shadow:0_0_0_2px_var(--color-turq)]; }
-  #text-quest-log > ul > li > b:first-child { @apply mb-[.35rem] block text-[1.15rem] leading-[1.3]; }
+  #text-quest-log > ul > li > b:first-child { @apply mb-1 block text-[.9375rem] leading-[1.5]; }
   #text-quest-log > ul > li > br { @apply hidden; }
   #text-quest-log ul ul { @apply mx-0 mt-3 mb-0 list-none p-0; }
-  #text-quest-log ul ul li { @apply border-t border-t-ridge px-0 py-[.9rem] text-[1rem] text-bone; }
+  #text-quest-log ul ul li { @apply border-t border-t-ridge px-0 py-4 text-[.9375rem] text-bone; }
   #text-quest-log ul ul li:last-child { @apply pb-0; }
-  @variant motion-safe {
-    #text-quest-log > ul > li:first-child::before { @apply animate-active-quest; }
-  }
   #text-slop-shelf ul { @apply mx-0 mt-6 mb-0 grid list-none grid-cols-[repeat(auto-fit,minmax(17rem,1fr))] gap-4 p-0; }
-  #text-slop-shelf li { @apply rounded-xl bg-mesa px-5 pt-[1.1rem] pb-5 text-[.95rem] text-bone; }
+  #text-slop-shelf li { @apply rounded-xl bg-mesa p-5 text-[.9375rem] text-bone inset-ring inset-ring-ridge; }
 
   /* ---- Phones: the sidebar becomes a compact header, then one column: name through
      socials on top, then the view, then the course. */
@@ -240,18 +230,18 @@
     .course { @apply order-2 mt-16 border-t border-t-ridge pt-12; }
     .contact-head { @apply mb-6 grid grid-cols-[auto_1fr] items-center gap-5; }
     .hello-profile { @apply size-22; }
-    .name { @apply mx-0 mt-0 mb-[.35rem] text-[2.25rem]; }
-    .roles { @apply m-0 text-[.9rem]; }
+    .name { @apply mx-0 mt-0 mb-1 text-[.9375rem]; }
+    .roles { @apply m-0 text-[.85rem]; }
     /* Latest Work and Contact side by side, sized like the roles line. */
     #text-contact > ul { @apply gap-0; }
-    #text-contact > ul > li:nth-child(-n+2) { @apply m-0 min-w-0 flex-1 basis-0 border-t border-b border-t-ridge border-b-ridge px-0 py-[.6rem] text-[.8rem]; }
-    #text-contact > ul > li:nth-child(2) { @apply pl-[.9rem]; }
-    #text-contact > ul > li:nth-child(-n+2) a { @apply text-[.9rem] wrap-anywhere; }
+    #text-contact > ul > li:nth-child(-n+2) { @apply m-0 min-w-0 flex-1 basis-0 border-t border-b border-t-ridge border-b-ridge px-0 py-3 text-[.8rem]; }
+    #text-contact > ul > li:nth-child(2) { @apply pl-4; }
+    #text-contact > ul > li:nth-child(-n+2) a { @apply text-[.85rem] wrap-anywhere; }
     /* The socials sit small in the page's top right corner, above the name and out of the
        flow; they scroll away with the page. */
     #content { @apply relative; }
-    #text-contact > ul > li:nth-child(n+3) { @apply absolute top-[.3rem] right-[calc(.5rem+var(--k)*2.25rem)]; }
-    #text-contact > ul > li:nth-child(n+3) a { @apply size-[1.9rem]; }
+    #text-contact > ul > li:nth-child(n+3) { @apply absolute top-1 right-[calc(.5rem+var(--k)*2.25rem)]; }
+    #text-contact > ul > li:nth-child(n+3) a { @apply size-8; }
     #text-contact > ul > li:nth-child(n+3) a::before { @apply size-[.9rem]; }
     #text-contact > ul > li:nth-child(n+3):nth-last-child(1) { --k: 0; }
     #text-contact > ul > li:nth-child(n+3):nth-last-child(2) { --k: 1; }
@@ -262,15 +252,15 @@
   }
 
   /* ---- A post (the Blog's and Off the clock's entries): the HTML Org exports for it. */
-  .post { @apply leading-[1.7]; }
-  .post h3, .post h4, .post h5 { @apply mx-0 mt-10 mb-[.9rem] leading-[1.2] font-[750] font-stretch-85% tracking-[-.01em]; }
-  .post h3 { @apply text-[1.45rem]; }
-  .post h4 { @apply text-[1.2rem]; }
-  .post h5 { @apply text-[1.05rem]; }
+  .post { @apply leading-[1.6]; }
+  .post h3, .post h4, .post h5 { @apply mx-0 mt-10 mb-3 leading-[1.5] font-semibold; }
+  .post h3 { @apply text-[.9375rem]; }
+  .post h4 { @apply text-[.9375rem]; }
+  .post h5 { @apply text-[.9375rem]; }
   .post :is(p, ul, ol, dl, blockquote, pre, table, figure) { @apply mx-0 mt-0 mb-5; }
-  .post li + li { @apply mt-[.35rem]; }
-  .post blockquote { @apply ml-0 border-l-3 border-l-turq pl-5 text-bone; }
-  .post pre { @apply overflow-x-auto rounded-xl bg-mesa px-5 py-4 font-mono text-[.9rem] leading-[1.55] font-normal not-italic font-stretch-normal inset-ring inset-ring-ridge; }
+  .post li + li { @apply mt-1; }
+  .post blockquote { @apply ml-0 border-l-3 border-l-ridge pl-5 text-bone; }
+  .post pre { @apply overflow-x-auto rounded-xl bg-mesa px-5 py-4 font-mono text-[.85rem] leading-[1.55] font-normal not-italic inset-ring inset-ring-ridge; }
   .post :is(img, video) { @apply h-auto max-w-full; }
   .post figure { @apply mx-0; }
   /* A picture or video in a post's text (Org's div.figure, site.el): floated to a side by
@@ -279,7 +269,7 @@
      of the screen. Its #+CAPTION under it, without Org's "Figure 1:". */
   .post .figure { @apply mx-0 mt-1 mb-5; }
   .post .figure p { @apply m-0; }
-  .post .figure p + p { @apply mt-2 text-[.9rem] leading-[1.5] text-dust; }
+  .post .figure p + p { @apply mt-2 text-[.85rem] leading-[1.5] text-dust; }
   .post .figure-number { @apply hidden; }
   .post .figure :is(img, video) { @apply block h-auto w-full bg-mesa; }
   .post .figure.right { @apply float-right ml-8 w-[min(18rem,45%)]; }
@@ -296,19 +286,19 @@
     .post .figure:is(.left, .right) { @apply float-none m-0 mb-5 w-full; }
     .post .figure :is(img, video) { @apply mx-auto max-h-[75vh] w-auto max-w-full; }
   }
-  .post figcaption { @apply mt-2 text-[.9rem] text-dust; }
+  .post figcaption { @apply mt-2 text-[.85rem] text-dust; }
   .post .post-license { @apply mt-12 border-t border-t-ridge pt-6 text-[.85rem] text-dust; }
   #app .post hr { @apply mx-0 my-10 block border-0 border-t border-t-ridge; }
   /* On a phone a table's cells close in and long words break, and a table still wider than
      the column scrolls sideways on its own rather than the whole page. */
-  .post table { @apply w-full border-collapse text-[.95rem] phone:block phone:overflow-x-auto phone:text-[.85rem] phone:hyphens-auto; }
+  .post table { @apply w-full border-collapse text-[.9375rem] phone:block phone:overflow-x-auto phone:text-[.85rem] phone:hyphens-auto; }
   /* Org's rules="groups" draws a line down each side of a column group, which the table's
      hidden side borders cover only while it's laid out as a table. */
   .post colgroup { @apply phone:border-x-0; }
-  .post :is(th, td) { @apply border-b border-b-ridge px-3 py-[.55rem] text-left phone:px-2 phone:wrap-break-word; }
+  .post :is(th, td) { @apply border-b border-b-ridge px-3 py-2 text-left phone:px-2 phone:wrap-break-word; }
   .post th { @apply font-semibold text-dust; }
-  .post #footnotes { @apply mt-12 border-t border-t-ridge pt-6 text-[.9rem] text-bone; }
-  .post #footnotes h3 { @apply mx-0 mt-0 mb-4 text-[1rem] text-dust; }
+  .post #footnotes { @apply mt-12 border-t border-t-ridge pt-6 text-[.85rem] text-bone; }
+  .post #footnotes h3 { @apply mx-0 mt-0 mb-4 text-[.9375rem] text-dust; }
   /* A section's own notes after its text (site--section-footnotes): smaller, set off by a
      rule. A number in the text jumps to its note, and the note's number jumps back. */
   .post .footnotes { @apply mt-6 mb-8 border-t border-t-ridge pt-3 text-[.8rem] leading-[1.5] text-dust; }
@@ -333,12 +323,12 @@
   .zoom-dialog:focus { @apply outline-none; }
   .zoom-dialog img { @apply block h-auto max-h-[90vh] w-auto max-w-[min(94vw,1220px)] shadow-[0_30px_80px_rgba(0,0,0,.55)] ring-1 ring-sand/15; }
   /* --drag: how far the image has been swiped (zoom.ts), 0 to 1. */
-  .zoom-dialog::backdrop { @apply bg-[rgba(14,16,36,.82)] backdrop-blur-[6px]; opacity: calc(1 - .7 * var(--drag, 0)); }
+  .zoom-dialog::backdrop { @apply bg-[rgba(18,18,18,.9)] backdrop-blur-[6px]; opacity: calc(1 - .7 * var(--drag, 0)); }
   .zoom-dialog.is-closing::backdrop { @apply opacity-0 [transition:opacity_.35s]; }
   @variant motion-safe {
     .zoom-dialog[open]::backdrop { @apply animate-backdrop-in; }
   }
-  .product-body > h3 { @apply mx-0 mt-0 mb-3 text-[1.45rem] leading-[1.2] font-[750] font-stretch-85% tracking-[-.01em]; }
+  .product-body > h3 { @apply mx-0 mt-0 mb-3 text-[.9375rem] leading-[1.5] font-semibold; }
   .product-body > p:first-of-type { @apply mt-0; }
   .product .buy-mount { @apply clear-both; }
   @variant narrow {
