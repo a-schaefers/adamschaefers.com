@@ -82,7 +82,7 @@ Senior DevOps engineer, Linux and Emacs hacker, indie developer in New Mexico.
 :END:
 
 - *[[https://github.com/a-schaefers/workbench][Workbench]]* \\
-  Your lead agent plans and reviews while sandboxed subagents, on your GPU or an API, write and test the code. Works with Claude Code, OpenCode and Antigravity.
+  Turns your coding agent into an orchestrated creative studio. The lead agent plans, reviews and makes images, audio and video while subagents, on your GPU or an API, write, test and run the work. Works with Claude Code, OpenCode and Antigravity.
 - *[[https://emacs-os.github.io/EaaLM/][EaaLM]]* \\
   Emacs as a Lisp Machine, an AI-native environment where you and an agent work in the same Emacs, on the same screen. ([[https://github.com/emacs-os/EaaLM][Git]])
 - *[[https://pineroot.net][Pineroot Network]]* \\
