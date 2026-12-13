@@ -97,8 +97,6 @@ Senior DevOps engineer / Full Stack developer, Linux and Emacs hacker, indie dev
 :CUSTOM_ID: slop-shelf
 :END:
 
-The Emacs projects live under [[https://github.com/emacs-os][Emacs-OS]].
-
 - *[[https://pineroot.net][Pineroot Network]]* \\
   A private, peer-to-peer digital commonwealth where your identity lives on your own hardware. ([[https://github.com/The-Pineroot-Network/digital-commonwealth][Git]])
 - *[[https://github.com/a-schaefers/workbench][Workbench]]* \\
