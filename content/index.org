@@ -103,16 +103,24 @@ Senior DevOps engineer / Full Stack developer, Linux and Emacs hacker, indie dev
   Turns your coding agent into an orchestrated creative studio. The lead agent plans, reviews and makes images, audio and video while subagents, on your GPU or an API, write, test and run the work. Works with Claude Code, OpenCode and Antigravity.
 - *[[https://emacs-os.github.io/EaaLM/][EaaLM]]* \\
   Emacs as a Lisp Machine, an AI-native environment where you and an agent work in the same Emacs, on the same screen. ([[https://github.com/emacs-os/EaaLM][Git]])
+- *[[https://github.com/emacs-os/emacs-os-mcp][emacs-os-mcp]]* \\
+  A pure Emacs Lisp MCP server that lets an agent press keys, run commands and see the screen.
+- *[[https://github.com/emacs-os/emacs-os-commander][emacs-os-commander]]* \\
+  The buffer where you talk to the agent, on ~C-`~ or ~F12~.
 - *[[https://stasislinux.org][Stasis Linux]]* \\
   My own Linux distro. ([[https://codeberg.org/sta_sis/stasis][Git]])
 - *[[https://github.com/emacs-os/embr.el][embr.el]]* \\
   A web browser inside Emacs.
+- *[[https://github.com/emacs-os/mpv-canvas][mpv-canvas.el]]* \\
+  Video inside an Emacs buffer, played by mpv straight into an Emacs 32 canvas image.
 - *[[https://github.com/emacs-os/el-init][el-init]]* \\
   Emacs as PID 1.
 - *[[https://github.com/emacs-os/elcava][elcava]]* \\
   An audio spectrum visualizer in pure Emacs Lisp.
 - *[[https://github.com/emacs-os/jellyfin-emms-mpv.el][jellyfin-emms-mpv.el]]* \\
   Your Jellyfin library, played from Emacs.
+- *[[https://github.com/emacs-os/jellyfin.el][jellyfin.el]]* \\
+  A Jellyfin API client library for Emacs.
 - *[[https://github.com/a-schaefers/backseat-driver][backseat-driver]]* \\
   A tutor for keeping a programmer's fundamentals sharp.
 
