@@ -135,11 +135,12 @@
   #contact, #outline-container-about > h2 { @apply absolute size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]; }
 
   /* ---- The sidebar: the profile photo (it grows into a large view on a click,
-     js/profile.ts), the name as a link home, the roles. */
+     js/profile.ts), the name as a link home, the roles as labels in the link blue, drawn
+     like GitHub's issue labels. */
   .hello-profile { @apply block size-34 rounded-[50%] object-cover object-[50%_30%] ring-1 ring-sand/25 ring-offset-3 ring-offset-sky; }
   .name { @apply mx-0 mt-6 mb-2 text-[.9375rem] leading-[1.5] font-semibold; }
-  .roles { @apply mx-0 mt-0 mb-7 text-[.9375rem] text-dust; }
-  .roles span { @apply whitespace-nowrap; }
+  .roles { @apply mx-0 mt-0 mb-7 flex flex-wrap gap-1.5; }
+  .roles span { @apply whitespace-nowrap rounded-full border border-turq/40 bg-turq/15 px-2 py-px text-[.75rem] leading-[1.5] font-medium text-turq; }
   .profile-zoom { all: unset; @apply block w-fit cursor-zoom-in rounded-[50%] focus-visible:outline-[2px] focus-visible:outline-turq focus-visible:outline-offset-6; }
   .profile-zoom.is-open img { @apply invisible; }
   .home-link { @apply block text-inherit no-underline; }
@@ -219,10 +220,11 @@
     #outline-container-contact, #text-contact { @apply contents; }
     #app { @apply order-1 mt-14; }
     .course { @apply order-2 mt-16 border-t border-t-ridge pt-12; }
-    .contact-head { @apply mb-6 grid grid-cols-[auto_1fr] items-center gap-5; }
+    .contact-head { @apply mb-6 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-5; }
     .hello-profile { @apply size-22; }
     .name { @apply mx-0 mt-0 mb-1 text-[.9375rem]; }
-    .roles { @apply m-0 text-[.85rem]; }
+    .roles { @apply m-0 gap-1; }
+    .roles span { @apply text-[.7rem]; }
     /* Latest Work and Contact side by side, sized like the roles line. */
     #text-contact > ul { @apply gap-0; }
     #text-contact > ul > li:nth-child(-n+2) { @apply m-0 min-w-0 flex-1 basis-0 border-t border-b border-t-ridge border-b-ridge px-0 py-3 text-[.8rem]; }
