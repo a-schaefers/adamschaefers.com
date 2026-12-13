@@ -85,8 +85,8 @@ Senior DevOps engineer / Full Stack developer, Linux and Emacs hacker, indie dev
   My indie game studio.
 - *[[https://merecatholicity.com][Mere Catholicity]] and [[https://press.merecatholicity.com][Lérins Press]]* \\
   A research library, social network and online Christian community, with a publishing house of its own, Lérins Press. ([[https://github.com/merecatholicity/merecatholicity.com][Git]])
-- *Heartland Metal Industries, coming soon* \\
-  Fabricated products designed in FreeCAD, for sale on Amazon, Etsy and more.
+- *[[https://heartlandmetalindustries.com][Heartland Metal Industries]], coming soon* \\
+  Metal things for the garden, the grill and the garage, designed in FreeCAD, for sale on Amazon, Etsy and more. ([[https://github.com/a-schaefers/heartlandmetalindustries.com][Git]])
 - *Before this* \\
   Five years of DevOps @upgrade.com @immaculatastudios.com @skvare.com, and before that a KISS Linux maintainer under Dylan Araps.
 
