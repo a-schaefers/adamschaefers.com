@@ -82,7 +82,7 @@ Senior DevOps engineer / Full Stack developer, Linux and Emacs hacker, indie dev
 :END:
 
 - *[[https://enchant.games][Land of Enchantment Games]]* \\
-  My indie game studio.
+  My indie game studio. ([[https://github.com/LandOfEnchantment/enchant.games][Git]])
 - *[[https://merecatholicity.com][Mere Catholicity]] and [[https://press.merecatholicity.com][Lérins Press]]* \\
   A research library, social network and online Christian community, with a publishing house of its own, Lérins Press. ([[https://github.com/merecatholicity/merecatholicity.com][Git]])
 - *[[https://heartlandmetalindustries.com][Heartland Metal Industries]]* \\
