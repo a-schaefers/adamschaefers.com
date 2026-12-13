@@ -15,7 +15,7 @@ are the build; the three Workers have their folders. Everything generated goes
 to `build/` (the compiled script and styles, every page, the feed, the sitemap)
 and then `public/` (exactly what is served); neither is committed. Paths in
 Org files and, unless said otherwise, in this file are the site's addresses:
-`images/og.jpg` is `static/images/og.jpg` in the repository.
+`images/me.jpeg` is `static/me.jpeg` in the repository.
 
 Every change reaches `master` through a pull request (`scripts/ship.sh`), and
 the merge is the deploy: `.claude/rules/cicd.md` is the pipeline. The
@@ -81,7 +81,7 @@ the Org sources: `:DESCRIPTION:` and `:IMAGE:` properties on a view's heading,
 `#+DESCRIPTION` and `#+IMAGE` in `blog.org`, `off-the-clock.org` and each
 entry, `data-share-image` on a product's `<article>` (previews want PNG or
 JPEG, not WebP). Without them: the first paragraph or excerpt, a travelog's
-poster, and `images/og.jpg` (the 1200x630 card of the profile photo, name and
+poster, and `images/og-2026-12-13.jpg` (the 1200x630 card of the profile photo, name and
 roles). `index.html` carries the home page's preview tags.
 The styles are Tailwind (v4), configured in `src/site.css`: the palette, fonts and
 animations are its theme, and its breakpoints are `phone:` (the bottom tab bar

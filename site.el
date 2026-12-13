@@ -644,7 +644,7 @@ view is published (in `site--sections'; :noexport: switches it off)."
   "A tab's classes (Tailwind's utilities, site.css, which reads this file for them):
 plain words at the top on desktop, the open one underlined; on phones, an icon over
 its label in the bottom bar.")
-(defconst site-share-image "images/og.jpg"
+(defconst site-share-image "images/og-2026-12-13.jpg"
   "The preview picture (1200x630): the profile photo, name and roles.")
 (defconst site-home-views '("about" "quest-log" "slop-shelf")
   "Views shown together as the home page: no page of their own.")
