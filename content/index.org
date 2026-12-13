@@ -81,18 +81,16 @@ Senior DevOps engineer, Linux and Emacs hacker, indie developer in New Mexico.
 :CUSTOM_ID: quest-log
 :END:
 
-- *[[https://github.com/a-schaefers/workbench][Workbench]]* \\
-  Turns your coding agent into an orchestrated creative studio. The lead agent plans, reviews and makes images, audio and video while subagents, on your GPU or an API, write, test and run the work. Works with Claude Code, OpenCode and Antigravity.
-- *[[https://emacs-os.github.io/EaaLM/][EaaLM]]* \\
-  Emacs as a Lisp Machine, an AI-native environment where you and an agent work in the same Emacs, on the same screen. ([[https://github.com/emacs-os/EaaLM][Git]])
-- *[[https://pineroot.net][Pineroot Network]]* \\
-  A private, peer-to-peer digital commonwealth where your identity lives on your own hardware. ([[https://github.com/The-Pineroot-Network/digital-commonwealth][Git]])
-- *[[https://merecatholicity.com][Mere Catholicity]] and [[https://press.merecatholicity.com][Lérins Press]]* \\
-  A library of the Fathers and the classics, and the paperbacks made from it. ([[https://github.com/merecatholicity/merecatholicity.com][Git]])
 - *[[https://enchant.games][Land of Enchantment Games]]* \\
   My indie game studio.
+- *[[https://merecatholicity.com][Mere Catholicity]] and [[https://press.merecatholicity.com][Lérins Press]]* \\
+  A library of the Fathers and the classics, and the paperbacks made from it. ([[https://github.com/merecatholicity/merecatholicity.com][Git]])
 - *Heartland Metal Industries, coming soon* \\
   Fabricated products designed in FreeCAD, for sale on Amazon, Etsy and more.
+- *[[https://pineroot.net][Pineroot Network]]* \\
+  A private, peer-to-peer digital commonwealth where your identity lives on your own hardware. ([[https://github.com/The-Pineroot-Network/digital-commonwealth][Git]])
+- *[[https://github.com/a-schaefers/workbench][Workbench]]* \\
+  Turns your coding agent into an orchestrated creative studio. The lead agent plans, reviews and makes images, audio and video while subagents, on your GPU or an API, write, test and run the work. Works with Claude Code, OpenCode and Antigravity.
 - *Before this* \\
   Five years of DevOps (Kubernetes, Terraform, AWS), and before that a KISS Linux maintainer.
 
@@ -105,6 +103,8 @@ Senior DevOps engineer, Linux and Emacs hacker, indie developer in New Mexico.
 
 Most of these live under [[https://github.com/emacs-os][Emacs-OS]].
 
+- *[[https://emacs-os.github.io/EaaLM/][EaaLM]]* \\
+  Emacs as a Lisp Machine, an AI-native environment where you and an agent work in the same Emacs, on the same screen. ([[https://github.com/emacs-os/EaaLM][Git]])
 - *[[https://github.com/emacs-os/embr.el][embr.el]]* \\
   A web browser inside Emacs.
 - *[[https://github.com/emacs-os/el-init][el-init]]* \\
