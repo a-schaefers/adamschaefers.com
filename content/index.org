@@ -32,7 +32,7 @@
   </button>
   <a class="home-link" href="/" aria-label="Adam Schaefers, back to top">
     <h1 class="name">Adam Schaefers</h1>
-    <p class="roles"><span>Devops |</span> <span>Full stack dev |</span> <span>Gamedev |</span> <span>Founder</span></p>
+    <p class="roles"><span>Senior DevOps Engineer |</span> <span>Full-Stack Developer |</span> <span>Systems Architect |</span> <span>Founder</span></p>
   </a>
 </div>
 <dialog class="photo-dialog" aria-label="Photo of Adam Schaefers">
