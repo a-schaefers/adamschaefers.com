@@ -45,8 +45,7 @@ and app.ts follows bare `#anchors` on the page they're on. Old hash routes
 (`/#store`, still in links out there) show the view and give way to its
 address. Link views by address (`<a href="/inquiries/">`), not `#inquiries`.
 A section is shown by tagging it `:view:` and listing it under a tab
-in `TABS` in `src/app.ts` (Projects shows About, the Quest Log and the slop
-shelf); the tab itself is in `site-tabs` in `site.el`.
+in `TABS` in `src/app.ts` (Projects shows About, the project list, `quest-log`, and More projects, `slop-shelf`); the tab itself is in `site-tabs` in `site.el`.
 All the code is TypeScript, and npm manages everything from outside
 (`package.json`, pinned; nothing vendored). `make build` compiles first
 (`scripts/build.ts`): esbuild bundles `src/app.ts` and all it imports (lit-html,
