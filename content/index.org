@@ -94,7 +94,7 @@ Senior DevOps engineer / Full Stack developer, Linux and Emacs hacker, indie dev
 - *[[https://emacs-os.github.io/EaaLM/][EaaLM]]* \\
   Emacs as a Lisp Machine, an AI-native environment where you and an agent work in the same Emacs, on the same screen. ([[https://github.com/emacs-os/EaaLM][Git]])
 - *Before this* \\
-  Five years of DevOps with Kubernetes, AWS and Terraform @upgrade.com @immaculatastudios.com @skvare.com, and before that the [[https://github.com/dylanaraps/community/issues/1135#issue-680616646][GNU stack maintainer]] for [[https://github.com/dylanaraps/community/graphs/contributors?all=1][KISS Linux]] under Dylan Araps.
+  Five years of DevOps with Kubernetes, AWS and Terraform @upgrade.com @immaculatastudios.com @skvare.com, and before that the [[https://github.com/dylanaraps/community/issues/1165#issue-688389481][GNU stack maintainer]] for [[https://github.com/dylanaraps/community/graphs/contributors?all=1][KISS Linux]] under Dylan Araps.
 
 -----
 
