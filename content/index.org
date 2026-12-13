@@ -72,46 +72,51 @@
 :CUSTOM_ID: about
 :END:
 
-*TL;DR:* Linux nerd → DevOps wrangler → indie gamedev. 🐧 → ☁️ → 🎮
-
-#+BEGIN_EXPORT html
-<a class="sponsor" href="https://github.com/sponsors/a-schaefers" target="_blank" rel="noopener"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.5 2 4.5 5.8 4c2.3-.3 4.4 1 6.2 3.2C13.8 5 15.9 3.7 18.2 4 22 4.5 23.6 8.5 22 11.7 19.5 16.4 12 21 12 21z"/></svg>Sponsor me on GitHub</a>
-#+END_EXPORT
+Senior DevOps engineer, Linux and Emacs hacker, indie developer in New Mexico.
 
 -----
 
-** 🗺️ The Quest Log :view:
+** What I'm working on :view:
 :PROPERTIES:
 :CUSTOM_ID: quest-log
 :END:
 
-- *2025 – now · 🎮 Founder, [[https://enchant.games][Land of Enchantment Games]]* \\
-  My indie gamedev studio, based in New Mexico.
-- *Also cooking 🍳: my side projects*
-  - *[[https://press.merecatholicity.com][press.merecatholicity.com]]* ([[https://github.com/merecatholicity/merecatholicity.com/tree/main/press][Git]]): Lérins Press, the publishing arm of merecatholicity.com. It prints uniform, collectible paperbacks of the library's public-domain classics (Newman, Chesterton, MacDonald, Aquinas and more) alongside my own books, on Amazon KDP. The catalogue is a prerendered static site on a code-free Cloudflare Worker, shipped by the same CI/CD.
-  - *[[https://merecatholicity.com][merecatholicity.com]]* ([[https://github.com/merecatholicity/merecatholicity.com][Git]]): my eclectic ecumenical project. It includes a self-published book, /Mere Catholicity/ (public domain, typeset in LaTeX for PDF, paperback and Logos), a library of the Fathers, councils and classics re-typeset from public-domain sources, and *merecat* 🐈, an AI research librarian that answers from the library with citations. I built it serverless: a PureScript, lit-js and Tailwind front end over a custom headless API backend on Cloudflare Workers, with D1 (SQLite), R2 (S3-compatible storage) and Durable Objects for real-time chat. A GitHub Actions CI/CD system ships both the application and its Terraform infrastructure, with approval gates before production, staged rollouts and nightly tests against production. For the community side I borrowed the best bits of the old internet: 4chan-style auth, Snapchat-style DMs, Signal-style end-to-end encryption, and Facebook-style profiles and walls.
-  - *[[https://stasislinux.org][stasislinux.org]]* ([[https://codeberg.org/sta_sis/stasis][Git]]): my own Linux distro, the natural follow-through of my years as a package maintainer on KISS Linux with Dylan Araps.
-  - *[[https://github.com/a-schaefers/claudes-workbench][claudes-workbench]]*: Claude leading the local coding models on my own GPU. Claude plans the project, breaks it into tasks small enough for a local model, hands each one to an agent in OpenCode, and reviews every diff before it lands. Frontier judgment, local horsepower.
-  - *[[https://github.com/a-schaefers/backseat-driver][backseat-driver]]*: my tutor for keeping AI-era programmers' fundamentals sharp. Free and open source under the [[https://github.com/a-schaefers/backseat-driver/blob/main/LICENSE][MIT license]].
-  - *[[https://github.com/a-schaefers/.emacs.d][.emacs.d]]*: my Emacs config. It starts in about 0.2s, with everything deferred through use-package. It prefers built-ins (eglot, flymake), runs on vertico/corfu/tree-sitter, and binds the same SLIME-style keys in every language.
-- *2020 – 2025 · ☁️ DevOps @ Upgrade, Inc. · Immaculata Studios, LLC · Skvare, LLC* \\
-  Herded Kubernetes, Terraform (5k+ lines of homegrown modules), AWS, CI/CD pipelines, monitoring, and a Postfix server that sent a million emails a month without landing in spam. Rode the industry's evolution from LAMP-stack monoliths to IaC-driven cloud microservices, right up to the arrival of AI automation, which is when I turned to solo gamedev.
-- *2017 – 2020 · 🐧 Open Source Hermit* \\
-  Spent 10+ hours a day learning Linux from the kernel up. Maintained packages for KISS Linux, wrote docs for Funtoo, and built [[https://github.com/a-schaefers/themelios][Themelios]] (a NixOS ZFS-on-root installer) and [[https://github.com/a-schaefers/spartan-emacs][Spartan Emacs]]. Got commits merged upstream ([[https://bugzilla.kernel.org/show_bug.cgi?id=206741][e.g. libcap]]). Also went viral on Hacker News by booting my Linux distro with Emacs as init ([[https://news.ycombinator.com/item?id=28439275][systemE]]).
+- *[[https://github.com/a-schaefers/workbench][Workbench]]* \\
+  Your lead agent plans and reviews while sandboxed subagents, on your GPU or an API, write and test the code. Works with Claude Code, OpenCode and Antigravity.
+- *[[https://emacs-os.github.io/EaaLM/][EaaLM]]* \\
+  Emacs as a Lisp Machine, an AI-native environment where you and an agent work in the same Emacs, on the same screen. ([[https://github.com/emacs-os/EaaLM][Git]])
+- *[[https://pineroot.net][Pineroot Network]]* \\
+  A private, peer-to-peer digital commonwealth where your identity lives on your own hardware. ([[https://github.com/The-Pineroot-Network/digital-commonwealth][Git]])
+- *[[https://merecatholicity.com][Mere Catholicity]] and [[https://press.merecatholicity.com][Lérins Press]]* \\
+  A library of the Fathers and the classics, and the paperbacks made from it. ([[https://github.com/merecatholicity/merecatholicity.com][Git]])
+- *[[https://enchant.games][Land of Enchantment Games]]* \\
+  My indie game studio.
+- *Heartland Metal Industries, coming soon* \\
+  Fabricated products designed in FreeCAD, for sale on Amazon, Etsy and more.
+- *Before this* \\
+  Five years of DevOps (Kubernetes, Terraform, AWS), and before that a KISS Linux maintainer.
 
 -----
 
-** 🤖 The slop shelf :view:
+** More projects :view:
 :PROPERTIES:
 :CUSTOM_ID: slop-shelf
 :END:
 
-My secondary GitHub, [[https://github.com/el-sloppo][@el-sloppo]], is where I push my favorite AI slop projects. Most of them live under [[https://github.com/emacs-os][Emacs-OS]]:
+Most of these live under [[https://github.com/emacs-os][Emacs-OS]].
 
-- *[[https://github.com/emacs-os/embr.el][embr.el]]*: a web browser inside Emacs. Emacs is the display server and headless Chromium is the renderer, streamed over CDP screencast. It has EXWM-style key passthrough, optional Vimium-style modal navigation, and a native C rendering path built on the Emacs canvas patch. It doubles as a proof of concept for getting that patch mainlined.
-- *[[https://github.com/emacs-os/jellyfin-emms-mpv.el][jellyfin-emms-mpv.el]]*: browse and play your Jellyfin library from Emacs. Music goes through EMMS and video through mpv, with poster galleries, and playback position syncs back so "Continue Watching" stays accurate.
-- *[[https://github.com/emacs-os/elcava][elcava]]*: a cava clone in pure Emacs Lisp. It captures system audio from PipeWire, runs the FFT in Elisp, and draws a live Unicode spectrum in a buffer.
-- *[[https://github.com/emacs-os/el-init][el-init]]*: Emacs as PID 1, for real this time. It's a systemd-inspired service supervisor written in Emacs Lisp, with a dependency graph, targets, an ~M-x elinit~ dashboard and an ~elinitctl~ CLI, plus an optional static-build patchset that turns Emacs into an actual init. It's the spiritual sequel to systemE and the core of Emacs-OS.
+- *[[https://github.com/emacs-os/embr.el][embr.el]]* \\
+  A web browser inside Emacs.
+- *[[https://github.com/emacs-os/el-init][el-init]]* \\
+  Emacs as PID 1.
+- *[[https://github.com/emacs-os/elcava][elcava]]* \\
+  An audio spectrum visualizer in pure Emacs Lisp.
+- *[[https://github.com/emacs-os/jellyfin-emms-mpv.el][jellyfin-emms-mpv.el]]* \\
+  Your Jellyfin library, played from Emacs.
+- *[[https://stasislinux.org][stasis]]* \\
+  My own Linux distro. ([[https://codeberg.org/sta_sis/stasis][Git]])
+- *[[https://github.com/a-schaefers/backseat-driver][backseat-driver]]* \\
+  A tutor for keeping a programmer's fundamentals sharp.
 
 -----
 
