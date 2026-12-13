@@ -108,7 +108,7 @@ Senior DevOps engineer / Full Stack developer, Linux and Emacs hacker, indie dev
 - *[[https://github.com/emacs-os/emacs-os-commander][emacs-os-commander]]* \\
   The buffer where you talk to the agent, on ~C-`~ or ~F12~.
 - *[[https://stasislinux.org][Stasis Linux]]* \\
-  My own Linux distro. ([[https://codeberg.org/sta_sis/stasis][Git]])
+  My own Linux distro. ([[https://github.com/stasislinux/stasis][Git]])
 - *[[https://github.com/emacs-os/embr.el][embr.el]]* \\
   A web browser inside Emacs.
 - *[[https://github.com/emacs-os/mpv-canvas][mpv-canvas.el]]* \\
