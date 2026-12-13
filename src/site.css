@@ -195,11 +195,10 @@
   .course-episodes button:hover { @apply text-sand inset-ring-turq; }
   .course-episodes button[aria-current] { @apply bg-turq text-sky inset-ring-0; }
 
-  /* ---- Projects: About's line as the headline of the view, the project list as a timeline
-     (chile: the first, the one under way), the shelf of more projects. */
-  #text-about p { @apply m-0 text-[.9375rem] leading-[1.5] font-semibold; }
-  #text-about p b { @apply mb-3 block text-[.9375rem] font-medium text-dust; }
-  #outline-container-about { @apply mb-18; }
+  /* ---- Projects: the project list as a timeline (chile: the first, the one under way),
+     the shelf of more projects. About's sentence stays in the page's data as every
+     preview's fallback text (site--fallback), but the sidebar's roles already say it. */
+  #outline-container-about { @apply hidden; }
   #text-quest-log > ul { @apply m-0 list-none p-0; }
   #text-quest-log > ul > li { @apply relative ml-[.45rem] border-l-2 border-l-ridge pt-0 pr-0 pb-10 pl-8; }
   #text-quest-log > ul > li:last-child { @apply border-l-transparent pb-0; }
@@ -240,7 +239,6 @@
     #text-contact > ul > li:nth-child(n+3):nth-last-child(3) { --k: 2; }
     #text-contact > ul > li:nth-child(n+3):nth-last-child(4) { --k: 3; }
     .outline-2 { @apply mb-16; }
-    #outline-container-about { @apply mb-14; }
   }
 
   /* ---- A post (the Blog's and Off the clock's entries): the HTML Org exports for it. */
