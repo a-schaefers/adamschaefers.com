@@ -84,11 +84,11 @@ Senior DevOps engineer / Full Stack developer, Linux and Emacs hacker, indie dev
 - *[[https://enchant.games][Land of Enchantment Games]]* \\
   My indie game studio.
 - *[[https://merecatholicity.com][Mere Catholicity]] and [[https://press.merecatholicity.com][Lérins Press]]* \\
-  A research library, social network and AI librarian for the common faith, with a publishing house of its own, Lérins Press. ([[https://github.com/merecatholicity/merecatholicity.com][Git]])
+  A research library, social network and online Christian community, with a publishing house of its own, Lérins Press. ([[https://github.com/merecatholicity/merecatholicity.com][Git]])
 - *Heartland Metal Industries, coming soon* \\
   Fabricated products designed in FreeCAD, for sale on Amazon, Etsy and more.
 - *Before this* \\
-  Five years of DevOps (Kubernetes, Terraform, AWS), and before that a KISS Linux maintainer.
+  Five years of DevOps @upgrade.com @immaculatastudios.com @skvare.com, and before that a KISS Linux maintainer under Dylan Araps.
 
 -----
 
@@ -96,8 +96,6 @@ Senior DevOps engineer / Full Stack developer, Linux and Emacs hacker, indie dev
 :PROPERTIES:
 :CUSTOM_ID: slop-shelf
 :END:
-
-The Emacs projects live under [[https://github.com/emacs-os][Emacs-OS]].
 
 - *[[https://pineroot.net][Pineroot Network]]* \\
   A private, peer-to-peer digital commonwealth where your identity lives on your own hardware. ([[https://github.com/The-Pineroot-Network/digital-commonwealth][Git]])
