@@ -88,7 +88,7 @@ Senior DevOps engineer / Full Stack developer, Linux and Emacs hacker, indie dev
 - *Heartland Metal Industries, coming soon* \\
   Fabricated products designed in FreeCAD, for sale on Amazon, Etsy and more.
 - *Before this* \\
-  Five years of DevOps (Kubernetes, Terraform, AWS), and before that a KISS Linux maintainer.
+  Five years of DevOps @upgrade.com @immaculatastudios.com @skvare.com, and before that a KISS Linux maintainer under Dylan Araps.
 
 -----
 
