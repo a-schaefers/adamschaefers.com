@@ -43,7 +43,6 @@
 - Latest Work: @@html:<a href="https://enchant.games" target="_blank" rel="noopener">@LandOfEnchantment</a>@@
 - Contact: @@html:<a href="/inquiries/">Send me an email</a>@@
 - Github: [[https://github.com/a-schaefers][a-schaefers]]
-- Twitch: [[https://www.twitch.tv/enchantdev][@enchantdev]]
 
 #+BEGIN_EXPORT html
 <div class="course">
