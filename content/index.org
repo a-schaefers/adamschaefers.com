@@ -89,8 +89,8 @@ Senior DevOps engineer / Full Stack developer, Linux and Emacs hacker, indie dev
   Metal things for the garden, the grill and the garage, designed in FreeCAD, for sale on Amazon, Etsy and more.
 - *[[https://pineroot.net][The Pineroot Network]]* ([[https://github.com/The-Pineroot-Network/digital-commonwealth][Git]]) \\
   A private, peer-to-peer digital commonwealth where your identity lives on your own hardware.
-- *[[https://github.com/a-schaefers/workbench][Workbench AI Harness]]* ([[https://github.com/a-schaefers/workbench][Git]]) \\
-  Turns your coding agent into an orchestrated creative studio. The lead agent plans, reviews and makes images, audio and video while subagents, on your GPU or an API, write, test and run the work. Works with Claude Code, OpenCode and Antigravity.
+- *[[https://github.com/a-schaefers/workbench][WorkbenchAI]]* ([[https://github.com/a-schaefers/workbench][Git]]) \\
+  AI harness plugin. It turns your coding agent into an orchestrated creative studio. The lead agent plans, reviews and makes images, audio and video while subagents, on your GPU or an API, write, test and run the work. Works with Claude Code, OpenCode and Antigravity.
 - *[[https://emacs-os.github.io/EaaLM/][EaaLM]]* ([[https://github.com/emacs-os/EaaLM][Git]]) \\
   Emacs as a Lisp Machine, an AI-native environment where you and an agent work in the same Emacs, on the same screen.
 - *DevOps* \\
