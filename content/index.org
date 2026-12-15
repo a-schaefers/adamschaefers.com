@@ -81,18 +81,18 @@ Senior DevOps engineer / Full Stack developer, Linux and Emacs hacker, indie dev
 :CUSTOM_ID: quest-log
 :END:
 
-- *[[https://enchant.games][Land of Enchantment Games]]* \\
-  My indie game studio. ([[https://github.com/LandOfEnchantment/enchant.games][Git]])
-- *[[https://merecatholicity.com][Mere Catholicity]] and [[https://press.merecatholicity.com][Lérins Press]]* \\
-  A research library, social network and online Christian community, with its own publishing house, Lérins Press. ([[https://github.com/merecatholicity/merecatholicity.com][Git]])
-- *[[https://heartlandmetalindustries.com][Heartland Metal Industries]]* \\
-  Metal things for the garden, the grill and the garage, designed in FreeCAD, for sale on Amazon, Etsy and more. ([[https://github.com/a-schaefers/heartlandmetalindustries.com][Git]])
-- *[[https://pineroot.net][The Pineroot Network]]* \\
-  A private, peer-to-peer digital commonwealth where your identity lives on your own hardware. ([[https://github.com/The-Pineroot-Network/digital-commonwealth][Git]])
-- *[[https://github.com/a-schaefers/workbench][Workbench]]* \\
+- *[[https://enchant.games][Land of Enchantment Games]]* ([[https://github.com/LandOfEnchantment/enchant.games][Git]]) \\
+  My indie game studio.
+- *[[https://merecatholicity.com][Mere Catholicity]] and [[https://press.merecatholicity.com][Lérins Press]]* ([[https://github.com/merecatholicity/merecatholicity.com][Git]]) \\
+  A research library, social network and online Christian community, with its own publishing house, Lérins Press.
+- *[[https://heartlandmetalindustries.com][Heartland Metal Industries]]* ([[https://github.com/a-schaefers/heartlandmetalindustries.com][Git]]) \\
+  Metal things for the garden, the grill and the garage, designed in FreeCAD, for sale on Amazon, Etsy and more.
+- *[[https://pineroot.net][The Pineroot Network]]* ([[https://github.com/The-Pineroot-Network/digital-commonwealth][Git]]) \\
+  A private, peer-to-peer digital commonwealth where your identity lives on your own hardware.
+- *[[https://github.com/a-schaefers/workbench][Workbench AI Harness]]* ([[https://github.com/a-schaefers/workbench][Git]]) \\
   Turns your coding agent into an orchestrated creative studio. The lead agent plans, reviews and makes images, audio and video while subagents, on your GPU or an API, write, test and run the work. Works with Claude Code, OpenCode and Antigravity.
-- *[[https://emacs-os.github.io/EaaLM/][EaaLM]]* \\
-  Emacs as a Lisp Machine, an AI-native environment where you and an agent work in the same Emacs, on the same screen. ([[https://github.com/emacs-os/EaaLM][Git]])
+- *[[https://emacs-os.github.io/EaaLM/][EaaLM]]* ([[https://github.com/emacs-os/EaaLM][Git]]) \\
+  Emacs as a Lisp Machine, an AI-native environment where you and an agent work in the same Emacs, on the same screen.
 - *Before this* \\
   Five years of DevOps with Kubernetes, AWS and Terraform @upgrade.com @immaculatastudios.com @skvare.com, and before that the [[https://github.com/dylanaraps/community/issues/1165#issue-688389481][GNU stack maintainer]] for [[https://github.com/dylanaraps/community/graphs/contributors?all=1][KISS Linux]] under Dylan Araps.
 
@@ -107,8 +107,8 @@ Senior DevOps engineer / Full Stack developer, Linux and Emacs hacker, indie dev
   A pure Emacs Lisp MCP server that lets an agent press keys, run commands and see the screen.
 - *[[https://github.com/emacs-os/emacs-os-commander][emacs-os-commander]]* \\
   The buffer where you talk to the agent, on ~C-`~ or ~F12~.
-- *[[https://stasislinux.org][Stasis Linux]]* \\
-  My own Linux distro. ([[https://github.com/stasislinux/stasis][Git]])
+- *[[https://stasislinux.org][Stasis Linux]]* ([[https://github.com/stasislinux/stasis][Git]]) \\
+  My own Linux distro.
 - *[[https://github.com/emacs-os/embr.el][embr.el]]* \\
   A web browser inside Emacs.
 - *[[https://github.com/emacs-os/mpv-canvas][mpv-canvas.el]]* \\
