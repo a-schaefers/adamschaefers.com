@@ -208,8 +208,9 @@
     @apply absolute top-[.35rem] -left-2 size-[10px] rounded-[50%] border-2 border-sky bg-dust [box-shadow:0_0_0_2px_var(--color-dust)];
   }
   #text-quest-log > ul > li:first-child::before { @apply bg-chile [box-shadow:0_0_0_2px_var(--color-chile)]; }
-  #text-quest-log > ul > li > b:first-child { @apply mb-1 block text-[.9375rem] leading-[1.5]; }
-  #text-quest-log > ul > li > br { @apply hidden; }
+  #text-quest-log > ul > li > b:first-child { @apply text-[.9375rem] leading-[1.5]; }
+  /* The title and its (Git) link share a line; the break after them leaves the gap the title's margin gave. */
+  #text-quest-log > ul > li > br { @apply mb-1 block content-['']; }
   #text-slop-shelf ul { @apply mx-0 mt-6 mb-0 grid list-none grid-cols-[repeat(auto-fit,minmax(17rem,1fr))] gap-4 p-0; }
   #text-slop-shelf li { @apply rounded-xl bg-mesa p-5 text-[.9375rem] text-bone inset-ring inset-ring-ridge; }
 
