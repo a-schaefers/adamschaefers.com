@@ -624,6 +624,11 @@ ideas and facts already in the passage) and a confidence (high, medium, low);
 it adds no facts, arguments or new flourishes, keeps a close call and marks it
 low, and ends with the five most overused patterns and what to prune first.
 
+The rest of the owner's rules against slop and AI-isms (owner, 2026-12-16) live in
+`.claude/rules/writing.md`, which Claude Code loads with this file: the four tests,
+cut first, the machine fingerprints, table stakes and sentence shape. Read it before
+writing anything here. Where it and this file differ, this file wins.
+
 No crouching (owner, 2026-11-05). The book argues for conclusions Adam holds:
 the machine has no mind and never will, its meaning is ours on loan, and the
 mind is made by God. A fair fight is how he gets there. Fairness means stating
