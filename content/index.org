@@ -82,8 +82,8 @@ Senior DevOps engineer / Full Stack developer, Linux and Emacs hacker, indie dev
 
 - *[[https://enchant.games][Land of Enchantment Games]]* ([[https://github.com/LandOfEnchantment/enchant.games][Git]]) \\
   Land of Enchantment Games is an independent game studio based in New Mexico, USA.
-- *[[https://merecatholicity.com][Mere Catholicity]] and [[https://press.merecatholicity.com][Lérins Press]]* ([[https://github.com/merecatholicity/merecatholicity.com][Git]]) \\
-  A research library, social network and online Christian community, with its own publishing house, Lérins Press.
+- *[[https://merecatholicity.com][Mere Catholicity]], [[https://press.merecatholicity.com][Lérins Press]] and [[https://americanpaperbacks.com][American Paperbacks]]* ([[https://github.com/merecatholicity/merecatholicity.com][Git]]) \\
+  A research library, social network and online Christian community, with its own publishing house, Lérins Press. American Paperbacks is the press's imprint for the books, speeches, letters and state papers Americans wrote.
 - *[[https://heartlandmetalindustries.com][Heartland Metal Industries]]* ([[https://github.com/a-schaefers/heartlandmetalindustries.com][Git]]) \\
   Metal things for the garden, the grill and the garage, designed in FreeCAD, for sale on Amazon, Etsy and more.
 - *[[https://pineroot.net][The Pineroot Network]]* ([[https://github.com/The-Pineroot-Network/digital-commonwealth][Git]]) \\
