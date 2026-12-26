@@ -89,12 +89,12 @@ New Mexico now.
   A subdivision of Lérins Press specializing in early American writing
 - [[https://lerinspress.com][LerinsPress.com]] \\
   The publishing arm of Mere Catholicity
-- *MereChristian.com | Mere.faith* (coming soon) \\
-  Ecumenical Christian social media and dating platform for the web, iOS and Android, with MereAI and the MereCatholicity.com research library built in
-- *MereAI.app* (coming soon) \\
+- *MeerChristian.com | Meer.faith* (coming soon) \\
+  Ecumenical Christian social media and dating platform for the web, iOS and Android, with MeerAI and the MereCatholicity.com research library built in
+- *MeerAI.app* (coming soon) \\
   Ecumenical alternative to Magisterium.ai
-- *MereWord.app* (coming soon) \\
-  Ecumenical alternative to Logos and Verbum Bible software, written in Rust, with MereAI integration
+- *MeerWord.app* (coming soon) \\
+  Ecumenical alternative to Logos and Verbum Bible software, written in Rust, with MeerAI integration
 - [[https://merecatholicity.com][MereCatholicity.com]] \\
   Online ecumenical Christian research library
 
