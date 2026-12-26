@@ -26,7 +26,8 @@ function section(org: string, id: string): string {
     return part.slice(part.indexOf(':END:') + 5)
         .replace(/^-----[^]*/m, '')
         .replace(/^#\+BEGIN_EXPORT html\n[^]*?^#\+END_EXPORT\n/gm, '')
-        .replace(/^# .*\n/gm, '');
+        .replace(/^# .*\n/gm, '')
+        .replace(/^#\+(NAME|ATTR_HTML|INCLUDE): .*\n/gm, '');
 }
 
 const code = (s: string) => s.includes('`') ? `\`\` ${s} \`\`` : `\`${s}\``;
