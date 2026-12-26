@@ -7,6 +7,11 @@
 #+OPTIONS: title:nil
 
 #+HTML_HEAD: <meta name="theme-color" content="#FFFFFF">
+# The icon is the A of the name (Belleza) in white on the teal. favicon.svg is the source,
+# the .ico (16, 32, 48) and the phone's PNG (180) are drawn from it.
+#+HTML_HEAD: <link rel="icon" href="/favicon.ico" sizes="32x32">
+#+HTML_HEAD: <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+#+HTML_HEAD: <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 # The page's styles are site.css (Tailwind): the classes in the HTML blocks below
 # are styled there, by name. The fonts are site.css's too, served from here.
 
