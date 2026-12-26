@@ -451,6 +451,13 @@ A failed build shows its error over the page. `scripts/dist.sh` updates
 `make build` elsewhere shows too. Videos come from the media domain, so they
 play locally too. It always shows the drafts (above), whatever `DRAFTS` says.
 
+The GitHub profile page (github.com/a-schaefers, the README of
+../a-schaefers) is written from `content/index.org` by `scripts/github-profile.ts`,
+so it says what the site says, with a code link on every project that has one.
+Never edit that README by hand. Its repository's workflow
+(`.github/workflows/sync.yml` there) runs the script on this one's `master` once
+a day, or at once with `gh workflow run sync.yml -R a-schaefers/a-schaefers`.
+
 Secrets: those the Workers use are Worker secrets (Cloudflare), with no copy
 kept: a lost or leaked one is made again, not restored (`.claude/rules/cicd.md`,
 Credentials, says where each comes from). The exception is a product's signing
