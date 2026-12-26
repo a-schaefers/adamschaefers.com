@@ -273,7 +273,8 @@ Org's heading ids are random; SEED keeps them the same from build to build."
   "The :view: sections of the current buffer, in order: those also tagged
 :noexport: are switched off (the Store, 2026-12-07), and with them their tab
 (`site--tabs'), pages and sitemap rows; removing the tag switches one back on."
-  (let (views)
+  (let ((org-export-filter-link-functions '(site--new-tab))
+        views)
     (org-map-entries
      (lambda ()
        (let ((id (org-entry-get nil "CUSTOM_ID")))
