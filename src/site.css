@@ -144,7 +144,7 @@
   .profile-zoom { all: unset; @apply float-right mb-6 ml-10 block w-72 cursor-zoom-in focus-visible:outline-[2px] focus-visible:outline-turq focus-visible:outline-offset-4; }
   .profile-zoom.is-open img { @apply invisible; }
   .hello-profile { @apply block aspect-[4/5] h-auto w-full object-cover object-[50%_12%]; }
-  #text-about > .profile-zoom ~ p { @apply mt-0 mb-6; }
+  #text-about > .profile-zoom ~ p { @apply mt-0 mb-6 text-[1.35rem] leading-[1.5]; }
   .founded-title { @apply clear-both m-0 pt-10 pb-6 text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
   .founded { @apply m-0 grid list-none grid-cols-2 gap-x-10 p-0 text-[1rem] leading-[1.5] text-dust narrow:grid-cols-1; }
   .founded > li { @apply border-t border-t-ridge pt-5 pb-6; }

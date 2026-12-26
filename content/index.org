@@ -57,7 +57,7 @@
 ** About :view:
 :PROPERTIES:
 :CUSTOM_ID: about
-:DESCRIPTION: Founder, independent systems engineer and creative technologist in New Mexico. I start companies, and I guide other companies into the AI age.
+:DESCRIPTION: I start companies. I guide others into the AI age.
 :END:
 
 #+BEGIN_EXPORT html
@@ -69,13 +69,11 @@
 </dialog>
 #+END_EXPORT
 
-I'm a founder. I start companies, and I guide other companies into the AI age and through it.
+I start companies. I guide others into the AI age.
 
-I'm interested in staff engineering and tech lead roles, and in working with companies on where AI belongs in their engineering and where it doesn't. If that's what you need, @@html:<a href="/inquiries/">send me an email</a>@@.
+From the Pacific Northwest, by way of Hawaiʻi. New Mexico now.
 
-I come to it from ten years of building and running systems, three in open source and seven in DevOps. I maintained the GNU stack for KISS Linux under Dylan Araps, did DevOps at Upgrade and Skvare, and was Senior DevOps at Immaculata Studios. I've seen the industry shift from Ansible and monoliths to Terraformed cloud microservices on Kubernetes, and now AI. These days I build with agents. In [[https://github.com/a-schaefers/workbench][WorkbenchAI]], a lead agent plans and reviews the work, and subagents carry it out.
-
-I was born and raised in the Pacific Northwest, lived in Waiʻanae and worked hospitality in Waikīkī for most of my 20s, and live in New Mexico now. @@html:<a href="/off-the-clock/">Off the clock</a>@@ I play guitar, record music, fly fish and vacation in Greece. Big fan of electronic music, house and techno.
+@@html:<a href="/inquiries/">Write to me</a>@@.
 
 #+HTML: <h3 class="founded-title">Founder of</h3>
 
