@@ -153,7 +153,7 @@ const icon = (paths: string) => unsafeHTML(`<svg viewBox="0 0 24 24" width="24" 
 // The styles of the elements drawn here are Tailwind's utilities (site.css). Some repeat:
 // an entry's title link, the cards that say there's nothing here, and the pager's and a
 // post's newer/older links.
-const TITLE_LINK = 'text-sand no-underline hover:text-turq';
+const TITLE_LINK = 'text-turq hover:text-surf';
 const NOTE_CARD = 'mt-6 bg-mesa px-7 py-6 text-dust inset-ring inset-ring-ridge';
 const PAGER_LINK = 'whitespace-nowrap py-[.6rem] font-semibold text-sand no-underline hover:text-turq hover:underline';
 const POST_LINK = 'block py-2 leading-[1.5] font-semibold text-sand no-underline hover:text-turq hover:underline';

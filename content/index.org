@@ -80,18 +80,24 @@ My code is on [[https://github.com/a-schaefers][GitHub]], and you can @@html:<a 
 :CUSTOM_ID: quest-log
 :END:
 
-- *[[https://enchant.games][Land of Enchantment Games]]* ([[https://github.com/LandOfEnchantment/enchant.games][Git]]) \\
+- *Land of Enchantment Games* \\
   Land of Enchantment Games is an independent game studio based in New Mexico, USA.
-- *[[https://merecatholicity.com][Mere Catholicity]], [[https://press.merecatholicity.com][Lérins Press]] and [[https://americanpaperbacks.com][American Paperbacks]]* ([[https://github.com/merecatholicity/merecatholicity.com][Git]]) \\
+  @@html:<span class="links">@@[[https://enchant.games][enchant.games]] [[https://github.com/LandOfEnchantment/enchant.games][GitHub]]@@html:</span>@@
+- *Mere Catholicity, Lérins Press and American Paperbacks* \\
   A research library, social network and online Christian community, with its own publishing house, Lérins Press. American Paperbacks is the press's imprint for the books, speeches, letters and state papers Americans wrote.
-- *[[https://heartlandmetalindustries.com][Heartland Metal Industries]]* ([[https://github.com/a-schaefers/heartlandmetalindustries.com][Git]]) \\
+  @@html:<span class="links">@@[[https://merecatholicity.com][merecatholicity.com]] [[https://press.merecatholicity.com][press.merecatholicity.com]] [[https://americanpaperbacks.com][americanpaperbacks.com]] [[https://github.com/merecatholicity/merecatholicity.com][GitHub]]@@html:</span>@@
+- *Heartland Metal Industries* \\
   Metal things for the garden, the grill and the garage, designed in FreeCAD, for sale on Amazon, Etsy and more.
-- *[[https://pineroot.net][The Pineroot Network]]* ([[https://github.com/The-Pineroot-Network/digital-commonwealth][Git]]) \\
+  @@html:<span class="links">@@[[https://heartlandmetalindustries.com][heartlandmetalindustries.com]] [[https://github.com/a-schaefers/heartlandmetalindustries.com][GitHub]]@@html:</span>@@
+- *The Pineroot Network* \\
   A private, peer-to-peer digital commonwealth where your identity lives on your own hardware.
-- *[[https://github.com/a-schaefers/workbench][WorkbenchAI]]* ([[https://github.com/a-schaefers/workbench][Git]]) \\
+  @@html:<span class="links">@@[[https://pineroot.net][pineroot.net]] [[https://github.com/The-Pineroot-Network/digital-commonwealth][GitHub]]@@html:</span>@@
+- *WorkbenchAI* \\
   AI harness plugin. It turns your coding agent into an orchestrated creative studio. The lead agent plans, reviews and makes images, audio and video while subagents, on your GPU or an API, write, test and run the work. Works with Claude Code, OpenCode and Antigravity.
-- *[[https://emacs-os.github.io/EaaLM/][EaaLM]]* ([[https://github.com/emacs-os/EaaLM][Git]]) \\
+  @@html:<span class="links">@@[[https://github.com/a-schaefers/workbench][GitHub]]@@html:</span>@@
+- *EaaLM* \\
   Emacs as a Lisp Machine, an AI-native environment where you and an agent work in the same Emacs, on the same screen.
+  @@html:<span class="links">@@[[https://emacs-os.github.io/EaaLM/][emacs-os.github.io/EaaLM]] [[https://github.com/emacs-os/EaaLM][GitHub]]@@html:</span>@@
 - *DevOps* \\
   7 years of DevOps, and 3 before in open source. I've seen the industry shift from Ansible and monoliths to Terraformed cloud microservices on Kubernetes, and now AI. Senior DevOps @immaculatastudios.com, DevOps @skvare.com and @upgrade.com, and before that the [[https://github.com/dylanaraps/community/issues/1165#issue-688389481][GNU stack maintainer]] for [[https://github.com/dylanaraps/community/graphs/contributors?all=1][KISS Linux]] under Dylan Araps.
 
@@ -102,26 +108,36 @@ My code is on [[https://github.com/a-schaefers][GitHub]], and you can @@html:<a 
 :CUSTOM_ID: slop-shelf
 :END:
 
-- *[[https://github.com/emacs-os/emacs-os-mcp][emacs-os-mcp]]* \\
+- *emacs-os-mcp* \\
   A pure Emacs Lisp MCP server that lets an agent press keys, run commands and see the screen.
-- *[[https://github.com/emacs-os/emacs-os-commander][emacs-os-commander]]* \\
+  @@html:<span class="links">@@[[https://github.com/emacs-os/emacs-os-mcp][GitHub]]@@html:</span>@@
+- *emacs-os-commander* \\
   The buffer where you talk to the agent, on ~C-`~ or ~F12~.
-- *[[https://stasislinux.org][Stasis Linux]]* ([[https://github.com/stasislinux/stasis][Git]]) \\
+  @@html:<span class="links">@@[[https://github.com/emacs-os/emacs-os-commander][GitHub]]@@html:</span>@@
+- *Stasis Linux* \\
   My own Linux distro.
-- *[[https://github.com/emacs-os/embr.el][embr.el]]* \\
+  @@html:<span class="links">@@[[https://stasislinux.org][stasislinux.org]] [[https://github.com/stasislinux/stasis][GitHub]]@@html:</span>@@
+- *embr.el* \\
   A web browser inside Emacs.
-- *[[https://github.com/emacs-os/mpv-canvas][mpv-canvas.el]]* \\
+  @@html:<span class="links">@@[[https://github.com/emacs-os/embr.el][GitHub]]@@html:</span>@@
+- *mpv-canvas.el* \\
   Video inside an Emacs buffer, played by mpv straight into an Emacs 32 canvas image.
-- *[[https://github.com/emacs-os/el-init][el-init]]* \\
+  @@html:<span class="links">@@[[https://github.com/emacs-os/mpv-canvas][GitHub]]@@html:</span>@@
+- *el-init* \\
   Emacs as PID 1.
-- *[[https://github.com/emacs-os/elcava][elcava]]* \\
+  @@html:<span class="links">@@[[https://github.com/emacs-os/el-init][GitHub]]@@html:</span>@@
+- *elcava* \\
   An audio spectrum visualizer in pure Emacs Lisp.
-- *[[https://github.com/emacs-os/jellyfin-emms-mpv.el][jellyfin-emms-mpv.el]]* \\
+  @@html:<span class="links">@@[[https://github.com/emacs-os/elcava][GitHub]]@@html:</span>@@
+- *jellyfin-emms-mpv.el* \\
   Your Jellyfin library, played from Emacs.
-- *[[https://github.com/emacs-os/jellyfin.el][jellyfin.el]]* \\
+  @@html:<span class="links">@@[[https://github.com/emacs-os/jellyfin-emms-mpv.el][GitHub]]@@html:</span>@@
+- *jellyfin.el* \\
   A Jellyfin API client library for Emacs.
-- *[[https://github.com/a-schaefers/backseat-driver][backseat-driver]]* \\
+  @@html:<span class="links">@@[[https://github.com/emacs-os/jellyfin.el][GitHub]]@@html:</span>@@
+- *backseat-driver* \\
   A tutor for keeping a programmer's fundamentals sharp.
+  @@html:<span class="links">@@[[https://github.com/a-schaefers/backseat-driver][GitHub]]@@html:</span>@@
 
 -----
 
