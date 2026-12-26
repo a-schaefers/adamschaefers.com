@@ -7,7 +7,7 @@
      contact form) and site.el writes (the menu and the footer) carries Tailwind's utility
      classes itself.
    - Markup Org writes (the sections, lists and posts exported from index.org and the
-     collections) and index.org's own HTML blocks (the sidebar, the products) keep their
+     collections) and index.org's own HTML blocks (About's photo, the course, the products) keep their
      semantic class names, styled below with @apply as components. Their rules keep the
      selectors and order they always had, so the cascade among them is unchanged.
    Tailwind's own reset (preflight) is left out: the site is built on the browser's
@@ -25,10 +25,9 @@
 @source not inline("outline-2");
 
 /* The site's breakpoints, exactly: phones and narrow windows get the one-column page and
-   the bottom tab bar; narrower still, products stack; tall windows keep the sidebar in view. */
+   the bottom tab bar; narrower still, products stack. */
 @custom-variant phone (@media (max-width: 56rem));
 @custom-variant narrow (@media (max-width: 40rem));
-@custom-variant tall (@media (min-height: 56rem));
 
 @theme {
   /* makotofujimura.com's colors: ink on white, one deep teal, cream. The names are the roles
@@ -126,38 +125,24 @@
 @layer components {
   /* ---- The page: index.org's export */
 
-  /* The sidebar (index.org's Contact section) on the left, the view (#app) on the right. */
-  #content {
-    @apply mx-auto grid max-w-[70rem] grid-cols-[17rem_minmax(0,44rem)] justify-center gap-x-[clamp(3rem,7vw,6.5rem)] px-8 pt-16 pb-24;
-  }
+  /* One column: the view (#app), then the Emacs course above the footer. */
+  #content { @apply mx-auto max-w-[48rem] px-8 pt-16 pb-12; }
   #content hr { @apply hidden; }
-  #app { @apply col-start-2 row-start-1 min-w-0; }
-  .outline-2 { @apply col-start-2 mb-20; }
+  .outline-2 { @apply mb-20; }
   .outline-2:last-child { @apply mb-0; }
-  #outline-container-contact { align-self: start; @apply col-start-1 row-[1/span_12] m-0 tall:sticky tall:top-16; }
-  /* Section headings that are there for screen readers only. */
-  #contact, #outline-container-about > h2 { @apply absolute size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]; }
-
-  /* ---- The sidebar: the profile photo (it grows into a large view on a click,
-     js/profile.ts), the name as a link home, the roles as labels in the link blue, drawn
-     like GitHub's issue labels. */
-  .hello-profile { @apply block size-34 rounded-[50%] object-cover object-[50%_30%] ring-1 ring-sand/25 ring-offset-3 ring-offset-sky; }
-  /* The name is the menu's, top left (site--nav); here it is for screen readers. */
-  .name { @apply absolute m-0 size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]; }
+  /* The course's heading is for screen readers: its title link says it. */
+  #course { @apply absolute size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]; }
   .wordmark { -webkit-text-stroke: .025em currentColor; }
-  .roles { @apply mx-0 mt-6 mb-7 flex flex-wrap gap-1.5; }
-  .roles span { @apply whitespace-nowrap rounded-full border border-turq/40 bg-turq/15 px-2 py-px text-[.75rem] leading-[1.5] font-medium text-turq; }
-  /* Beside the page, two even rows the width of the sidebar: the last role goes up beside
-     the first, and each row fills. */
-  @media (min-width: 56.01rem) {
-    .roles span { @apply order-2 grow text-center; }
-    .roles span:first-child { @apply order-0; }
-    .roles span:last-child { @apply order-1; }
-  }
-  .profile-zoom { all: unset; @apply block w-fit cursor-zoom-in rounded-[50%] focus-visible:outline-[2px] focus-visible:outline-turq focus-visible:outline-offset-6; }
+
+  /* ---- About: the roles as labels, then the photo (it grows into a large view on a click,
+     src/profile.ts) with the words beside it. */
+  #text-about { @apply flow-root text-[1.125rem] leading-[1.6]; }
+  .roles { @apply mx-0 mt-0 mb-10 flex flex-wrap gap-1.5; }
+  .roles span { @apply whitespace-nowrap rounded-full border border-turq/40 bg-turq/15 px-2.5 py-px text-[.8rem] leading-[1.6] font-medium text-turq; }
+  .profile-zoom { all: unset; @apply float-right mb-6 ml-10 block w-72 cursor-zoom-in focus-visible:outline-[2px] focus-visible:outline-turq focus-visible:outline-offset-4; }
   .profile-zoom.is-open img { @apply invisible; }
-  .home-link { @apply block text-inherit no-underline; }
-  .home-link:hover .roles span { @apply border-turq; }
+  .hello-profile { @apply block aspect-[4/5] h-auto w-full object-cover object-[50%_12%]; }
+  #text-about > .profile-zoom ~ p { @apply mt-0 mb-6; }
   .photo-dialog { @apply max-h-none max-w-none cursor-zoom-out touch-pinch-zoom overflow-visible border-0 bg-transparent p-0; }
   .photo-dialog:focus { @apply outline-none; }
   .photo-dialog img { @apply block h-auto max-h-[86vh] w-auto max-w-[min(86vw,640px)] shadow-[0_30px_80px_rgba(0,0,0,.18)] ring-1 ring-sand/15; }
@@ -168,22 +153,13 @@
     .photo-dialog[open]::backdrop { @apply animate-backdrop-in; }
   }
 
-  /* The contact list: the latest work and a way to get in touch as featured links, the
-     socials as a row of icons (their labels stay, for screen readers). */
-  #text-contact > ul { @apply m-0 flex list-none flex-wrap gap-2 p-0; }
-  #text-contact > ul > li { @apply text-[0px]; }
-  #text-contact > ul > li:nth-child(-n+2) { @apply basis-full border-t border-t-ridge px-0 py-4 text-[.85rem] text-dust; }
-  #text-contact > ul > li:nth-child(2) { @apply mx-0 -mt-2 mb-2 border-b border-b-ridge; }
-  #text-contact > ul > li:nth-child(-n+2) a { @apply block text-[.9375rem] font-semibold text-sand no-underline; }
-  #text-contact > ul > li:nth-child(n+3) a { @apply flex size-10 items-center justify-center rounded-[50%] bg-mesa text-sand no-underline inset-ring inset-ring-ridge; }
-  #text-contact > ul > li:nth-child(n+3) a::before { content: ""; @apply size-[1.1rem] bg-current mask-(--icon) mask-contain mask-center mask-no-repeat; }
-  #text-contact > ul > li a:hover { @apply text-turq; }
-  #text-contact > ul > li:nth-child(n+3) a:hover { @apply inset-ring-turq; }
-  #text-contact > ul a[href*="github.com"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8'/%3E%3C/svg%3E"); }
-
   /* The Emacs course: a thumbnail until played, then YouTube's player (js/course.ts). */
-  .course { @apply mt-8; }
-  .course-title { @apply mx-0 mt-0 mb-3 text-[.9375rem] font-semibold; }
+  .course { @apply mt-24 grid grid-cols-[15rem_minmax(0,1fr)] grid-rows-[1fr_auto_auto_1fr] items-end gap-x-8 border-t border-t-ridge pt-10; }
+  .course-player { @apply col-start-1 row-[1/span_4]; }
+  .course-title { @apply m-0 text-[1.1rem] font-semibold; }
+  /* Playing, the video takes the width of the page. */
+  .course:has(iframe) { @apply grid-cols-1 grid-rows-none; }
+  .course:has(iframe) .course-player { @apply row-auto mt-4; }
   .course-title a { @apply text-sand no-underline; }
   .course-title a:hover { @apply text-turq; }
   .course-player { @apply aspect-video overflow-hidden rounded-xl bg-mesa; }
@@ -197,7 +173,7 @@
     @apply absolute inset-0 m-auto size-13 rounded-[50%] bg-turq bg-size-[1.2rem] bg-position-[58%_50%] bg-no-repeat shadow-[0_0_0_6px_rgba(255,255,255,.45)];
   }
   .course-play:hover::after { @apply bg-surf; }
-  .course-now { @apply mx-0 my-3 min-h-[2.8em] text-[.85rem] leading-[1.5] text-bone; }
+  .course-now { @apply mx-0 mt-1 mb-4 text-[.85rem] leading-[1.5] text-bone; }
   .course-now b { @apply mr-1 text-turq tabular-nums; }
   .course-now .len { @apply whitespace-nowrap text-dust; }
   .course-episodes { @apply m-0 flex list-none flex-wrap gap-2 p-0; }
@@ -208,9 +184,7 @@
   .course-episodes button[aria-current] { @apply bg-turq text-sky inset-ring-0; }
 
   /* ---- Projects: the project list as a timeline (chile: the first, the one under way),
-     the shelf of more projects. About's sentence stays in the page's data as every
-     preview's fallback text (site--fallback), but the sidebar's roles already say it. */
-  #outline-container-about { @apply hidden; }
+     the shelf of more projects. */
   /* The home page's sections are headings, not titles: the text face, teal and italic. */
   :is(#outline-container-quest-log, #outline-container-slop-shelf) > h2 { @apply font-sans text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
   #text-quest-log > ul { @apply m-0 list-none p-0; }
@@ -227,37 +201,18 @@
   #text-slop-shelf ul { @apply mx-0 mt-6 mb-0 grid list-none grid-cols-[repeat(auto-fit,minmax(17rem,1fr))] gap-4 p-0; }
   #text-slop-shelf li { @apply rounded-xl bg-mesa p-5 text-[.9375rem] text-bone inset-ring inset-ring-ridge; }
 
-  /* ---- Phones: the sidebar becomes a compact header, then one column: name through
-     socials on top, then the view, then the course. */
+  /* ---- Phones */
   @variant phone {
-    #content { @apply flex flex-col px-5 pt-8 pb-16; }
-    #outline-container-contact, #text-contact { @apply contents; }
-    #app { @apply order-1 mt-14; }
-    .course { @apply order-2 mt-16 border-t border-t-ridge pt-12; }
-    .contact-head { @apply mb-6 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-5; }
-    .hello-profile { @apply size-22; }
-    .roles { @apply m-0 gap-1; }
-    .roles span { @apply text-[.7rem]; }
-    /* Latest Work and Contact side by side, sized like the roles line. */
-    #text-contact > ul { @apply gap-0; }
-    #text-contact > ul > li:nth-child(-n+2) { @apply m-0 min-w-0 flex-1 basis-0 border-t border-b border-t-ridge border-b-ridge px-0 py-3 text-[.8rem]; }
-    #text-contact > ul > li:nth-child(2) { @apply pl-4; }
-    #text-contact > ul > li:nth-child(-n+2) a { @apply text-[.85rem] wrap-anywhere; }
-    /* The socials sit small in the page's top right corner, above the name and out of the
-       flow; they scroll away with the page. */
-    #content { @apply relative; }
-    #text-contact > ul > li:nth-child(n+3) { @apply absolute -top-8 right-[calc(1.25rem+var(--k)*2.25rem)]; }
-    #text-contact > ul > li:nth-child(n+3) a { @apply size-8; }
-    #text-contact > ul > li:nth-child(n+3) a::before { @apply size-[.9rem]; }
-    #text-contact > ul > li:nth-child(n+3):nth-last-child(1) { --k: 0; }
-    #text-contact > ul > li:nth-child(n+3):nth-last-child(2) { --k: 1; }
-    #text-contact > ul > li:nth-child(n+3):nth-last-child(3) { --k: 2; }
-    #text-contact > ul > li:nth-child(n+3):nth-last-child(4) { --k: 3; }
+    #content { @apply px-5 pt-12 pb-10; }
     .outline-2 { @apply mb-16; }
+    .profile-zoom { @apply float-none mb-8 ml-0 w-full; }
+    .course { @apply mt-16 grid-cols-1 grid-rows-none; }
+    .course-player { @apply row-auto mb-4; }
+    .course-title { @apply row-auto; }
   }
 
   /* ---- A post (the Blog's and Off the clock's entries): the HTML Org exports for it. */
-  .post { @apply text-[1.0625rem] leading-[1.6]; }
+  .post { @apply text-[1.125rem] leading-[1.6]; }
   .post h3, .post h4, .post h5 { @apply mx-0 mt-10 mb-3 leading-[1.5] font-semibold; }
   .post h3 { @apply text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
   .post h4 { @apply text-[1.2rem] leading-[1.35] font-medium; }

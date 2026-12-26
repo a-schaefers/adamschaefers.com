@@ -20,29 +20,11 @@
 
 -----
 
-** Contact
+# On every page, above the footer.
+** Emacs course
 :PROPERTIES:
-:CUSTOM_ID: contact
+:CUSTOM_ID: course
 :END:
-
-#+BEGIN_EXPORT html
-<div class="contact-head">
-  <button type="button" class="profile-zoom" aria-label="Enlarge photo of Adam Schaefers">
-    <img src="images/me-thumb.webp" width="480" height="480" class="hello-profile" alt="">
-  </button>
-  <a class="home-link" href="/" aria-label="Adam Schaefers, back to top">
-    <h1 class="name">Adam Schaefers</h1>
-    <p class="roles"><span>Senior DevOps Engineer</span> <span>Full-Stack Developer</span> <span>Systems Architect</span> <span>Founder</span></p>
-  </a>
-</div>
-<dialog class="photo-dialog" aria-label="Photo of Adam Schaefers">
-  <img src="me.jpeg" width="1080" height="1920" alt="Adam Schaefers" loading="lazy">
-</dialog>
-#+END_EXPORT
-
-- Latest Work: @@html:<a href="https://enchant.games" target="_blank" rel="noopener">@LandOfEnchantment</a>@@
-- Contact: @@html:<a href="/inquiries/">Send me an email</a>@@
-- Github: [[https://github.com/a-schaefers][a-schaefers]]
 
 #+BEGIN_EXPORT html
 <div class="course">
@@ -66,12 +48,30 @@
 
 -----
 
+# DESCRIPTION is also the home page's link preview, and that of any page without its own.
 ** About :view:
 :PROPERTIES:
 :CUSTOM_ID: about
+:DESCRIPTION: Senior DevOps engineer / Full Stack developer, Linux and Emacs hacker, indie developer in New Mexico.
 :END:
 
-Senior DevOps engineer / Full Stack developer, Linux and Emacs hacker, indie developer in New Mexico.
+#+BEGIN_EXPORT html
+<p class="roles"><span>Senior DevOps Engineer</span> <span>Full-Stack Developer</span> <span>Systems Architect</span> <span>Founder</span></p>
+<button type="button" class="profile-zoom" aria-label="Enlarge photo of Adam Schaefers">
+  <img src="me.jpeg" width="1080" height="1920" class="hello-profile" alt="Adam Schaefers">
+</button>
+<dialog class="photo-dialog" aria-label="Photo of Adam Schaefers">
+  <img src="me.jpeg" width="1080" height="1920" alt="Adam Schaefers" loading="lazy">
+</dialog>
+#+END_EXPORT
+
+I'm a senior DevOps engineer and full-stack developer, a Linux and Emacs hacker, and an indie developer in New Mexico.
+
+I founded [[https://enchant.games][Land of Enchantment Games]] and [[https://merecatholicity.com][Mere Catholicity]]. The rest of what I'm working on is on the @@html:<a href="/">front page</a>@@.
+
+I was born and raised in the Pacific Northwest, and I lived in Waiʻanae and worked hospitality in Waikīkī for most of my 20s. @@html:<a href="/off-the-clock/">Off the clock</a>@@ I play guitar, record music, fly fish and vacation in Greece.
+
+My code is on [[https://github.com/a-schaefers][GitHub]], and you can @@html:<a href="/inquiries/">send me an email</a>@@.
 
 -----
 

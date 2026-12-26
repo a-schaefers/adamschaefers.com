@@ -1,12 +1,12 @@
-// The site is one page. The sidebar and the menu are static HTML (index.org, site.el);
-// this marks the open tab and renders one view at a time beside them from the #site-data
+// The site is one page. The menu and the Emacs course are static HTML (site.el, index.org);
+// this marks the open tab and renders one view at a time between them from the #site-data
 // JSON that site.el builds, so every view is already loaded and switching never loads a
 // page. Each view has its own address, where site.el writes the same page with that
 // view's link preview (and the view itself drawn, so it shows before this script runs),
 // so the address bar always holds a link that shares as the view on screen:
 //   / (Projects)  /store/  /store/backseat-driver/ (the store at that product; the Store
 //   is switched off since 2026-12-07, below, and its addresses redirect to /inquiries/)
-//   /inquiries/  /sitemap/
+//   /about/  /inquiries/  /sitemap/
 //   /privacy-policy/  /terms-of-service/ (linked from the footer)
 //   /blog/  /blog/2/  /blog/<entry slug>/, and the same under /off-the-clock/
 //   (and in a local build, /blog/<draft slug>/: the address it will have once it's live)
@@ -62,10 +62,11 @@ const collections = data.collections;
 // label and icon; the labels come here in #site-data): the route each opens and what it
 // shows (index.org sections by CUSTOM_ID, or a collection by name).
 const SHOWS: Omit<View, 'label'>[] = [
-    { route: 'quest-log', sections: ['about', 'quest-log', 'slop-shelf'] },
+    { route: 'quest-log', sections: ['quest-log', 'slop-shelf'] },
     { route: 'blog', collection: 'blog' },
     { route: 'off-the-clock', collection: 'off-the-clock' },
     { route: 'store', sections: ['store'] },
+    { route: 'about', sections: ['about'] },
     { route: 'inquiries', sections: ['inquiries'] },
 ];
 // A view whose sections this build didn't publish is switched off: no tab, no address, no
@@ -89,7 +90,7 @@ const pageCount = (c: Collection) => Math.max(1, Math.ceil(c.entries.length / c.
 // The view a route names ('store', 'blog/2', 'blog/<entry slug>', '' for the home page), or
 // null when it names none (an entry since removed among them).
 function parse(route: string): Route | null {
-    if (!route || route === 'about' || route === 'slop-shelf') return { tab: DEFAULT };
+    if (!route || route === 'slop-shelf') return { tab: DEFAULT };
     if (route === 'sitemap') return { tab: 'sitemap' };
     const [name, rest] = route.split(/\/(.*)/s);
     if (name === 'license' && rest) return { tab: 'license', session: rest };
@@ -229,7 +230,7 @@ const entry = (route: string, e: Entry) => e.video ? html`
 
 // A page of a listing's entries (or its drafts).
 const entries = (route: string, shown: Entry[]) => html`<ol class=${shown.some(e => e.video)
-    ? 'travelogs m-0 mt-6 grid list-none grid-cols-[repeat(2,minmax(0,17rem))] gap-x-4 gap-y-8 p-0'
+    ? 'travelogs m-0 mt-6 grid list-none grid-cols-[repeat(3,minmax(0,1fr))] phone:grid-cols-[repeat(2,minmax(0,1fr))] gap-x-4 gap-y-8 p-0'
     : 'entries m-0 mt-6 list-none p-0'}>${shown.map(e => entry(route, e))}</ol>`;
 
 function listing(route: string, c: Collection, page: number) {
@@ -394,6 +395,7 @@ function show() {
     mountContactForms(app);
     mountStore(app);
     mountLicense(app);
+    mountProfileZoom(app);
     zoomPictures(app);
     linkHeadings(app);
     anchorLinks(app, at);
@@ -453,8 +455,7 @@ nav.addEventListener('click', e => {
     }
 });
 
-// The sidebar's photo and course player (index.org's Contact section, on every page).
-mountProfileZoom();
+// The Emacs course's player (index.org), above the footer on every page.
 mountCourse();
 document.getElementById('year')!.textContent = String(new Date().getFullYear());
 addEventListener('popstate', show);

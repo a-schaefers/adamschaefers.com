@@ -29,7 +29,7 @@ exported without its `:view:` sections; those sections and the collections
 load carries everything. The menu is static HTML (`site-tabs` in `site.el`:
 each tab's route, address, label and icon); `src/app.ts` (lit-html, from npm)
 marks the open tab and renders one view at a time from it. The build also draws
-each page's own view into its `<main>` (the home's three sections, a view's
+each page's own view into its `<main>` (the home's two sections, a view's
 section; the collections' listings and the sitemap only app.ts draws), so it is
 on screen before the script runs, which clears and redraws it. Each view
 has a real address (`/` for Projects, `/inquiries/`, `/sitemap/`, and for
@@ -45,11 +45,11 @@ and app.ts follows bare `#anchors` on the page they're on. Old hash routes
 (`/#store`, still in links out there) show the view and give way to its
 address. Link views by address (`<a href="/inquiries/">`), not `#inquiries`.
 A section is shown by tagging it `:view:` and listing it under a tab
-in `TABS` in `src/app.ts` (Projects shows the project list, `quest-log`, and More projects, `slop-shelf`; `about` is there too but hidden, its sentence being the previews' fallback text); the tab itself is in `site-tabs` in `site.el`.
+in `TABS` in `src/app.ts` (Projects shows the project list, `quest-log`, and More projects, `slop-shelf`; About's `:DESCRIPTION:` is the previews' fallback text); the tab itself is in `site-tabs` in `site.el`.
 All the code is TypeScript, and npm manages everything from outside
 (`package.json`, pinned; nothing vendored). `make build` compiles first
 (`scripts/build.ts`): esbuild bundles `src/app.ts` and all it imports (lit-html,
-`src/contact.ts`, `src/store.ts`, the sidebar's `src/profile.ts` and `src/course.ts`,
+`src/contact.ts`, `src/store.ts`, the About photo's `src/profile.ts`, the course's `src/course.ts`,
 `src/zoom.ts`, which they, the store and posts enlarge pictures with, `src/copylink.ts`,
 the copy-link icon on products and post headings, and `src/video.ts`, the videos'
 streaming) into one `js/app.<hash>.js`, and hls.js apart into `js/hls.<hash>.js`
@@ -60,10 +60,10 @@ into `site.<hash>.css`; a browser keeps both for good, a change being a new name
 `tsconfig.json`: the browser's code, each Worker, their tests, the Node scripts).
 Node runs the tests and scripts as they are (`node scripts/check-dist.ts`), and
 wrangler compiles the Workers.
-The sidebar (index.org's Contact section) and the footer (`site.el`, with
-the Sitemap, Privacy and Terms links) are written once and frame every view.
-The sidebar's avatar is `images/me-thumb.webp`, a 480px crop of `me.jpeg`,
-which only the zoom loads (lazy; fetched when the avatar is pointed at); the
+The menu (the name at its left), the Emacs course (index.org's Emacs course
+section) and the footer (`site.el`, with the GitHub, Sitemap, Privacy and Terms
+links) are written once and frame every view, in one column. The profile photo
+(`me.jpeg`) is on the About page (`/about/`) only, and grows on a click. The
 course's thumbnails are `images/course/<video id>.jpg`, served from here so a
 page view reaches no YouTube server.
 The privacy policy and terms of service (`/privacy-policy/`,
@@ -85,10 +85,10 @@ poster, and `images/og-2026-12-13.jpg` (the 1200x630 card of the profile photo, 
 roles). `index.html` carries the home page's preview tags.
 The styles are Tailwind (v4), configured in `src/site.css`: the palette, fonts and
 animations are its theme, and its breakpoints are `phone:` (the bottom tab bar
-and one column, up to 56rem), `narrow:` (40rem) and `tall:`. Markup the
+up to 56rem) and `narrow:` (40rem). Markup the
 TypeScript renders (`src/`) and `site.el` writes (the menu's and footer's
 frames) carries utility classes. Markup Org writes and index.org's own HTML
-blocks (the sidebar, the products) keep semantic classes, styled in `site.css`
+blocks (About's photo, the course, the products) keep semantic classes, styled in `site.css`
 with `@apply`; Tailwind reads only `src/` and `site.el` for classes, so a
 utility class in index.org does nothing. No preflight: the browser's defaults
 are the reset, with `site.css`'s base layer on top. Org's section wrappers are
@@ -283,10 +283,10 @@ videos up on 2026-10-14 were remade with it from what was live (each MP4
 28-48% lighter, SSIM 0.96-0.99 against the old one); the old files are in
 `~/media-originals-2026-10-14/` on Adam's machine.
 
-The fonts are npm packages, listed in `site-fonts` in `site.el`: Fira Code
-(the firacode package's variable font, preloaded; enchant.games' typeface, and
-the colors are enchant.games' too) and the flag font, which draws flag emoji
-Windows lacks.
+The fonts are npm packages, listed in `site-fonts` in `site.el`: Hanken
+Grotesk (the text, preloaded), Belleza (the name and the page titles), Fira Code
+(code) and the flag font, which draws flag emoji Windows lacks. The colors and
+the type follow makotofujimura.com.
 The build publishes each under a hashed name in `fonts/` and points `site.css`
 at it, so browsers keep them for good. Nothing loads from Google Fonts. See
 `static/fonts/README.md`.

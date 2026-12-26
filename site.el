@@ -626,6 +626,7 @@ Missing is an error in CI; a local build without the network writes 0."
     ("blog" "/blog/" "Blog" "<path d=\"M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z\"/><path d=\"M4 21V5M8 7h6M8 11h6\"/>")
     ("off-the-clock" "/off-the-clock/" "Off the clock" "<path d=\"M4 15v-3a8 8 0 0 1 16 0v3\"/><rect x=\"3\" y=\"14\" width=\"4\" height=\"7\" rx=\"1.5\"/><rect x=\"17\" y=\"14\" width=\"4\" height=\"7\" rx=\"1.5\"/>")
     ("store" "/store/" "Store" "<path d=\"M5 8h14l-1 12H6z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/>")
+    ("about" "/about/" "About" "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>")
     ("inquiries" "/inquiries/" "Contact" "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3 7 9 6 9-6\"/>"))
   "The menu, in order: each tab's route (TABS in src/app.ts says what it shows),
 address, label and icon (24x24 paths drawn with currentColor; phones show it over
@@ -642,14 +643,14 @@ view is published (in `site--sections'; :noexport: switches it off)."
 (defconst site-tab-class
   (concat "flex items-center border-b-2 border-transparent py-[.4rem] text-[.9375rem] font-medium text-sand no-underline "
           "hover:text-turq aria-[current]:border-turq aria-[current]:text-turq [&>svg]:hidden "
-          "phone:flex-1 phone:flex-col phone:gap-[.2rem] phone:border-b-0 phone:py-[.3rem] phone:text-[.75rem] phone:font-medium "
+          "phone:flex-1 phone:flex-col phone:gap-[.2rem] phone:border-b-0 phone:py-[.3rem] phone:text-[.7rem] phone:font-medium "
           "phone:whitespace-nowrap phone:aria-[current]:text-turq phone:[&>svg]:block")
   "A tab's classes (Tailwind's utilities, site.css, which reads this file for them):
 plain words at the top on desktop, the open one underlined; on phones, an icon over
 its label in the bottom bar.")
 (defconst site-share-image "images/og-2026-12-13.jpg"
   "The preview picture (1200x630): the profile photo, name and roles.")
-(defconst site-home-views '("about" "quest-log" "slop-shelf")
+(defconst site-home-views '("quest-log" "slop-shelf")
   "Views shown together as the home page: no page of their own.")
 (defconst site-sitemap-description "Every page and post on adamschaefers.com."
   "The sitemap view's preview text (src/app.ts draws the view; no Org section).")
@@ -707,8 +708,8 @@ its label in the bottom bar.")
      "\n")))
 
 (defun site--fallback (views)
-  "The preview text a page without its own falls back on: the About section's."
-  (site--summary (alist-get 'html (seq-find (lambda (v) (equal (alist-get 'id v) "about")) views))))
+  "The preview text a page without its own falls back on: the About section's DESCRIPTION."
+  (site--summary (alist-get 'description (seq-find (lambda (v) (equal (alist-get 'id v) "about")) views))))
 
 (defun site--entry-page (route entry fallback)
   "ENTRY's page in collection ROUTE (as `site--share-pages' lists it)."
@@ -796,8 +797,8 @@ for the page at PATH (`site--frame')."
   "The menu, static HTML on every page: there before the script runs, and crawlers
 read it.  src/app.ts marks the open tab (aria-current), and `site--frame' marks it
 first for a page that has one.  The classes are Tailwind's (site.css)."
-  (concat "<nav id=\"site-nav\" class=\"site-nav mx-auto box-border flex max-w-[70rem] items-center justify-between px-8 pt-6 pb-0 phone:px-5 phone:pt-5\" aria-label=\"Main\">"
-          "<a class=\"wordmark font-mark text-[2.75rem] leading-[1] whitespace-nowrap text-sand no-underline hover:text-sand phone:text-[2.1rem]\" href=\"/\">Adam Schaefers</a>"
+  (concat "<nav id=\"site-nav\" class=\"site-nav mx-auto box-border flex max-w-[52rem] items-center justify-between px-8 pt-6 pb-0 phone:px-5 phone:pt-5\" aria-label=\"Main\">"
+          "<h1 class=\"m-0 text-[1rem] leading-[1] font-normal\"><a class=\"wordmark font-mark text-[2.75rem] leading-[1] whitespace-nowrap text-sand no-underline hover:text-sand phone:text-[2.1rem]\" href=\"/\">Adam Schaefers</a></h1>"
           "<div class=\"site-tabs flex justify-end gap-7 phone:fixed phone:inset-x-0 phone:bottom-0 phone:z-10 phone:justify-around phone:gap-0 phone:border-t phone:border-t-ridge phone:bg-sky/95 phone:px-0 phone:pt-[.4rem] phone:pb-[calc(.4rem+env(safe-area-inset-bottom))] phone:backdrop-blur-[8px]\">"
           (mapconcat (pcase-lambda (`(,route ,href ,label ,icon))
                        (format "<a class=\"%s\" href=\"%s\" data-route=\"%s\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">%s</svg><span>%s</span></a>"
@@ -955,7 +956,7 @@ and the same page at every view's address under build/."
               (pages (site--share-pages views collections))
               ;; Its own page for each draft, but none in the sitemap.
               (drafts (site--draft-pages views collections))
-              (home (site--summary (alist-get 'html (seq-find (lambda (v) (equal (alist-get 'id v) "about")) views))))
+              (home (site--fallback views))
               (org-export-exclude-tags '("noexport" "view"))
               (org-html-head-extra
                (concat ;; Each page's link preview goes here (site--page).
@@ -975,7 +976,7 @@ and the same page at every view's address under build/."
               ;; Emacs icon is Emacs's own (static/images/emacs.svg, GPLv3+, its notice kept).
               (org-html-postamble
                (lambda (_)
-                 (format "<footer class=\"site-footer mx-auto max-w-[70rem] px-8 pt-0 pb-12 text-center text-[.85rem] text-dust\">© <span id=\"year\">%s</span> adamschaefers.com · <a href=\"/sitemap/\">Sitemap</a> · <a href=\"/privacy-policy/\">Privacy</a> · <a href=\"/terms-of-service/\">Terms</a><br><span class=\"mt-2 inline-flex flex-wrap items-center justify-center gap-1\">Made with <svg class=\"text-chile\" role=\"img\" aria-label=\"love\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 21s-7.5-4.6-10-9.3C.4 8.5 2 4.5 5.8 4c2.3-.3 4.4 1 6.2 3.2C13.8 5 15.9 3.7 18.2 4 22 4.5 23.6 8.5 22 11.7 19.5 16.4 12 21 12 21z\"/></svg> in <a class=\"inline-flex\" target=\"_blank\" rel=\"noopener\" href=\"https://www.gnu.org/software/emacs/\"><img src=\"images/emacs.svg\" alt=\"GNU Emacs\" width=\"16\" height=\"16\" loading=\"lazy\"></a><span>Emacs <a target=\"_blank\" rel=\"noopener\" href=\"https://orgmode.org/\">Org mode</a> · <a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/a-schaefers/adamschaefers.com/tree/master/content\">the source</a></span></span></footer>"
+                 (format "<footer class=\"site-footer mx-auto max-w-[48rem] px-8 pt-0 pb-12 text-center text-[.85rem] text-dust\">© <span id=\"year\">%s</span> adamschaefers.com · <a href=\"https://github.com/a-schaefers\" target=\"_blank\" rel=\"noopener\">GitHub</a> · <a href=\"/sitemap/\">Sitemap</a> · <a href=\"/privacy-policy/\">Privacy</a> · <a href=\"/terms-of-service/\">Terms</a><br><span class=\"mt-2 inline-flex flex-wrap items-center justify-center gap-1\">Made with <svg class=\"text-chile\" role=\"img\" aria-label=\"love\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 21s-7.5-4.6-10-9.3C.4 8.5 2 4.5 5.8 4c2.3-.3 4.4 1 6.2 3.2C13.8 5 15.9 3.7 18.2 4 22 4.5 23.6 8.5 22 11.7 19.5 16.4 12 21 12 21z\"/></svg> in <a class=\"inline-flex\" target=\"_blank\" rel=\"noopener\" href=\"https://www.gnu.org/software/emacs/\"><img src=\"images/emacs.svg\" alt=\"GNU Emacs\" width=\"16\" height=\"16\" loading=\"lazy\"></a><span>Emacs <a target=\"_blank\" rel=\"noopener\" href=\"https://orgmode.org/\">Org mode</a> · <a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/a-schaefers/adamschaefers.com/tree/master/content\">the source</a></span></span></footer>"
                          (format-time-string "%Y")))))
          (random "index")
          (let* ((export (org-export-as 'html))

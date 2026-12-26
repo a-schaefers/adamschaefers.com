@@ -1,4 +1,4 @@
-// The Emacs course (index.org's Contact section, the sidebar): a thumbnail (images/course/,
+// The Emacs course (index.org's Emacs course section, above the footer): a thumbnail (images/course/,
 // each episode's, served from here so no page view reaches YouTube) until played, then a
 // YouTube embed. Episode buttons swap the video.
 
