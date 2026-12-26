@@ -117,6 +117,8 @@ New Mexico now.
 :CUSTOM_ID: quest-log
 :END:
 
+# The best work: this list is also at the top of Projects, which includes it by its name.
+#+NAME: best-work
 - *WorkbenchAI* \\
   AI harness plugin. It turns your coding agent into an orchestrated creative studio. The lead agent plans, reviews and makes images, audio and video while subagents, on your GPU or an API, write, test and run the work. Works with Claude Code, OpenCode and Antigravity.
   @@html:<span class="links">@@[[https://github.com/a-schaefers/workbench][GitHub]]@@html:</span>@@
@@ -126,16 +128,22 @@ New Mexico now.
 - *The Pineroot Network* \\
   A private, peer-to-peer digital commonwealth where your identity lives on your own hardware.
   @@html:<span class="links">@@[[https://pineroot.net][pineroot.net]] [[https://github.com/The-Pineroot-Network/digital-commonwealth][GitHub]]@@html:</span>@@
+
+#+ATTR_HTML: :class story
 - *Story* \\
   7 years of DevOps, and 3 before in open source. I've seen the industry shift from Ansible and monoliths to Terraformed cloud microservices on Kubernetes, and now AI. Senior DevOps @immaculatastudios.com, DevOps @skvare.com and @upgrade.com, and before that the [[https://github.com/dylanaraps/community/issues/1165#issue-688389481][GNU stack maintainer]] for [[https://github.com/dylanaraps/community/graphs/contributors?all=1][KISS Linux]] under Dylan Araps (Neofetch).
 
 -----
 
-** More projects :view:
+** Projects :view:
 :PROPERTIES:
 :CUSTOM_ID: projects
-:DESCRIPTION: Emacs packages, a Linux distro and other things I've made.
+:DESCRIPTION: WorkbenchAI, EaaLM and The Pineroot Network, then Emacs packages, a Linux distro and other things I've made.
 :END:
+
+#+INCLUDE: "content/index.org::best-work" :only-contents t
+
+#+HTML: <h3 class="founded-title">More projects</h3>
 
 - *emacs-os-mcp* \\
   A pure Emacs Lisp MCP server that lets an agent press keys, run commands and see the screen.
