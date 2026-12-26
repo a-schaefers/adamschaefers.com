@@ -94,10 +94,10 @@
 
 #+BEGIN_EXPORT html
 <button type="button" class="profile-zoom" aria-label="Enlarge photo of Adam Schaefers">
-  <img src="me-2026-12-25-bay.jpg" width="1080" height="1920" class="hello-profile" alt="Adam Schaefers">
+  <img src="me-2026-12-25-porch.jpg" width="1080" height="1920" class="hello-profile" alt="Adam Schaefers">
 </button>
 <dialog class="photo-dialog" aria-label="Photo of Adam Schaefers">
-  <img src="me-2026-12-25-bay.jpg" width="1080" height="1920" alt="Adam Schaefers" loading="lazy">
+  <img src="me-2026-12-25-porch.jpg" width="1080" height="1920" alt="Adam Schaefers" loading="lazy">
 </dialog>
 #+END_EXPORT
 
