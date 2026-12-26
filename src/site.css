@@ -201,15 +201,16 @@
   /* ---- Projects: the project list and the shelf of more projects. */
   #outline-container-tagline { @apply mb-16 phone:mb-12; }
   #outline-container-tagline > h2 { @apply mb-4 text-balance; }
-  /* Featured: one post as a poster, the picture beside its words on cream, the whole a link. */
+  /* Featured: one post on a band across the whole window, its picture as tall as the band,
+     the words beside it, all in the column's width. The whole band is the link. */
   #outline-container-featured > h2 { @apply absolute size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]; }
-  .feature { @apply grid grid-cols-[22rem_minmax(0,1fr)] bg-mesa text-sand no-underline hover:text-sand narrow:grid-cols-1; }
-  .feature img { @apply block aspect-square h-full w-full object-cover object-[50%_18%]; }
-  .feature-words { @apply flex flex-col items-start justify-center px-10 py-8 phone:px-6; }
-  .feature-kicker { @apply text-[1.05rem] font-medium text-turq italic; }
-  .feature-title { @apply mt-2 font-mark text-[2.3rem] leading-[1.1] text-balance phone:text-[2rem]; }
-  .feature-text { @apply mt-4 text-bone; }
-  .feature-go { @apply mt-7 bg-sand px-6 py-2.5 font-medium text-sky; }
+  .feature { @apply grid grid-cols-2 gap-x-10 bg-band text-sand no-underline [box-shadow:0_0_0_100vmax_var(--color-band)] [clip-path:inset(0_-100vmax)] hover:text-sand narrow:grid-cols-1; }
+  .feature img { @apply block h-[17rem] w-full object-cover object-[50%_14%] narrow:h-[13rem]; }
+  .feature-words { @apply flex flex-col items-start justify-center py-6; }
+  .feature-kicker { @apply text-[1rem] font-medium text-turq italic; }
+  .feature-title { @apply mt-1 font-mark text-[2rem] leading-[1.1] text-balance; }
+  .feature-text { @apply mt-3 text-[1rem] text-bone; }
+  .feature-go { @apply mt-5 bg-sand px-5 py-2 text-[1rem] font-medium text-sky; }
   .feature:hover .feature-go { @apply bg-turq; }
   /* Latest is a heading, not a title: the text face, teal and italic. */
   #outline-container-quest-log > h2 { @apply font-sans text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
