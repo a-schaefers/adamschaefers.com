@@ -201,7 +201,7 @@ Michael Jordan tried baseball. Then he went back to basketball and won three mor
 :CUSTOM_ID: quest-log
 :END:
 
-An organization moving into the AI age has two things to settle. Who holds the keys to its identity and its data, and who leads its agents. I'm building an answer to each.
+AI agents are a workforce. Somebody has to plan their work, set their limits and check what comes back, and that's leadership before it's programming. The people doing the work should also own what it runs on. I'm building for both.
 
 # The best work: this list is also at the top of Projects, which includes it by its name.
 #+NAME: best-work
