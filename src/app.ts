@@ -216,13 +216,13 @@ const entry = (route: string, e: Entry) => e.video ? html`
     <li class="travelog [&_p]:m-0 [&_p]:text-[.85rem] [&_p]:text-dust">
         ${video(e)}
         ${dated(e, 'mt-[.6rem] block text-[.85rem]')}
-        <h3 class="mx-0 mt-[.1rem] mb-[.35rem] text-[.9375rem] leading-[1.5] font-semibold"><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h3>
+        <h3 class="mx-0 mt-[.1rem] mb-[.35rem] text-[1.1rem] leading-[1.4] font-semibold"><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h3>
         ${unsafeHTML(e.excerpt)}
     </li>` : html`
     <li class="entry flow-root border-t border-t-ridge py-7 [&_p]:m-0 [&_p]:mb-3 [&_p]:text-bone">
         ${thumb(e) ? html`<a class="float-right mb-2 ml-6 w-32 narrow:w-24" href=${address(route, e.slug)} tabindex="-1" aria-hidden="true"><img class="block aspect-[4/5] w-full bg-mesa object-cover" src=${thumb(e)} alt="" loading="lazy"></a>` : nothing}
         ${dated(e, 'text-[.85rem]')}
-        <h3 class="mx-0 mt-1 mb-[.6rem] text-[.9375rem] leading-[1.5] font-semibold"><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h3>
+        <h3 class="mx-0 mt-1 mb-[.6rem] text-[1.1rem] leading-[1.4] font-semibold"><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h3>
         ${unsafeHTML(e.excerpt)}
         <a class="text-[.9375rem] font-semibold" href=${address(route, e.slug)}>Read post →</a>
     </li>`;
@@ -269,7 +269,7 @@ function single(route: string, label: string, c: Collection, i: number, draft?: 
     <article class="outline-2 post flow-root">
         <header class="mb-10">
             <a class="mb-5 inline-block text-[.85rem] font-semibold text-dust no-underline hover:text-turq" href=${pageHref(route, draft ? 1 : Math.floor(i / c.perPage) + 1)}>← ${label}</a>
-            <h2 class="mx-0 mt-0 mb-[.9rem] text-[2.4rem] leading-[1.1] text-balance phone:text-[2rem]">${e.title}</h2>
+            <h2 class="mx-0 mt-0 mb-[.9rem] text-[2.6rem] leading-[1.1] text-balance phone:text-[2.1rem]">${e.title}</h2>
             ${dated(e, 'block')}
         </header>
         ${e.video ? video(e, 'mb-6') : nothing}

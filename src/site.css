@@ -47,11 +47,10 @@
   --color-surf: #1D4A54;
 
   --font-*: initial;
-  /* Free faces near theirs: Italiana for Vanitas (headings), Belleza for its heavier cut (the
-     name), Schibsted Grotesk for Scto (the text). Flags first: Windows has no flag emoji. */
-  --font-sans: "Twemoji Country Flags", "Schibsted Grotesk", system-ui, sans-serif;
-  --font-display: "Italiana", "Schibsted Grotesk", serif;
-  --font-mark: "Belleza", "Schibsted Grotesk", sans-serif;
+  /* Free faces near theirs: Belleza for Vanitas (the name and the headings; Italiana is closer,
+     but its thin strokes vanish at these sizes), Hanken Grotesk for Scto (the text). Flags first: Windows has no flag emoji. */
+  --font-sans: "Twemoji Country Flags", "Hanken Grotesk", system-ui, sans-serif;
+  --font-mark: "Belleza", "Hanken Grotesk", sans-serif;
   --font-mono: "Fira Code", ui-monospace, monospace;
   /* Font sizes are each element's own (text-[.85rem]): the default scale would set line heights too. */
   --text-*: initial;
@@ -77,9 +76,8 @@
 
 /* The fonts, served from here (site-fonts in site.el gives each a hashed name and publishes
    it from its npm package; fonts/README.md). Fira Code is for code only. */
-@font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("/fonts/SchibstedGrotesk.woff2") format("woff2"); }
-@font-face { font-family: "Schibsted Grotesk"; font-style: italic; font-weight: 400 900; font-display: swap; src: url("/fonts/SchibstedGrotesk-Italic.woff2") format("woff2"); }
-@font-face { font-family: "Italiana"; font-weight: 400; font-display: swap; src: url("/fonts/Italiana.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("/fonts/HankenGrotesk.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-style: italic; font-weight: 400 900; font-display: swap; src: url("/fonts/HankenGrotesk-Italic.woff2") format("woff2"); }
 @font-face { font-family: "Belleza"; font-weight: 400; font-display: swap; src: url("/fonts/Belleza.woff2") format("woff2"); }
 @font-face {
   font-family: "Fira Code";
@@ -100,7 +98,8 @@
 
 @layer base {
   html {
-    @apply bg-sky text-sand motion-safe:scroll-smooth;
+    /* Everything is sized in rem: this one number sets the whole page larger or smaller. */
+    @apply bg-sky text-[112.5%] text-sand motion-safe:scroll-smooth phone:text-[106.25%];
   }
   body {
     @apply m-0 font-sans text-[1rem] leading-[1.5] font-normal antialiased;
@@ -113,7 +112,7 @@
   :focus-visible { @apply rounded-[3px] outline-[2px] outline-turq outline-offset-3; }
   b, strong { @apply font-semibold; }
   code { @apply rounded-sm bg-mesa px-[.35em] py-[.1em] font-mono text-[.85em] leading-[normal] font-normal not-italic; }
-  h2 { @apply m-0 mb-6 font-display text-[2.1rem] leading-[1.15] font-normal; }
+  h2 { @apply m-0 mb-6 font-mark text-[2.6rem] leading-[1.1] font-normal phone:text-[2.2rem]; }
   li::marker { font-variant-numeric: proportional-nums; }
   /* Form controls take the page's type, as every one here always has. */
   button, input, textarea { font: inherit; }
@@ -212,6 +211,8 @@
      the shelf of more projects. About's sentence stays in the page's data as every
      preview's fallback text (site--fallback), but the sidebar's roles already say it. */
   #outline-container-about { @apply hidden; }
+  /* The home page's sections are headings, not titles: the text face, teal and italic. */
+  :is(#outline-container-quest-log, #outline-container-slop-shelf) > h2 { @apply font-sans text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
   #text-quest-log > ul { @apply m-0 list-none p-0; }
   #text-quest-log > ul > li { @apply relative ml-[.45rem] border-l-2 border-l-ridge pt-0 pr-0 pb-10 pl-8; }
   #text-quest-log > ul > li:last-child { @apply border-l-transparent pb-0; }
@@ -256,10 +257,10 @@
   }
 
   /* ---- A post (the Blog's and Off the clock's entries): the HTML Org exports for it. */
-  .post { @apply leading-[1.6]; }
+  .post { @apply text-[1.0625rem] leading-[1.6]; }
   .post h3, .post h4, .post h5 { @apply mx-0 mt-10 mb-3 leading-[1.5] font-semibold; }
-  .post h3 { @apply font-display text-[1.75rem] leading-[1.15] font-normal; }
-  .post h4 { @apply text-[1.125rem] text-turq; }
+  .post h3 { @apply text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
+  .post h4 { @apply text-[1.2rem] leading-[1.35] font-medium; }
   .post h5 { @apply text-[.9375rem]; }
   .post :is(p, ul, ol, dl, blockquote, pre, table, figure) { @apply mx-0 mt-0 mb-5; }
   .post li + li { @apply mt-1; }

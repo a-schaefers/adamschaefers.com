@@ -93,16 +93,15 @@ and this file), compiled by scripts/build.ts.  Published as site.<hash>.css, fro
 (defconst site-style-out "build/site.hashed.css"
   "`site-style' with its fonts at their hashed names (`site--style').")
 (defconst site-fonts
-  '(("node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2" . "fonts/SchibstedGrotesk.woff2")
-    ("node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-italic.woff2" . "fonts/SchibstedGrotesk-Italic.woff2")
-    ("node_modules/@fontsource/italiana/files/italiana-latin-400-normal.woff2" . "fonts/Italiana.woff2")
+  '(("node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2" . "fonts/HankenGrotesk.woff2")
+    ("node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-italic.woff2" . "fonts/HankenGrotesk-Italic.woff2")
     ("node_modules/@fontsource/belleza/files/belleza-latin-400-normal.woff2" . "fonts/Belleza.woff2")
     ("node_modules/firacode/distr/woff2/FiraCode-VF.woff2" . "fonts/FiraCode-VF.woff2")
     ("node_modules/country-flag-emoji-polyfill/dist/TwemojiCountryFlags.woff2"
      . "fonts/TwemojiCountryFlags.woff2"))
   "The fonts (FILE . NAME), each from its npm package (static/fonts/README.md): site.css
 names it /NAME, and `site--style' publishes it under a hashed name instead.")
-(defconst site-font-preload "fonts/SchibstedGrotesk.woff2"
+(defconst site-font-preload "fonts/HankenGrotesk.woff2"
   "The font every page needs (its NAME in `site-fonts'), fetched along with the page.")
 
 (defconst site-inline-media-rules
