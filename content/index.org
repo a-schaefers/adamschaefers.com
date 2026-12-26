@@ -112,6 +112,26 @@ New Mexico now.
 
 -----
 
+# One post, shown off like a poster: its picture, title and description, all one link.
+** Featured :view:
+:PROPERTIES:
+:CUSTOM_ID: featured
+:END:
+
+#+BEGIN_EXPORT html
+<a class="feature" href="/blog/2026-10-13-a-week-on-the-farm/">
+<img src="https://media.adamschaefers.com/farming.jpg" width="720" height="1280" alt="A hand-painted sign at the farm that says WILD!" loading="lazy">
+<span class="feature-words">
+<span class="feature-kicker">From the blog</span>
+<span class="feature-title">A week on the farm with Dylan&nbsp;Araps</span>
+<span class="feature-text">An old friend from KISS Linux took up farming in Greece, so I went to see it.</span>
+<span class="feature-go">Read the story →</span>
+</span>
+</a>
+#+END_EXPORT
+
+-----
+
 ** Latest :view:
 :PROPERTIES:
 :CUSTOM_ID: quest-log
