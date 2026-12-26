@@ -65,11 +65,31 @@
 
 -----
 
+# One post, shown off like a poster: its picture, title and description, all one link.
+** Featured :view:
+:PROPERTIES:
+:CUSTOM_ID: featured
+:END:
+
+#+BEGIN_EXPORT html
+<a class="feature" href="/blog/2026-10-13-a-week-on-the-farm/">
+<img src="https://media.adamschaefers.com/farming.jpg" width="720" height="1280" alt="A hand-painted sign at the farm that says WILD!">
+<span class="feature-words">
+<span class="feature-kicker">From the blog</span>
+<span class="feature-title">A week on the farm with Dylan&nbsp;Araps</span>
+<span class="feature-text">An old friend from KISS Linux took up farming in Greece, so I went to see it.</span>
+<span class="feature-go">Read the story →</span>
+</span>
+</a>
+#+END_EXPORT
+
+-----
+
 # DESCRIPTION is also the home page's link preview, and that of any page without its own.
 ** About :view:
 :PROPERTIES:
 :CUSTOM_ID: about
-:DESCRIPTION: I start companies. I guide others into the AI age.
+:DESCRIPTION: Guiding organizations into the AI age.
 :END:
 
 #+BEGIN_EXPORT html
@@ -81,8 +101,7 @@
 </dialog>
 #+END_EXPORT
 
-I start companies. \\
-I guide others into the AI age.
+Guiding organizations into the AI age.
 
 From the Pacific Northwest, by way of Hawaiʻi. \\
 New Mexico now.
@@ -112,23 +131,68 @@ New Mexico now.
 
 -----
 
-# One post, shown off like a poster: its picture, title and description, all one link.
-** Featured :view:
+# Recommendations from LinkedIn, in their own words, a row of cards (src/words.ts). Whole
+# sentences only, never reworded. <mark> is the part that stands out.
+** Kind words :view:
 :PROPERTIES:
-:CUSTOM_ID: featured
+:CUSTOM_ID: kind-words
 :END:
 
 #+BEGIN_EXPORT html
-<a class="feature" href="/blog/2026-10-13-a-week-on-the-farm/">
-<img src="https://media.adamschaefers.com/farming.jpg" width="720" height="1280" alt="A hand-painted sign at the farm that says WILD!" loading="lazy">
-<span class="feature-words">
-<span class="feature-kicker">From the blog</span>
-<span class="feature-title">A week on the farm with Dylan&nbsp;Araps</span>
-<span class="feature-text">An old friend from KISS Linux took up farming in Greece, so I went to see it.</span>
-<span class="feature-go">Read the story →</span>
-</span>
-</a>
+<p class="words-title">Kind words from <a href="https://www.linkedin.com/in/adam-schaefers/" target="_blank" rel="noopener">LinkedIn</a></p>
+<div class="words">
+<button type="button" class="words-step words-back" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div class="words-row" tabindex="0" role="group" aria-label="Recommendations">
+<figure>
+<blockquote>"Adam is a rare find. He has proven skills in both customer communications and incident resolution, and the vision + grind that it takes to accomplish hard tasks that haven't been tried yet. He's got risk management built in, but isn't afraid to take pioneer risk. <mark>Adam matured our DevOps and Infrastructure practice in true DevOps engineer fashion, always working closely with the web development team and keeping their success in mind.</mark>"</blockquote>
+<figcaption><img src="images/people/tyler-ament.jpg" width="60" height="60" alt="" draggable="false"><span><b>Tyler Ament</b><br>CEO of Immaculata Studios</span></figcaption>
+</figure>
+<figure>
+<blockquote>"<mark>Adam revolutionized our company's infrastructure</mark> with Terraform and AWS, implementing CI/CD and DevOps best practices. <mark>His clear communication and technical expertise ensured a smooth transition</mark>, driving efficiency and easy collaboration."</blockquote>
+<figcaption><img src="images/people/noah-arevalo.jpg" width="100" height="100" alt="" draggable="false"><span><b>Noah Arevalo</b><br>Software engineer at Immaculata Studios, at times under my supervision</span></figcaption>
+</figure>
+<figure>
+<blockquote>"Adam has a great depth of technical proficiency, and is <mark>able to relay complex information understandably to the non-technical (including clients)</mark>. In our time working together, he designed and delivered intricate DevOps &amp; Infrastructure solutions across a wide array of use cases, and did so with thorough performance and security testing that <mark>proved successful multiple times when bad actors came after our clients</mark>."</blockquote>
+<figcaption><img src="images/people/brian-venegas.jpg" width="100" height="100" alt="" draggable="false"><span><b>Brian Venegas</b><br>Head of Digital at Aequitas, formerly at Immaculata Studios</span></figcaption>
+</figure>
+<figure>
+<blockquote>"I've worked with Adam in a few projects, he's very analytics and solution-oriented. I found his support and patience facing problems very helpful then much appreciated. Adam demonstrated dedication moreover great skillset and experience on projects we have worked together. <mark>I do not hesitate to recommend Adam for any position.</mark>"</blockquote>
+<figcaption><img src="images/people/fabricio-bedoya-iriarte.jpg" width="100" height="100" alt="" draggable="false"><span><b>Fabricio Bedoya Iriarte</b><br>Senior software engineer</span></figcaption>
+</figure>
+<figure>
+<blockquote>"Aside from his technical skills, which speak for themselves, Adam is an entrepreneurial spirit through and through -- <mark>he's great on the 'fuzzy front' and always brings great ideas to the table.</mark> He's extraordinarily dependable, honest, hard-working, a loyal family man, and an all-around great person."</blockquote>
+<figcaption><img src="images/people/brandon-witt.jpg" width="100" height="100" alt="" draggable="false"><span><b>Brandon Witt</b><br>Colleague</span></figcaption>
+</figure>
+</div>
+<button type="button" class="words-step words-next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<div class="words-dots"></div>
+</div>
 #+END_EXPORT
+
+-----
+
+** Story :view:
+:PROPERTIES:
+:CUSTOM_ID: story
+:END:
+
+7 years of DevOps, and 3 before in open source. I've seen the industry shift from Ansible and monoliths to Terraformed cloud microservices on Kubernetes, and now AI. Senior DevOps @immaculatastudios.com, DevOps @skvare.com and @upgrade.com, and before that the [[https://github.com/dylanaraps/community/issues/1165#issue-688389481][GNU stack maintainer]] for [[https://github.com/dylanaraps/community/graphs/contributors?all=1][KISS Linux]] under Dylan Araps (Neofetch).
+
+#+BEGIN_aside
+#+HTML: <h3>At Immaculata Studios</h3>
+
+I ran the Senior DevOps department and made all the technology decisions. I rebuilt the company from the ground up, hand in hand with the CEO.
+
+I attended meetings with the CEO, pitching potential clients and communicating the vision. I reviewed products and made technical decisions I could defend.
+
+Between there and Skvare, dozens of people have worked with what I built, on hundreds of sites, some with millions of viewers.
+
+#+HTML: <h3>At Upgrade</h3>
+
+I was a cog in a machine, one of about 25 DevOps engineers. I wanted to help drive a company, so I left to start my own.
+
+Michael Jordan tried baseball. Then he went back to basketball and won three more championships.
+#+END_aside
 
 -----
 
@@ -148,10 +212,6 @@ New Mexico now.
 - *WorkbenchAI* \\
   AI harness plugin. It turns your coding agent into an orchestrated creative studio. The lead agent plans, reviews and makes images, audio and video while subagents, on your GPU or an API, write, test and run the work. Works with Claude Code, OpenCode and Antigravity.
   @@html:<span class="links">@@[[https://github.com/a-schaefers/workbench][GitHub]]@@html:</span>@@
-
-#+ATTR_HTML: :class story
-- *Story* \\
-  7 years of DevOps, and 3 before in open source. I've seen the industry shift from Ansible and monoliths to Terraformed cloud microservices on Kubernetes, and now AI. Senior DevOps @immaculatastudios.com, DevOps @skvare.com and @upgrade.com, and before that the [[https://github.com/dylanaraps/community/issues/1165#issue-688389481][GNU stack maintainer]] for [[https://github.com/dylanaraps/community/graphs/contributors?all=1][KISS Linux]] under Dylan Araps (Neofetch).
 
 -----
 

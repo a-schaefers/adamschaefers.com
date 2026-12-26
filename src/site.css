@@ -201,26 +201,27 @@
   /* ---- Projects: the project list and the shelf of more projects. */
   #outline-container-tagline { @apply mb-16 phone:mb-12; }
   #outline-container-tagline > h2 { @apply mb-4 text-balance; }
-  /* Featured: one post on a band across the whole window, its picture as tall as the band,
-     the words beside it, all in the column's width. The whole band is the link. */
+  /* Featured: one post on a strip wider than the column (1320px at most, as Kind words'
+     cards), its picture at the left, the words beside it. All of it is the link. */
   #outline-container-featured > h2 { @apply absolute size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]; }
-  .feature { @apply grid grid-cols-2 gap-x-10 bg-band text-sand no-underline [box-shadow:0_0_0_100vmax_var(--color-band)] [clip-path:inset(0_-100vmax)] hover:text-sand narrow:grid-cols-1; }
-  .feature img { @apply block h-[17rem] w-full object-cover object-[50%_14%] narrow:h-[13rem]; }
-  .feature-words { @apply flex flex-col items-start justify-center py-6; }
-  .feature-kicker { @apply text-[1rem] font-medium text-turq italic; }
-  .feature-title { @apply mt-1 font-mark text-[2rem] leading-[1.1] text-balance; }
-  .feature-text { @apply mt-3 text-[1rem] text-bone; }
-  .feature-go { @apply mt-5 bg-sand px-5 py-2 text-[1rem] font-medium text-sky; }
+  .feature { --wide: min(100vw - 3.5rem, 1320px); @apply mx-[calc(50%-var(--wide)/2)] grid phone:[--wide:calc(100vw-2.5rem)] min-h-[8.5rem] grid-cols-[22rem_minmax(0,1fr)] bg-band text-sand no-underline hover:text-sand narrow:grid-cols-[8.5rem_minmax(0,1fr)]; }
+  .feature img { @apply block h-0 min-h-full w-full object-cover object-[50%_15.5%]; }
+  .feature-words { @apply grid grid-cols-[minmax(0,1fr)_auto] content-center items-center gap-x-10 px-10 py-3 narrow:block narrow:px-4 narrow:py-4; }
+  .feature-words > :not(.feature-go) { @apply col-start-1 block; }
+  .feature-kicker { @apply text-[.95rem] font-medium text-turq italic; }
+  .feature-title { @apply font-mark text-[1.6rem] leading-[1.2] narrow:text-[1.25rem]; }
+  .feature-text { @apply text-[1rem] text-bone narrow:mt-1 narrow:text-[.9rem] narrow:leading-[1.4]; }
+  .feature-go { @apply col-start-2 row-span-3 row-start-1 bg-sand px-5 py-2 text-[1rem] font-medium whitespace-nowrap text-sky narrow:mt-2 narrow:inline-block narrow:px-3 narrow:py-1 narrow:text-[.9rem]; }
   .feature:hover .feature-go { @apply bg-turq; }
   /* Latest is a heading, not a title: the text face, teal and italic. */
-  #outline-container-quest-log > h2 { @apply font-sans text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
+  :is(#outline-container-quest-log, #outline-container-story) > h2, .words-title { @apply font-sans text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
   /* Two columns of items under thin rules: the title black, the words gray, the links teal. */
   :is(#text-quest-log, #text-projects > ul) { @apply m-0 grid list-none grid-cols-2 gap-x-10 p-0 narrow:grid-cols-1; }
   /* Latest is two lists, the first also on Projects: one grid of both. */
   #text-quest-log > ul { @apply contents list-none; }
   :is(#text-quest-log, #text-projects) > ul > li { @apply border-t border-t-ridge pt-6 pb-8 text-dust; }
   /* An odd one out takes the whole row. */
-  #text-projects > ul > li:last-child:nth-child(odd) { @apply col-span-full; }
+  :is(#text-quest-log, #text-projects) > ul > li:last-child:nth-child(odd) { @apply col-span-full; }
   :is(#text-quest-log, #text-projects) > ul > li > b:first-child { @apply text-[1.1rem] leading-[1.4] font-semibold text-sand; }
   /* The break after the title leaves a small gap. */
   :is(#text-quest-log, #text-projects) > ul > li > br { @apply mb-1 block content-['']; }
@@ -229,6 +230,46 @@
   .links { @apply mt-3 flex flex-wrap gap-x-5 gap-y-1 font-medium; }
   .links a { @apply py-0.5; }
   .links a::after { content: "\2197" / ""; @apply ml-1 inline-block text-[.85em]; }
+
+  /* Story: the whole of it at the left, one job closer up at the right, as wide as Latest's two. */
+  #text-story { @apply grid grid-cols-2 gap-x-10 text-[1.125rem] leading-[1.6] phone:grid-cols-1 phone:gap-y-8; }
+  #text-story > * { @apply m-0 border-0 border-t border-solid border-ridge pt-5; }
+  #text-story .aside h3 { @apply m-0 mb-1 text-[1.125rem] font-semibold text-sand not-first:mt-6; }
+  #text-story .aside p { @apply m-0 mb-3 text-[1rem] text-dust last:mb-0; }
+
+  /* Kind words (src/words.ts): one card at a time, as wide as the featured post's strip, the
+     person at the left and the quotation running across. An arrow stands on each edge (a
+     phone has the swipe and the dots). */
+  html, body { @apply overflow-x-clip; } /* 100vw counts the scrollbar */
+  #outline-container-kind-words > h2 { @apply absolute size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]; }
+  .words-title { @apply m-0 mb-4; }
+  .words { --card: min(100vw - 3.5rem, 1320px); @apply grid grid-cols-[minmax(0,1fr)] phone:[--card:calc(100vw-2.5rem)]; }
+  .words-row {
+    @apply col-start-1 row-start-1 mx-[calc(50%-var(--card)/2)] grid snap-x snap-mandatory auto-cols-(--card) grid-flow-col gap-4 overflow-x-auto overscroll-x-contain phone:gap-2.5;
+    @apply [scrollbar-width:none] -outline-offset-2 pointer-fine:cursor-grab;
+  }
+  .words-row.dragging { @apply cursor-grabbing snap-none; }
+  .words figure { @apply m-0 grid snap-center snap-always grid-cols-[16rem_minmax(0,1fr)] items-center gap-x-8 bg-band px-12 py-4 select-none phone:grid-cols-1 phone:content-center phone:px-5 phone:py-5; -webkit-touch-callout: none; }
+  .words figure > * { @apply transition-opacity duration-500; }
+  .words.live figure[inert] > * { @apply opacity-25; }
+  .words blockquote { @apply col-start-2 row-start-1 m-0 text-[1rem] leading-[1.5] text-dust phone:col-start-1 phone:text-[.95rem]; }
+  .words mark { @apply bg-transparent text-sand; }
+  .words .word { @apply opacity-0 print:opacity-100; }
+  .words .said .word { @apply opacity-100; transition: opacity .45s ease-out calc(var(--i) * 40ms); }
+  .words figcaption { @apply col-start-1 row-start-1 flex items-center gap-3.5 text-[.95rem] leading-[1.35] text-dust phone:row-start-2 phone:mt-4; }
+  .words figcaption img { @apply size-13 shrink-0 rounded-full object-cover; }
+  .words figcaption b { @apply font-semibold text-sand; }
+  .words-step { @apply z-1 col-start-1 row-start-1 hidden size-11 cursor-pointer place-items-center self-center rounded-full border border-ridge bg-sky p-0 text-sand hover:border-turq hover:text-turq; }
+  .words.live .words-step { @apply grid phone:hidden; }
+  .words-step svg { @apply size-5 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]; }
+  .words-back { @apply ml-[calc(50%-var(--card)/2-1.375rem)] justify-self-start; }
+  .words-next { @apply mr-[calc(50%-var(--card)/2-1.375rem)] justify-self-end; }
+  /* Each dot is drawn small inside a target big enough to hit. */
+  .words-dots { @apply mt-1 flex justify-center; }
+  .words-dots button { @apply grid h-9 w-8 cursor-pointer place-items-center border-0 bg-transparent p-0; }
+  .words-dots button::before { content: ""; @apply size-2.5 rounded-full bg-ridge transition-[width]; }
+  .words-dots button:hover::before { @apply bg-dust; }
+  .words-dots button[aria-current]::before { @apply w-7 bg-turq; }
 
   /* ---- Phones */
   @variant phone {
