@@ -6,9 +6,9 @@
 //     rest on a copy jumps, unseen, to the card it stands for
 //   - the quotation writing itself out, word by word, each time its card comes in. The first
 //     waits until the reader has scrolled to it
-//   - a slow turn, started then too, each card up for as long as it takes to read. It runs only
-//     while the cards are on screen, waits while a pointer moves over them or the keyboard is in
-//     them, and ends for good once the reader turns a card
+//   - a turn every 5 seconds, started then too. It runs only while the cards are on
+//     screen, waits while a pointer moves over them or the keyboard is in them, and ends for
+//     good once the reader turns a card
 // Under prefers-reduced-motion the words are simply there, and nothing turns by itself.
 
 export function mountWords(root: ParentNode) {
@@ -66,7 +66,7 @@ export function mountWords(root: ParentNode) {
     });
     words.querySelector('.words-dots')!.replaceChildren(...dots);
 
-    // The slow turn. Nothing is said, and no time runs, before the cards are first on screen.
+    // The turn. Nothing is said, and no time runs, before the cards are first on screen.
     let at = -1;
     let started = still;
     let over = still; // no more turning
@@ -76,12 +76,11 @@ export function mountWords(root: ParentNode) {
     const wait = () => {
         clearTimeout(timer);
         if (over || focused || !onScreen) return;
-        const length = cards[at].textContent!.trim().split(/\s+/).length;
         timer = setTimeout(() => {
             if (!row.isConnected) return;
             if (document.hidden) wait();
             else step(1);
-        }, 3000 + 280 * length);
+        }, 5000);
     };
     const used = () => { over = true; clearTimeout(timer); };
     const say = () => {
