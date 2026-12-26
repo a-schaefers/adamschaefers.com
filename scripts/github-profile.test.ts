@@ -15,7 +15,7 @@ test('every link and every item of the home page and Projects is on the GitHub p
 });
 
 test('the headings are the site\'s, in its order', () => {
-    assert.deepEqual(profile(org).match(/^### .*/gm), ['### About', '### Founder of', '### Latest', '### More projects']);
+    assert.deepEqual(profile(org).match(/^##.*/gm), ['## Independent Systems Engineer & Creative Technologist', '### About', '### Founder of', '### Latest', '### More projects']);
 });
 
 test('no Org markup is left in it', () => {
@@ -23,7 +23,7 @@ test('no Org markup is left in it', () => {
 });
 
 test('a section gone missing is an error, not a shorter page', () => {
-    for (const id of ['about', 'quest-log', 'projects']) {
+    for (const id of ['tagline', 'about', 'quest-log', 'projects']) {
         assert.throws(() => profile(org.replace(`:CUSTOM_ID: ${id}\n`, ':CUSTOM_ID: gone\n')), new RegExp(id));
     }
     assert.throws(() => profile(org.replace('[[https://enchant.games]', '[[https://example.com]')), /enchant\.games/);

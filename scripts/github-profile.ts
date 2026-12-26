@@ -4,8 +4,7 @@
 //   node scripts/github-profile.ts [README.md]     (without a file: to the terminal)
 //
 // What differs, since people come to GitHub for code: every project links its repository, the
-// companies' too (CODE), and the photo and the big title are left out (GitHub shows the
-// account's own beside it). A section or a repository gone missing is an error, never a
+// companies' too (CODE), and the photo is left out (GitHub shows the account's own beside it). A section or a repository gone missing is an error, never a
 // shorter page. The profile repository's own workflow runs this on what master has.
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -70,6 +69,8 @@ const line = (i: Item) => `- ${name(i)}, ${i.text.replace(/^(A|An|The|My|Your|Vi
 export function profile(org: string): string {
     const roles = [...(org.match(/<p class="roles">.*<\/p>/)?.[0] ?? '').matchAll(/<span>(.*?)<\/span>/g)].map(r => r[1]);
     if (!roles.length) throw new Error('index.org has no roles');
+    const title = org.match(/^\*\* (.+?) :view:\n:PROPERTIES:\n:CUSTOM_ID: tagline\n/m)?.[1];
+    if (!title) throw new Error('index.org has no section tagline');
     const [about, founded] = section(org, 'about').split(/^#\+HTML: <h3 class="founded-title">Founder of<\/h3>\n/m);
     if (!founded) throw new Error('index.org has no Founder of');
     const companies = items(founded);
@@ -77,7 +78,8 @@ export function profile(org: string): string {
         if (!companies.some(c => c.site === site)) throw new Error(`Founder of has no ${site}: see CODE`);
     }
     const blocks = [
-        `**${roles.join(' · ')}**`,
+        `## ${title}`,
+        roles.join(' · '),
         '### About', inline(about),
         '### Founder of', companies.map(entry).join('\n'),
         '### Latest', items(section(org, 'quest-log')).map(entry).join('\n'),
