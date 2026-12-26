@@ -145,6 +145,13 @@
   .profile-zoom.is-open img { @apply invisible; }
   .hello-profile { @apply block aspect-[4/5] h-auto w-full object-cover object-[50%_12%]; }
   #text-about > .profile-zoom ~ p { @apply mt-0 mb-6; }
+  .founded-title { @apply clear-both m-0 pt-10 pb-6 text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
+  .founded { @apply m-0 grid list-none grid-cols-2 gap-x-10 p-0 text-[1rem] leading-[1.5] text-dust narrow:grid-cols-1; }
+  .founded > li { @apply border-t border-t-ridge pt-5 pb-6; }
+  .founded > li > a { @apply text-[1.1rem] font-semibold; }
+  .founded > li > a::after { content: "\2197" / ""; @apply ml-1 inline-block text-[.8em]; }
+  .founded > li > b { @apply text-[1.1rem] text-sand; }
+  .founded > li > br { @apply mb-1 block content-['']; }
   .photo-dialog { @apply max-h-none max-w-none cursor-zoom-out touch-pinch-zoom overflow-visible border-0 bg-transparent p-0; }
   .photo-dialog:focus { @apply outline-none; }
   .photo-dialog img { @apply block h-auto max-h-[86vh] w-auto max-w-[min(86vw,640px)] shadow-[0_30px_80px_rgba(0,0,0,.18)] ring-1 ring-sand/15; }

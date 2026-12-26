@@ -71,11 +71,30 @@
 
 I'm a senior DevOps engineer and full-stack developer, a Linux and Emacs hacker, and an indie developer in New Mexico.
 
-I founded [[https://enchant.games][Land of Enchantment Games]] and [[https://merecatholicity.com][Mere Catholicity]]. The rest of what I'm working on is on the @@html:<a href="/">front page</a>@@.
-
 I was born and raised in the Pacific Northwest, and I lived in Waiʻanae and worked hospitality in Waikīkī for most of my 20s. @@html:<a href="/off-the-clock/">Off the clock</a>@@ I play guitar, record music, fly fish and vacation in Greece. Big fan of electronic music, house and techno.
 
-My code is on [[https://github.com/a-schaefers][GitHub]], and you can @@html:<a href="/inquiries/">send me an email</a>@@.
+My code is on [[https://github.com/a-schaefers][GitHub]], the rest of what I'm working on is on the @@html:<a href="/">front page</a>@@, and you can @@html:<a href="/inquiries/">send me an email</a>@@.
+
+#+HTML: <h3 class="founded-title">Founder of</h3>
+
+# One that isn't up yet is bold and says (coming soon). When it is, make it a link like the others.
+#+ATTR_HTML: :class founded
+- [[https://enchant.games][Enchant.games]] \\
+  Land of Enchantment Games, an independent game studio
+- [[https://heartlandmetalindustries.com][HeartlandMetalIndustries.com]] \\
+  Metal things for the garden, the grill and the garage
+- [[https://americanpaperbacks.com][AmericanPaperbacks.com]] \\
+  A subdivision of Lérins Press specializing in early American writing
+- [[https://lerinspress.com][LerinsPress.com]] \\
+  The publishing arm of Mere Catholicity
+- *MereChristian.com | Mere.faith* (coming soon) \\
+  Ecumenical Christian social media and dating platform
+- *MereAI.app* (coming soon) \\
+  Ecumenical alternative to Magisterium.ai
+- *MereWord.app* (coming soon) \\
+  Ecumenical alternative to Logos and Verbum Bible software, written in Rust, with MereAI integration
+- [[https://merecatholicity.com][MereCatholicity.com]] \\
+  Online ecumenical Christian research library
 
 -----
 
@@ -101,7 +120,7 @@ My code is on [[https://github.com/a-schaefers][GitHub]], and you can @@html:<a 
   @@html:<span class="links">@@[[https://enchant.games][enchant.games]] [[https://github.com/LandOfEnchantment/enchant.games][GitHub]]@@html:</span>@@
 - *Mere Catholicity, Lérins Press and American Paperbacks* \\
   A research library, social network and online Christian community, with its own publishing house, Lérins Press. American Paperbacks is a subdivision of Lérins Press specializing in early American writing.
-  @@html:<span class="links">@@[[https://merecatholicity.com][merecatholicity.com]] [[https://press.merecatholicity.com][press.merecatholicity.com]] [[https://americanpaperbacks.com][americanpaperbacks.com]] [[https://github.com/merecatholicity/merecatholicity.com][GitHub]]@@html:</span>@@
+  @@html:<span class="links">@@[[https://merecatholicity.com][merecatholicity.com]] [[https://lerinspress.com][lerinspress.com]] [[https://americanpaperbacks.com][americanpaperbacks.com]] [[https://github.com/merecatholicity/merecatholicity.com][GitHub]]@@html:</span>@@
 - *Heartland Metal Industries* \\
   Metal things for the garden, the grill and the garage, designed in FreeCAD, for sale on Amazon, Etsy and more.
   @@html:<span class="links">@@[[https://heartlandmetalindustries.com][heartlandmetalindustries.com]] [[https://github.com/a-schaefers/heartlandmetalindustries.com][GitHub]]@@html:</span>@@
