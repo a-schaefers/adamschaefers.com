@@ -7,7 +7,6 @@
 //   / (About)  /projects/  /store/  /store/backseat-driver/ (the store at that product; the Store
 //   is switched off since 2026-12-07, below, and its addresses redirect to /inquiries/)
 //   /inquiries/  /sitemap/
-//   /privacy-policy/  /terms-of-service/ (linked from the footer)
 //   /blog/  /blog/2/  /blog/<entry slug>/, and the same under /off-the-clock/
 //   (and in a local build, /blog/<draft slug>/: the address it will have once it's live)
 //   /#license/<Stripe checkout id>, where Stripe sends a license buyer back (private: no page)
@@ -79,8 +78,6 @@ const TABS: View[] = SHOWS.filter(published).map(t => ({ ...t, label: data.tabs[
 // /store/<route>/; its old /<route>/ still leads there.
 const PAGES: View[] = ([
     { route: 'backseat-driver', label: 'Backseat Driver commercial license', sections: ['store'], under: 'store', product: true },
-    { route: 'privacy-policy', label: 'Privacy policy', sections: ['privacy-policy'] },
-    { route: 'terms-of-service', label: 'Terms of service', sections: ['terms-of-service'] },
 ] as View[]).filter(published);
 const DEFAULT = 'about';
 const RSS_ICON = '<path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.2"/>';

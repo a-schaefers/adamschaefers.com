@@ -34,3 +34,8 @@
 # About is the home page.
 /about / 302
 /about/ / 302
+# The privacy policy and terms of service are gone (2026-12-26).
+/privacy-policy / 302
+/privacy-policy/ / 302
+/terms-of-service / 302
+/terms-of-service/ / 302

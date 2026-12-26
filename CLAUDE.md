@@ -61,15 +61,13 @@ into `site.<hash>.css`; a browser keeps both for good, a change being a new name
 Node runs the tests and scripts as they are (`node scripts/check-dist.ts`), and
 wrangler compiles the Workers.
 The menu (the name at its left), the Emacs course (index.org's Emacs course
-section) and the footer (`site.el`, with the GitHub, Sitemap, Privacy and Terms
+section) and the footer (`site.el`, with the GitHub and Sitemap
 links) are written once and frame every view, in one column. The profile photo
 (`me-2026-12-25-phone.jpg`) is on the home page only, whole, and grows on a click. The
 course's thumbnails are `images/course/<video id>.jpg`, served from here so a
 page view reaches no YouTube server.
-The privacy policy and terms of service (`/privacy-policy/`,
-`/terms-of-service/`) are `:view:` sections in index.org, routed through
-`PAGES` in `src/app.ts`; keep the policy in step with what the site and
-`license-worker/` actually collect and who they send it to.
+The site has no privacy policy or terms of service (owner, 2026-12-26). Their
+old addresses redirect to the home page (`site-worker/_redirects`).
 Link previews (social media, chat apps) and crawlers read HTML without running
 JavaScript and drop everything after `#`; that's why views have real
 addresses. Every view, product, entry and later listing page has its page
