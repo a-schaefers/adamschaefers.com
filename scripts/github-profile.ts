@@ -84,7 +84,7 @@ export function profile(org: string): string {
         '### About', inline(about),
         '### Founder of', companies.map(entry).join('\n'),
         '### Story', inline(section(org, 'story').replace(/^#\+(BEGIN|END)_aside\n/gm, '').replace(/^#\+HTML: <h3>(.*)<\/h3>$/gm, '**$1**')),
-        '### Latest', items(section(org, 'quest-log')).map(entry).join('\n'),
+        '### Latest', inline(section(org, 'quest-log').split(/^- /m)[0]), items(section(org, 'quest-log')).map(entry).join('\n'),
         '### More projects', items(section(org, 'projects')).map(line).join('\n'),
     ];
     return `<!-- Written by scripts/github-profile.ts in a-schaefers/adamschaefers.com from the site's own words. Edit content/index.org there. -->\n\n${blocks.join('\n\n')}\n`;
