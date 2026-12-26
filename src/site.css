@@ -217,7 +217,8 @@
   :is(#outline-container-quest-log, #outline-container-story) > h2, .words-title { @apply font-sans text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
   /* Two columns of items under thin rules: the title black, the words gray, the links teal. */
   :is(#text-quest-log, #text-projects > ul) { @apply m-0 grid list-none grid-cols-2 gap-x-10 p-0 narrow:grid-cols-1; }
-  /* Latest is two lists, the first also on Projects: one grid of both. */
+  /* Latest opens on what its projects have in common. Its list is also on Projects. */
+  #text-quest-log > p { @apply col-span-full m-0 mb-8 max-w-[44rem] text-[1.125rem] leading-[1.6] text-pretty; }
   #text-quest-log > ul { @apply contents list-none; }
   :is(#text-quest-log, #text-projects) > ul > li { @apply border-t border-t-ridge pt-6 pb-8 text-dust; }
   /* An odd one out takes the whole row. */
