@@ -192,7 +192,7 @@ async function served(files: string[]) {
   for (let i = 0; i < 50 && left.length; i++) {
     if (i) await new Promise((r) => setTimeout(r, 100));
     const ok = await Promise.all(left.map(async (f) => {
-      const got = await fetch(`http://127.0.0.1:${upstream}${address(f)}`).then((r) => r.ok ? r.arrayBuffer() : null, () => null);
+      const got = await fetch(`http://127.0.0.1:${upstream}${address(f)}`).then((r) => r.ok ? r.arrayBuffer() : null).catch(() => null); // refused, or cut off as wrangler reloads
       return got !== null && readFileSync(`${ROOT}public/${f}`).equals(Buffer.from(got));
     }));
     left = left.filter((_, j) => !ok[j]);

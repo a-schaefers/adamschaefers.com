@@ -7,6 +7,9 @@
     "node": ">=24"
   },
   "dependencies": {
+    "@fontsource-variable/schibsted-grotesk": "6.0.0",
+    "@fontsource/belleza": "6.0.0",
+    "@fontsource/italiana": "6.0.0",
     "country-flag-emoji-polyfill": "0.1.10",
     "firacode": "6.2.0",
     "hls.js": "1.7.4",

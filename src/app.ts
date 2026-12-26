@@ -39,7 +39,7 @@ interface Collection {
     title: string; description: string; image: string; intro: string; perPage: number; entries: Entry[];
     drafts?: Entry[]; // a local build's drafts (site.el's site--drafts-p), never the site's
 }
-interface SiteData { views: Section[]; collections: Record<string, Collection>; tabs: Record<string, string>; feed: string; hlsjs: string }
+interface SiteData { hero: string; views: Section[]; collections: Record<string, Collection>; tabs: Record<string, string>; feed: string; hlsjs: string }
 // A view in the menu (TABS) or off it (PAGES).
 interface View {
     route: string; label: string;
@@ -153,22 +153,25 @@ const icon = (paths: string) => unsafeHTML(`<svg viewBox="0 0 24 24" width="24" 
 // an entry's title link, the cards that say there's nothing here, and the pager's and a
 // post's newer/older links.
 const TITLE_LINK = 'text-sand no-underline hover:text-turq';
-const NOTE_CARD = 'mt-6 rounded-2xl bg-mesa px-7 py-6 text-dust inset-ring inset-ring-ridge';
-const PAGER_LINK = 'whitespace-nowrap rounded-full bg-mesa px-[1.2rem] py-[.6rem] font-semibold text-sand no-underline inset-ring inset-ring-ridge hover:text-turq hover:inset-ring-turq';
-const POST_LINK = 'block rounded-xl bg-mesa px-5 py-4 leading-[1.5] font-semibold text-sand no-underline inset-ring inset-ring-ridge hover:text-turq hover:inset-ring-turq';
-const POST_LINK_LABEL = 'mb-1 block text-[.85rem] font-medium text-dust';
+const NOTE_CARD = 'mx-auto max-w-[56rem] border-y border-y-ridge py-8 text-dust';
+const PAGER_LINK = 'pager-link flex flex-col gap-1 text-dust no-underline hover:text-turq';
+const POST_LINK = 'group block py-7 leading-[1.4] font-medium text-sand no-underline hover:text-turq';
+const POST_LINK_LABEL = 'mb-1 block font-normal text-dust';
+const ARROW = html`<span class="arrow" aria-hidden="true"></span>`;
+// A title without the emoji it opens with (site--plain-title in site.el).
+const plain = (title: string) => title.replace(/^[^\p{L}\p{N}]+/u, '');
 
 // An index.org section, wrapped the way Org exports it so index.org's styles apply.
 const section = (s: Section) => html`
     <div id="outline-container-${s.id}" class="outline-2">
-        <h2>${s.title}</h2>
+        <h2>${plain(s.title)}</h2>
         <div class="outline-text-2" id="text-${s.id}">${unsafeHTML(s.html)}</div>
     </div>`;
 
 // src on the element itself, not a <source>, so a reused element loads the new video; its HLS,
 // data-hls, streams it where it can (src/video.ts).
 const video = (e: Entry, cls = '') => html`
-    <video controls playsinline preload="metadata" src=${e.video} data-hls=${e.hls || nothing} poster=${e.poster || nothing} class="block aspect-[9/16] h-auto w-full rounded-xl bg-mesa ${cls}"></video>`;
+    <video controls playsinline preload="metadata" src=${e.video} data-hls=${e.hls || nothing} poster=${e.poster || nothing} class="block aspect-[9/16] h-auto w-full bg-mesa ${cls}"></video>`;
 
 const isVideo = (address: string) => /\.(mp4|webm|m4v|mov)$/i.test(address);
 // A post's #+FEATURED picture or video, its #+DESCRIPTION under it: beside its opening text,
@@ -177,7 +180,7 @@ const isVideo = (address: string) => /\.(mp4|webm|m4v|mov)$/i.test(address);
 const MEDIA = '[&_:is(img,video)]:block [&_:is(img,video)]:h-auto [&_:is(img,video)]:w-full [&_:is(img,video)]:bg-mesa '
     + 'narrow:[&_:is(img,video)]:mx-auto narrow:[&_:is(img,video)]:max-h-[75vh] narrow:[&_:is(img,video)]:w-auto narrow:[&_:is(img,video)]:max-w-full';
 const featured = (e: Entry) => html`
-    <figure class="float-right mb-5 ml-8 w-[min(18rem,45%)] narrow:float-none narrow:mx-0 narrow:w-full ${MEDIA}">
+    <figure class="featured ${isVideo(e.featured!) ? 'is-video' : ''} ${MEDIA}">
         ${isVideo(e.featured!)
             ? html`<video controls playsinline preload="metadata" src=${e.featured} data-hls=${e.hls || nothing} poster=${e.poster || nothing}></video>`
             : html`<img src=${e.featured} alt="">`}
@@ -210,53 +213,49 @@ function linkHeadings(root: ParentNode) {
     }
 }
 
-// A listing entry: a post's excerpt (and its featured picture, small), or a travelog's video
-// and caption.
+// A listing entry: a post's row (its title and date, its description, an arrow), or a
+// travelog's video and caption.
 const entry = (route: string, e: Entry) => e.video ? html`
-    <li class="travelog [&_p]:m-0 [&_p]:text-[.85rem] [&_p]:text-dust">
+    <li class="travelog">
         ${video(e)}
-        ${dated(e, 'mt-[.6rem] block text-[.85rem]')}
-        <h3 class="mx-0 mt-[.1rem] mb-[.35rem] text-[.9375rem] leading-[1.5] font-semibold"><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h3>
+        <h3><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h3>
+        ${dated(e, 'block')}
         ${unsafeHTML(e.excerpt)}
     </li>` : html`
-    <li class="entry flow-root border-t border-t-ridge py-7 [&_p]:m-0 [&_p]:mb-3 [&_p]:text-bone">
-        ${thumb(e) ? html`<a class="float-right mb-2 ml-6 w-32 narrow:w-24" href=${address(route, e.slug)} tabindex="-1" aria-hidden="true"><img class="block aspect-[4/5] w-full bg-mesa object-cover" src=${thumb(e)} alt="" loading="lazy"></a>` : nothing}
-        ${dated(e, 'text-[.85rem]')}
-        <h3 class="mx-0 mt-1 mb-[.6rem] text-[.9375rem] leading-[1.5] font-semibold"><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h3>
-        ${unsafeHTML(e.excerpt)}
-        <a class="text-[.9375rem] font-semibold" href=${address(route, e.slug)}>Read post →</a>
+    <li class="entry">
+        <div><h3><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h3>${dated(e, 'block')}</div>
+        <div class="entry-excerpt">${unsafeHTML(e.excerpt)}</div>
+        <a class="entry-read" href=${address(route, e.slug)} aria-label="Read ${e.title}">Read ${ARROW}</a>
     </li>`;
 
 // A page of a listing's entries (or its drafts).
 const entries = (route: string, shown: Entry[]) => html`<ol class=${shown.some(e => e.video)
-    ? 'travelogs m-0 mt-6 grid list-none grid-cols-[repeat(2,minmax(0,17rem))] gap-x-4 gap-y-8 p-0'
-    : 'entries m-0 mt-6 list-none p-0'}>${shown.map(e => entry(route, e))}</ol>`;
+    ? 'travelogs' : 'entries'}>${shown.map(e => entry(route, e))}</ol>`;
 
 function listing(route: string, c: Collection, page: number) {
     const pages = pageCount(c);
     const shown = c.entries.slice((page - 1) * c.perPage, page * c.perPage);
     return html`
     <div class="outline-2 blog">
-        <h2>${c.title}</h2>
-        ${unsafeHTML(c.intro)}
-        <p class="m-0"><a class="inline-flex items-center gap-[.4rem] text-[.85rem] font-semibold text-dust no-underline hover:text-turq [&>svg]:size-4" href=${data.feed}>${icon(RSS_ICON)}RSS feed</a></p>
+        <h2>${plain(c.title)}</h2>
+        <div class="intro">${unsafeHTML(c.intro)}</div>
         ${page === 1 && c.drafts?.length ? html`
-        <section class="drafts mt-8" aria-label="Drafts">
-            <h3 class="m-0 text-[.9375rem] font-semibold text-chile">Drafts</h3>
-            <p class="m-0 mt-1 text-[.85rem] text-dust">Only a local build shows these. The site never has them.</p>
+        <section class="drafts mb-20" aria-label="Drafts">
+            <h3 class="m-0 text-[1.25rem] font-medium text-chile">Drafts</h3>
+            <p class="m-0 mt-1 mb-6 text-dust">Only a local build shows these. The site never has them.</p>
             ${entries(route, c.drafts)}
         </section>` : nothing}
         ${shown.length
             ? entries(route, shown)
             : html`<div class=${NOTE_CARD}>
-                <p class="m-0 text-[.9375rem] font-semibold text-sand">Nothing here yet.</p>
+                <p class="m-0 text-[1.25rem] font-medium text-sand">Nothing here yet.</p>
                 <p class="m-0">Watch this space. The RSS feed will tell you when the first post lands.</p>
               </div>`}
         ${pages > 1 ? html`
-        <nav class="pager mt-2 grid grid-cols-[1fr_auto_1fr] items-center gap-4 border-t border-t-ridge pt-6 [&>:last-child]:justify-self-end" aria-label="Pages">
-            ${page > 1 ? html`<a class=${PAGER_LINK} href=${pageHref(route, page - 1)} rel="prev">← Newer</a>` : html`<span></span>`}
-            <span class="text-[.85rem] text-dust tabular-nums">Page ${page} of ${pages}</span>
-            ${page < pages ? html`<a class=${PAGER_LINK} href=${pageHref(route, page + 1)} rel="next">Older →</a>` : html`<span></span>`}
+        <nav class="pager" aria-label="Pages">
+            ${page > 1 ? html`<a class="${PAGER_LINK} is-newer" href=${pageHref(route, page - 1)} rel="prev">${ARROW}Newer</a>` : html`<span></span>`}
+            <span class="tabular-nums">${page} / ${pages}</span>
+            ${page < pages ? html`<a class=${PAGER_LINK} href=${pageHref(route, page + 1)} rel="next">${ARROW}Older</a>` : html`<span></span>`}
         </nav>` : nothing}
     </div>`;
 }
@@ -264,21 +263,23 @@ function listing(route: string, c: Collection, page: number) {
 // An entry, or with draft, a draft (no newer or older: it's in no order yet).
 function single(route: string, label: string, c: Collection, i: number, draft?: boolean) {
     const e = draft ? c.drafts![i] : c.entries[i];
+    // "Title: Subtitle" is set as two lines, the subtitle small.
+    const [name, ...rest] = e.title.split(': ');
     const newer = draft ? undefined : c.entries[i - 1], older = draft ? undefined : c.entries[i + 1];
     return html`
     <article class="outline-2 post flow-root">
-        <header class="mb-10">
-            <a class="mb-5 inline-block text-[.85rem] font-semibold text-dust no-underline hover:text-turq" href=${pageHref(route, draft ? 1 : Math.floor(i / c.perPage) + 1)}>← ${label}</a>
-            <h2 class="mx-0 mt-0 mb-[.9rem] text-[.9375rem] leading-[1.5] font-semibold">${e.title}</h2>
-            ${dated(e, 'block')}
+        <header class="post-head">
+            <div class="post-bar">${dated(e, '')}<a class="text-dust no-underline hover:text-turq" href=${pageHref(route, draft ? 1 : Math.floor(i / c.perPage) + 1)}>Back to ${label}</a></div>
+            <h2>${name}</h2>
+            ${rest.length ? html`<p class="post-subtitle">${rest.join(': ')}</p>` : nothing}
         </header>
-        ${e.video ? video(e, 'mb-6') : nothing}
+        ${e.video ? video(e, 'post-video') : nothing}
         ${e.featured ? featured(e) : nothing}
-        ${unsafeHTML(e.html)}
+        <div class="post-body">${unsafeHTML(e.html)}</div>
         ${newer || older ? html`
-        <nav class="clear-both mt-12 grid grid-cols-[1fr_1fr] gap-4 border-t border-t-ridge pt-6 narrow:grid-cols-[1fr]" aria-label="More">
-            ${newer ? html`<a class=${POST_LINK} href=${address(route, newer.slug)} rel="prev"><span class=${POST_LINK_LABEL}>← Newer</span>${newer.title}</a>` : nothing}
-            ${older ? html`<a class="${POST_LINK} col-start-2 text-right narrow:col-auto" href=${address(route, older.slug)} rel="next"><span class=${POST_LINK_LABEL}>Older →</span>${older.title}</a>` : nothing}
+        <nav class="post-more" aria-label="More">
+            ${newer ? html`<a class=${POST_LINK} href=${address(route, newer.slug)} rel="prev"><span class=${POST_LINK_LABEL}>Newer</span>${newer.title}</a>` : nothing}
+            ${older ? html`<a class="${POST_LINK} col-start-2 text-right narrow:col-auto" href=${address(route, older.slug)} rel="next"><span class=${POST_LINK_LABEL}>Older</span>${older.title}</a>` : nothing}
         </nav>` : nothing}
     </article>`;
 }
@@ -311,7 +312,7 @@ function notFound(path: string) {
     <div class="outline-2 not-found">
         <h2>Page not found</h2>
         <div class=${NOTE_CARD}>
-            <p class="m-0 mb-2 text-[.9375rem] font-semibold text-sand">Nothing lives at <code>${decode(path)}</code>.</p>
+            <p class="m-0 mb-2 text-[1.25rem] font-medium text-sand">Nothing lives at <code>${decode(path)}</code>.</p>
             <p class="m-0">The link may be mistyped, or the page may have moved. Try ${near
                 ? html`<a href=${address(near.route)}>${near.label}</a>, `
                 : nothing}the <a href="/">home page</a> or the <a href="/sitemap/">sitemap</a>.</p>
@@ -336,7 +337,8 @@ function view(r: Route) {
         if (r.draft !== undefined) return single(t.route, t.label, c, r.draft, true);
         return r.entry === undefined ? listing(t.route, c, r.page!) : single(t.route, t.label, c, r.entry);
     }
-    return t.sections!.map(id => section(sections[id]));
+    const shown = t.sections!.map(id => section(sections[id]));
+    return t.route === DEFAULT ? html`${unsafeHTML(data.hero)}${shown}` : shown;
 }
 
 function title(r: Route) {
@@ -389,6 +391,7 @@ function show() {
     // The page came with its view drawn (site.el); lit draws beside what's there, so clear
     // it the first time.
     if (shown === null) app.replaceChildren();
+    document.body.dataset.view = r.tab; // the styles' (site.css): the home page's layout is its own
     render(view(r), app);
     streamVideos(app, data.hlsjs);
     mountContactForms(app);

@@ -31,24 +31,32 @@
 @custom-variant tall (@media (min-height: 56rem));
 
 @theme {
-  /* enchant.games' colors (../enchant.games, css/style.css). The names are the roles the
-     markup already uses: sky the page, mesa a raised surface, ridge a hairline; sand, bone
-     and dust the three text roles; turq the link and action blue, surf its lighter hover;
-     chile enchant's pink, for the quest under way and for errors. */
+  /* After makotofujimura.com: ink on white, one deep teal, a cream band and a pale gray one.
+     The names are the roles the markup uses: sky the page, mesa a raised surface, ridge a
+     hairline; sand and bone the text, dust the quiet text (theirs is #9F9F9F, too faint to
+     read at 2.6:1; this is 5.3:1); turq the accent, surf it darker; chile for drafts and
+     errors; cream the portrait's band. */
   --color-*: initial;
-  --color-sky: #121212;
-  --color-mesa: #1A1A1A;
-  --color-ridge: #2A2A2A;
-  --color-sand: #E0E0E0;
-  --color-dust: #AAAAAA;
-  --color-turq: #89B4FA;
-  --color-chile: #FF9DA4;
-  --color-bone: #CCCCCC;      /* body text a shade under sand: lists, excerpts, notes */
-  --color-surf: #ADD2FF;      /* the blue, lit: a link or button under the pointer */
+  --color-sky: #FFFFFF;
+  --color-mesa: #F9F9F9;
+  --color-ridge: #E8E8E8;
+  --color-sand: #000000;
+  --color-bone: #000000;
+  --color-dust: #6B6B6B;
+  --color-turq: #2B6774;
+  --color-surf: #1D4A54;
+  --color-chile: #9C3B2A;
+  --color-cream: #FFFBF4;
+
+  /* The page's side margin. */
+  --spacing-gutter: clamp(1.25rem, 3.3vw, 3.2rem);
 
   --font-*: initial;
-  /* Flags first: Windows has no flag emoji (fonts/README.md). */
-  --font-sans: "Twemoji Country Flags", "Fira Code", ui-monospace, monospace;
+  /* Free faces near theirs: Italiana for Vanitas (titles), Belleza for its heavier cut (the
+     name), Schibsted Grotesk for Scto (everything else). Flags first: Windows has no flag emoji. */
+  --font-sans: "Twemoji Country Flags", "Schibsted Grotesk", system-ui, sans-serif;
+  --font-display: "Italiana", "Schibsted Grotesk", serif;
+  --font-mark: "Belleza", "Schibsted Grotesk", sans-serif;
   --font-mono: "Fira Code", ui-monospace, monospace;
   /* Font sizes are each element's own (text-[.85rem]): the default scale would set line heights too. */
   --text-*: initial;
@@ -73,10 +81,11 @@
 }
 
 /* The fonts, served from here (site-fonts in site.el gives each a hashed name and publishes
-   it from its npm package; fonts/README.md). Fira Code, enchant.games' typeface: the
-   variable font from firacode, the font project's own release, every weight and glyph in
-   one file. Its line metrics are enchant.games' (the Google Fonts copy's), so both sites
-   set it alike. Without it, the system's monospace until it arrives. */
+   it from its npm package; fonts/README.md). Fira Code is for code only. */
+@font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("/fonts/SchibstedGrotesk.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-style: italic; font-weight: 400 900; font-display: swap; src: url("/fonts/SchibstedGrotesk-Italic.woff2") format("woff2"); }
+@font-face { font-family: "Italiana"; font-weight: 400; font-display: swap; src: url("/fonts/Italiana.woff2") format("woff2"); }
+@font-face { font-family: "Belleza"; font-weight: 400; font-display: swap; src: url("/fonts/Belleza.woff2") format("woff2"); }
 @font-face {
   font-family: "Fira Code";
   font-style: normal;
@@ -99,17 +108,17 @@
     @apply bg-sky text-sand motion-safe:scroll-smooth;
   }
   body {
-    @apply m-0 font-sans text-[.9375rem] leading-[1.5] font-normal antialiased;
+    @apply m-0 font-sans text-[1.125rem] leading-[1.4] font-normal antialiased;
     /* Room for the bottom tab bar. */
-    @apply phone:pb-[calc(4.5rem+env(safe-area-inset-bottom))];
+    @apply phone:pb-[calc(4.25rem+env(safe-area-inset-bottom))] phone:text-[1.0625rem];
   }
-  ::selection { @apply bg-dust/35 text-sand; }
-  a { @apply text-turq underline decoration-turq/40 decoration-1 underline-offset-3; }
-  a:hover { @apply text-surf decoration-current; }
-  :focus-visible { @apply rounded-[3px] outline-[2px] outline-turq outline-offset-3; }
-  b, strong { @apply font-semibold; }
-  code { @apply rounded-sm bg-mesa px-[.35em] py-[.1em] font-mono text-[.85em] leading-[normal] font-normal not-italic; }
-  h2 { @apply m-0 mb-5 text-[.9375rem] leading-[1.5] font-semibold; }
+  ::selection { @apply bg-turq/20; }
+  a { @apply text-inherit underline decoration-1 underline-offset-4; }
+  a:hover { @apply text-turq; }
+  :focus-visible { @apply outline-[2px] outline-turq outline-offset-3; }
+  b, strong { @apply font-medium; }
+  code { @apply bg-mesa px-[.3em] py-[.1em] font-mono text-[.82em] leading-[normal] font-normal not-italic; }
+  h2 { @apply m-0 font-display font-normal; }
   /* Form controls take the page's type, as every one here always has. */
   button, input, textarea { font: inherit; }
   /* hidden hides, whatever display a class gives. */
@@ -120,152 +129,160 @@
 }
 
 @layer components {
-  /* ---- The page: index.org's export */
+  /* ---- Shared pieces */
 
-  /* The sidebar (index.org's Contact section) on the left, the view (#app) on the right. */
-  #content {
-    @apply mx-auto grid max-w-[70rem] grid-cols-[17rem_minmax(0,44rem)] justify-center gap-x-[clamp(3rem,7vw,6.5rem)] px-8 pt-16 pb-24;
+  /* The long arrow: a hairline with half a head, in the color of the text beside it. */
+  .arrow {
+    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 10' preserveAspectRatio='xMaxYMid slice'%3E%3Cpath d='M0 9h60v1H0z'/%3E%3Cpath d='M44 2l16 7.5H44z'/%3E%3C/svg%3E");
+    @apply inline-block h-[10px] w-15 flex-none bg-current mask-(--arrow) mask-no-repeat mask-right;
   }
-  #content hr { @apply hidden; }
-  #app { @apply col-start-2 row-start-1 min-w-0; }
-  .outline-2 { @apply col-start-2 mb-20; }
-  .outline-2:last-child { @apply mb-0; }
-  #outline-container-contact { align-self: start; @apply col-start-1 row-[1/span_12] m-0 tall:sticky tall:top-16; }
-  /* Section headings that are there for screen readers only. */
-  #contact, #outline-container-about > h2 { @apply absolute size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]; }
+  .black-button { @apply inline-flex min-w-72 cursor-pointer items-center justify-center gap-4 rounded-none border-0 bg-sand px-10 py-4 text-[1.125rem] font-normal text-sky no-underline hover:bg-turq hover:text-sky; }
 
-  /* ---- The sidebar: the profile photo (it grows into a large view on a click,
-     js/profile.ts), the name as a link home, the roles as labels in the link blue, drawn
-     like GitHub's issue labels. */
-  .hello-profile { @apply block size-34 rounded-[50%] object-cover object-[50%_30%] ring-1 ring-sand/25 ring-offset-3 ring-offset-sky; }
-  .name { @apply mx-0 mt-6 mb-2 text-[.9375rem] leading-[1.5] font-semibold; }
-  .roles { @apply mx-0 mt-0 mb-7 flex flex-wrap gap-1.5; }
-  .roles span { @apply whitespace-nowrap rounded-full border border-turq/40 bg-turq/15 px-2 py-px text-[.75rem] leading-[1.5] font-medium text-turq; }
-  .profile-zoom { all: unset; @apply block w-fit cursor-zoom-in rounded-[50%] focus-visible:outline-[2px] focus-visible:outline-turq focus-visible:outline-offset-6; }
+  /* ---- The page: index.org's export. One column the width of the window, inside the gutters. */
+  #content { @apply mx-auto max-w-[120rem] pb-28; }
+  #content hr { @apply hidden; }
+  #app { @apply min-w-0; }
+  .outline-2 { @apply px-gutter; }
+  /* A view's title: very large, thin and centered. */
+  .outline-2 > h2 { @apply mx-auto max-w-[60rem] pt-16 pb-18 text-center text-[clamp(3.25rem,6.2vw,5.6rem)] leading-[.95] text-balance phone:pt-10 phone:pb-12; }
+  .outline-text-2 { @apply mx-auto max-w-[56rem] text-[1.25rem] leading-[1.45]; }
+  /* Headings and sentences that are there for screen readers and link previews only. */
+  #contact { @apply absolute size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]; }
+  #outline-container-about { @apply hidden; }
+
+  /* ---- The home page: the newest pictured post, the portrait's band, the projects, the
+     course. The band and the course come from index.org's Contact section, which every page
+     carries and only this one shows. */
+  body:not([data-view="quest-log"]) #outline-container-contact { @apply hidden; }
+  body[data-view="quest-log"] {
+    & #content { @apply flex flex-col pb-0; }
+    & :is(#app, #outline-container-contact, #text-contact) { @apply contents; }
+    & .hero { @apply order-1; }
+    & .about-band { @apply order-2; }
+    & :is(#outline-container-quest-log, #outline-container-slop-shelf) { @apply order-3; }
+    & .course { @apply order-4; }
+    & .outline-text-2 { @apply max-w-none; }
+    & .outline-2 > h2 { @apply text-[clamp(2.75rem,4.4vw,4rem)] pt-24 pb-12; }
+  }
+
+  .hero { @apply px-gutter pb-20 text-center; }
+  .hero-picture { @apply block; }
+  .hero-picture img { @apply block h-[clamp(16rem,60vh,40rem)] w-full object-cover object-[50%_38%]; }
+  .hero h2 { @apply pt-8 pb-3 text-[clamp(2.75rem,4.4vw,4rem)] leading-[1]; }
+  .hero h2 a { @apply no-underline hover:text-sand; }
+  .hero-more { @apply mx-auto flex max-w-[52rem] items-center justify-center gap-6 text-dust no-underline phone:flex-col; }
+  .wordmark { -webkit-text-stroke: .025em currentColor; }
+
+  /* The portrait and the name on cream, the picture left and the words centered beside it. */
+  .about-band { @apply relative grid grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] grid-rows-[1fr_auto_auto_1fr] gap-x-[clamp(2rem,6vw,6rem)] bg-cream px-gutter py-18; box-shadow: 0 0 0 100vmax var(--color-cream); clip-path: inset(0 -100vmax); }
+  .contact-head { @apply contents; }
+  .profile-zoom { all: unset; @apply col-start-1 row-[1/span_4] block cursor-zoom-in focus-visible:outline-[2px] focus-visible:outline-offset-4 focus-visible:outline-turq; }
   .profile-zoom.is-open img { @apply invisible; }
-  .home-link { @apply block text-inherit no-underline; }
-  .home-link:hover .name { @apply text-turq; }
+  .hello-profile { @apply block aspect-[5/4] h-auto w-full object-cover object-[50%_7%]; }
+  .home-link { @apply col-start-2 row-start-2 block text-center text-inherit no-underline hover:text-inherit; }
+  .name { @apply m-0 font-display text-[clamp(2.75rem,4.4vw,4rem)] leading-[1] font-normal; }
+  .roles { @apply mx-0 mt-6 mb-0 flex flex-col text-dust; }
+  .about-band ul { @apply col-start-2 row-start-3 mx-auto mt-8 mb-0 w-full max-w-96 list-none p-0; }
+  .about-band li { @apply flex justify-between gap-4 whitespace-nowrap border-t border-t-ridge py-3 text-dust last:border-b last:border-b-ridge; }
+  .about-band li a { @apply text-sand no-underline hover:text-turq; }
   .photo-dialog { @apply max-h-none max-w-none cursor-zoom-out touch-pinch-zoom overflow-visible border-0 bg-transparent p-0; }
   .photo-dialog:focus { @apply outline-none; }
-  .photo-dialog img { @apply block h-auto max-h-[86vh] w-auto max-w-[min(86vw,640px)] shadow-[0_30px_80px_rgba(0,0,0,.55)] ring-1 ring-sand/15; }
+  .photo-dialog img { @apply block h-auto max-h-[86vh] w-auto max-w-[min(86vw,640px)]; }
   /* --drag: how far the photo has been swiped (zoom.ts), 0 to 1. */
-  .photo-dialog::backdrop { @apply bg-[rgba(18,18,18,.9)] backdrop-blur-[6px]; opacity: calc(1 - .7 * var(--drag, 0)); }
+  .photo-dialog::backdrop { @apply bg-[rgba(255,255,255,.95)]; opacity: calc(1 - .7 * var(--drag, 0)); }
   .photo-dialog.is-closing::backdrop { @apply opacity-0 [transition:opacity_.35s]; }
   @variant motion-safe {
     .photo-dialog[open]::backdrop { @apply animate-backdrop-in; }
-    .name { transition: color .15s; }
   }
 
-  /* The contact list: the latest work and a way to get in touch as featured links, the
-     socials as a row of icons (their labels stay, for screen readers). */
-  #text-contact > ul { @apply m-0 flex list-none flex-wrap gap-2 p-0; }
-  #text-contact > ul > li { @apply text-[0px]; }
-  #text-contact > ul > li:nth-child(-n+2) { @apply basis-full border-t border-t-ridge px-0 py-4 text-[.85rem] text-dust; }
-  #text-contact > ul > li:nth-child(2) { @apply mx-0 -mt-2 mb-2 border-b border-b-ridge; }
-  #text-contact > ul > li:nth-child(-n+2) a { @apply block text-[.9375rem] font-semibold text-sand no-underline; }
-  #text-contact > ul > li:nth-child(n+3) a { @apply flex size-10 items-center justify-center rounded-[50%] bg-mesa text-sand no-underline inset-ring inset-ring-ridge; }
-  #text-contact > ul > li:nth-child(n+3) a::before { content: ""; @apply size-[1.1rem] bg-current mask-(--icon) mask-contain mask-center mask-no-repeat; }
-  #text-contact > ul > li a:hover { @apply text-turq; }
-  #text-contact > ul > li:nth-child(n+3) a:hover { @apply inset-ring-turq; }
-  #text-contact > ul a[href*="github.com"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8'/%3E%3C/svg%3E"); }
+  /* The projects: a title and a quiet line under a hairline, in two columns, then three. */
+  :is(#text-quest-log, #text-slop-shelf) > ul { @apply m-0 grid list-none grid-cols-2 gap-x-[clamp(1.5rem,2.6vw,2.5rem)] p-0; }
+  :is(#text-quest-log, #text-slop-shelf) > ul > li { @apply border-t border-t-ridge pt-8 pb-9 text-dust; }
+  :is(#text-quest-log, #text-slop-shelf) > ul > li > b:first-child { @apply text-sand; }
+  :is(#text-quest-log, #text-slop-shelf) > ul > li > b:first-child a { @apply no-underline; }
+  /* A last project alone in its row takes the row. */
+  #text-quest-log > ul > li:last-child:nth-child(odd) { @apply col-span-full; }
+  #text-slop-shelf > ul > li:last-child:nth-child(3n+1) { @apply col-span-full; }
+  #text-quest-log > ul { @apply border-b border-b-ridge; }
+  #text-slop-shelf > ul { @apply grid-cols-3 border-b border-b-ridge text-[1.125rem]; }
+  #text-slop-shelf > ul > li { @apply pt-6 pb-7; }
 
-  /* The Emacs course: a thumbnail until played, then YouTube's player (js/course.ts). */
-  .course { @apply mt-8; }
-  .course-title { @apply mx-0 mt-0 mb-3 text-[.9375rem] font-semibold; }
-  .course-title a { @apply text-sand no-underline; }
-  .course-title a:hover { @apply text-turq; }
-  .course-player { @apply aspect-video overflow-hidden rounded-xl bg-mesa; }
+  /* The Emacs course: a thumbnail until played, then YouTube's player (src/course.ts). */
+  .course { @apply mx-gutter my-28 grid grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] grid-rows-[1fr_auto_auto_auto_1fr] gap-x-[clamp(2rem,6vw,6rem)] text-center; }
+  .course-player { @apply col-start-1 row-[1/span_5] aspect-video overflow-hidden bg-mesa; }
+  .course-title { @apply col-start-2 row-start-2 m-0 font-display text-[clamp(2.25rem,3.4vw,3.25rem)] leading-[1.05] text-balance; }
+  .course-title a { @apply no-underline hover:text-sand; }
+  .course-now { @apply col-start-2 row-start-3 mx-0 mt-6 mb-0 min-h-[2.8em] text-dust; }
+  .course-now b { @apply mr-1 font-normal text-sand; }
+  .course-now .len { @apply whitespace-nowrap; }
+  .course-episodes { @apply col-start-2 row-start-4 mx-0 mt-6 mb-0 flex list-none flex-wrap justify-center gap-x-5 gap-y-2 p-0; }
+  .course-episodes button { @apply cursor-pointer rounded-none border-0 border-b-2 border-b-transparent bg-transparent px-1 py-2 text-[1rem] text-dust tabular-nums hover:text-turq; }
+  .course-episodes button[aria-current] { @apply border-b-turq text-turq; }
   .course-player iframe { @apply block size-full border-0; }
   .course-play { all: unset; @apply relative block size-full cursor-pointer; }
   .course-play:focus-visible { @apply outline-3 -outline-offset-3 outline-turq; }
   .course-play img { @apply block size-full object-cover; }
   .course-play::after {
     content: "";
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23121212' d='M4.5 2.5v11l9-5.5z'/%3E%3C/svg%3E");
-    @apply absolute inset-0 m-auto size-13 rounded-[50%] bg-turq bg-size-[1.2rem] bg-position-[58%_50%] bg-no-repeat shadow-[0_0_0_6px_rgba(18,18,18,.45)];
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M4.5 3.5v9l8-4.5z'/%3E%3C/svg%3E");
+    @apply absolute inset-0 m-auto size-18 rounded-[50%] border-2 border-sky bg-sand/45 bg-size-[1.6rem] bg-position-[56%_50%] bg-no-repeat;
   }
-  .course-play:hover::after { @apply bg-surf; }
-  .course-now { @apply mx-0 my-3 min-h-[2.8em] text-[.85rem] leading-[1.5] text-bone; }
-  .course-now b { @apply mr-1 text-turq tabular-nums; }
-  .course-now .len { @apply whitespace-nowrap text-dust; }
-  .course-episodes { @apply m-0 flex list-none flex-wrap gap-2 p-0; }
-  .course-episodes button {
-    @apply size-8 cursor-pointer rounded-lg border-0 bg-mesa text-[.8rem] leading-[normal] font-semibold text-dust tabular-nums inset-ring inset-ring-ridge;
-  }
-  .course-episodes button:hover { @apply text-sand inset-ring-turq; }
-  .course-episodes button[aria-current] { @apply bg-turq text-sky inset-ring-0; }
+  .course-play:hover::after { @apply bg-turq; }
 
-  /* ---- Projects: the project list as a timeline (chile: the first, the one under way),
-     the shelf of more projects. About's sentence stays in the page's data as every
-     preview's fallback text (site--fallback), but the sidebar's roles already say it. */
-  #outline-container-about { @apply hidden; }
-  #text-quest-log > ul { @apply m-0 list-none p-0; }
-  #text-quest-log > ul > li { @apply relative ml-[.45rem] border-l-2 border-l-ridge pt-0 pr-0 pb-10 pl-8; }
-  #text-quest-log > ul > li:last-child { @apply border-l-transparent pb-0; }
-  #text-quest-log > ul > li::before {
-    content: "";
-    @apply absolute top-[.35rem] -left-2 size-[10px] rounded-[50%] border-2 border-sky bg-dust [box-shadow:0_0_0_2px_var(--color-dust)];
-  }
-  #text-quest-log > ul > li:first-child::before { @apply bg-chile [box-shadow:0_0_0_2px_var(--color-chile)]; }
-  #text-quest-log > ul > li > b:first-child { @apply text-[.9375rem] leading-[1.5]; }
-  /* The title and its (Git) link share a line; the break after them leaves the gap the title's margin gave. */
-  #text-quest-log > ul > li > br { @apply mb-1 block content-['']; }
-  #text-slop-shelf ul { @apply mx-0 mt-6 mb-0 grid list-none grid-cols-[repeat(auto-fit,minmax(17rem,1fr))] gap-4 p-0; }
-  #text-slop-shelf li { @apply rounded-xl bg-mesa p-5 text-[.9375rem] text-bone inset-ring inset-ring-ridge; }
+  /* ---- A listing: the Blog's rows, Off the clock's videos */
+  .intro { @apply mx-auto max-w-[56rem] text-[1.375rem] leading-[1.45] phone:text-[1.1875rem]; }
+  .intro:has(p) { @apply pb-18; }
+  .intro p { @apply m-0; }
+  .entries { @apply m-0 list-none border-b border-b-ridge p-0; }
+  .entry { @apply grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-x-[clamp(1.5rem,4vw,4rem)] border-t border-t-ridge py-8 text-[1.25rem]; }
+  .entry h3 { @apply m-0 text-[1.25rem] leading-[1.3] font-normal text-pretty; }
+  .entry time, .entry h3 + span { @apply mt-1 text-[1rem]; }
+  .entry-excerpt { @apply text-dust; }
+  .entry-excerpt p { @apply m-0; }
+  .entry-read { @apply flex items-center gap-3 text-[1rem] no-underline; }
+  .travelogs { @apply m-0 grid list-none grid-cols-4 gap-x-[clamp(1rem,2.6vw,2.5rem)] gap-y-16 p-0 text-center phone:grid-cols-2 phone:gap-y-10; }
+  .travelog h3 { @apply mx-0 mt-5 mb-0 text-[1.125rem] leading-[1.3] font-medium; }
+  .travelog :is(p, time) { @apply m-0 text-[1rem] text-dust; }
+  .pager { @apply mt-16 grid grid-cols-[1fr_auto_1fr] items-start gap-10 text-dust; }
+  .pager-link { @apply items-end; }
+  .pager-link .arrow { @apply w-full; }
+  .pager-link.is-newer { @apply items-start; }
+  .pager-link.is-newer .arrow { @apply -scale-x-100; }
+  .sitemap > :is(ul, h3) { @apply mx-auto max-w-[56rem]; }
 
-  /* ---- Phones: the sidebar becomes a compact header, then one column: name through
-     socials on top, then the view, then the course. */
-  @variant phone {
-    #content { @apply flex flex-col px-5 pt-8 pb-16; }
-    #outline-container-contact, #text-contact { @apply contents; }
-    #app { @apply order-1 mt-14; }
-    .course { @apply order-2 mt-16 border-t border-t-ridge pt-12; }
-    .contact-head { @apply mb-6 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-5; }
-    .hello-profile { @apply size-22; }
-    .name { @apply mx-0 mt-0 mb-1 text-[.9375rem]; }
-    .roles { @apply m-0 gap-1; }
-    .roles span { @apply text-[.7rem]; }
-    /* Latest Work and Contact side by side, sized like the roles line. */
-    #text-contact > ul { @apply gap-0; }
-    #text-contact > ul > li:nth-child(-n+2) { @apply m-0 min-w-0 flex-1 basis-0 border-t border-b border-t-ridge border-b-ridge px-0 py-3 text-[.8rem]; }
-    #text-contact > ul > li:nth-child(2) { @apply pl-4; }
-    #text-contact > ul > li:nth-child(-n+2) a { @apply text-[.85rem] wrap-anywhere; }
-    /* The socials sit small in the page's top right corner, above the name and out of the
-       flow; they scroll away with the page. */
-    #content { @apply relative; }
-    #text-contact > ul > li:nth-child(n+3) { @apply absolute top-1 right-[calc(.5rem+var(--k)*2.25rem)]; }
-    #text-contact > ul > li:nth-child(n+3) a { @apply size-8; }
-    #text-contact > ul > li:nth-child(n+3) a::before { @apply size-[.9rem]; }
-    #text-contact > ul > li:nth-child(n+3):nth-last-child(1) { --k: 0; }
-    #text-contact > ul > li:nth-child(n+3):nth-last-child(2) { --k: 1; }
-    #text-contact > ul > li:nth-child(n+3):nth-last-child(3) { --k: 2; }
-    #text-contact > ul > li:nth-child(n+3):nth-last-child(4) { --k: 3; }
-    .outline-2 { @apply mb-16; }
-  }
-
-  /* ---- A post (the Blog's and Off the clock's entries): the HTML Org exports for it. */
-  .post { @apply leading-[1.6]; }
-  .post h3, .post h4, .post h5 { @apply mx-0 mt-10 mb-3 leading-[1.5] font-semibold; }
-  .post h3 { @apply text-[.9375rem]; }
-  .post h4 { @apply text-[.9375rem]; }
-  .post h5 { @apply text-[.9375rem]; }
-  .post :is(p, ul, ol, dl, blockquote, pre, table, figure) { @apply mx-0 mt-0 mb-5; }
-  .post li + li { @apply mt-1; }
-  .post blockquote { @apply ml-0 border-l-3 border-l-ridge pl-5 text-bone; }
-  .post pre { @apply overflow-x-auto rounded-xl bg-mesa px-5 py-4 font-mono text-[.85rem] leading-[1.55] font-normal not-italic inset-ring inset-ring-ridge; }
+  /* ---- A post: a bar with its date, a title as large as a view's, its picture centered,
+     then the HTML Org exports for it in one reading column. */
+  .post-bar { @apply flex justify-between gap-4 border-t border-t-ridge pt-3 text-[1rem]; }
+  .post-head { @apply pb-16 text-center phone:pb-10; }
+  .post-head h2 { @apply mx-auto max-w-[62rem] pt-14 text-[clamp(3rem,6.2vw,5.6rem)] leading-[.98] text-balance phone:pt-10; }
+  .post-subtitle { @apply mx-auto mt-6 mb-0 max-w-[46rem] text-[1.25rem] text-dust text-balance; }
+  .post .featured { @apply mx-auto mt-0 mb-18 max-w-[52rem] text-center; }
+  .post .featured.is-video { @apply max-w-[24rem]; }
+  .post .featured figcaption { @apply mt-4 text-[1rem] leading-[1.4] text-dust; }
+  .post .featured figcaption p { @apply m-0; }
+  .post-video { @apply mx-auto mb-10 max-w-[24rem]; }
+  .post-body { @apply mx-auto max-w-[48rem] text-[1.3125rem] leading-[1.5] phone:text-[1.125rem]; }
+  .post-more { @apply clear-both mx-auto mt-24 grid grid-cols-2 gap-x-10 border-y border-y-ridge narrow:grid-cols-1; }
+  .post h3 { @apply mx-0 mt-18 mb-6 font-display text-[clamp(2.1rem,3.2vw,2.9rem)] leading-[1.08] font-normal text-balance; }
+  .post h4 { @apply mx-0 mt-12 mb-4 text-[1.5rem] leading-[1.25] font-medium text-turq; }
+  .post h5 { @apply mx-0 mt-8 mb-3 text-[1.25rem] leading-[1.3] font-medium; }
+  .post-body :is(p, ul, ol, dl, blockquote, pre, table, figure) { @apply mx-0 mt-0 mb-7; }
+  .post li + li { @apply mt-2; }
+  li::marker { font-variant-numeric: proportional-nums; }
+  .post blockquote { @apply ml-0 border-l border-l-turq pl-8; }
+  .post pre { @apply overflow-x-auto bg-mesa px-6 py-5 font-mono text-[.95rem] leading-[1.55] font-normal not-italic; }
   .post :is(img, video) { @apply h-auto max-w-full; }
-  .post figure { @apply mx-0; }
   /* A picture or video in a post's text (Org's div.figure, site.el): floated to a side by
      turns (site--alternate-figures), each below the last (its .figure-clear), the text running beside it; wide
      ones span the column. On narrow screens each stands alone, centered, no taller than most
      of the screen. Its #+CAPTION under it, without Org's "Figure 1:". */
-  .post .figure { @apply mx-0 mt-1 mb-5; }
+  .post .figure { @apply mx-0 mt-2 mb-7; }
   .post .figure p { @apply m-0; }
-  .post .figure p + p { @apply mt-2 text-[.85rem] leading-[1.5] text-dust; }
+  .post .figure p + p { @apply mt-3 text-center text-[1rem] leading-[1.4] text-dust; }
   .post .figure-number { @apply hidden; }
   .post .figure :is(img, video) { @apply block h-auto w-full bg-mesa; }
-  .post .figure.right { @apply float-right ml-8 w-[min(18rem,45%)]; }
-  .post .figure.left { @apply float-left mr-8 w-[min(18rem,45%)]; }
+  .post .figure.right { @apply float-right ml-10 w-[min(20rem,45%)]; }
+  .post .figure.left { @apply float-left mr-10 w-[min(20rem,45%)]; }
   .post .figure.wide { @apply clear-both; }
   .post .figure-clear { @apply clear-both; }
   /* A post's picture grows into a large view on a click (app.ts, zoom.ts): its button takes
@@ -275,31 +292,57 @@
   .post-zoom.is-open img { @apply invisible; }
   .post .figure.wide :is(img, video) { @apply mx-auto max-h-[80vh] w-auto max-w-full; }
   @variant narrow {
-    .post .figure:is(.left, .right) { @apply float-none m-0 mb-5 w-full; }
+    .post .figure:is(.left, .right) { @apply float-none m-0 mb-7 w-full; }
     .post .figure :is(img, video) { @apply mx-auto max-h-[75vh] w-auto max-w-full; }
   }
-  .post figcaption { @apply mt-2 text-[.85rem] text-dust; }
-  .post .post-license { @apply mt-12 border-t border-t-ridge pt-6 text-[.85rem] text-dust; }
-  #app .post hr { @apply mx-0 my-10 block border-0 border-t border-t-ridge; }
+  .post .post-license { @apply mt-16 border-t border-t-ridge pt-6 text-[1rem] text-dust; }
+  #app .post hr { @apply mx-0 my-14 block border-0 border-t border-t-ridge; }
   /* On a phone a table's cells close in and long words break, and a table still wider than
      the column scrolls sideways on its own rather than the whole page. */
-  .post table { @apply w-full border-collapse text-[.9375rem] phone:block phone:overflow-x-auto phone:text-[.85rem] phone:hyphens-auto; }
+  .post table { @apply w-full border-collapse text-[1.0625rem] phone:block phone:overflow-x-auto phone:text-[.95rem] phone:hyphens-auto; }
   /* Org's rules="groups" draws a line down each side of a column group, which the table's
      hidden side borders cover only while it's laid out as a table. */
   .post colgroup { @apply phone:border-x-0; }
-  .post :is(th, td) { @apply border-b border-b-ridge px-3 py-2 text-left phone:px-2 phone:wrap-break-word; }
-  .post th { @apply font-semibold text-dust; }
-  .post #footnotes { @apply mt-12 border-t border-t-ridge pt-6 text-[.85rem] text-bone; }
-  .post #footnotes h3 { @apply mx-0 mt-0 mb-4 text-[.9375rem] text-dust; }
+  .post :is(th, td) { @apply border-b border-b-ridge py-4 pr-6 pl-0 text-left align-top phone:pr-3 phone:wrap-break-word; }
+  .post th { @apply font-medium; }
+  .post #footnotes { @apply mt-14 border-t border-t-ridge pt-6 text-[1rem]; }
+  .post #footnotes h3 { @apply mx-0 mt-0 mb-4 font-sans text-[1rem] text-dust; }
   /* A section's own notes after its text (site--section-footnotes): smaller, set off by a
      rule. A number in the text jumps to its note, and the note's number jumps back. */
-  .post .footnotes { @apply mt-6 mb-8 border-t border-t-ridge pt-3 text-[.8rem] leading-[1.5] text-dust; }
+  .post .footnotes { @apply mt-10 mb-12 border-t border-t-ridge pt-4 text-[1rem] leading-[1.45] text-dust; }
   .post .footnotes p { @apply my-1; }
   .post .footdef { @apply flex gap-2; }
   .post .footdef > sup { @apply min-w-5 text-right tabular-nums; }
   .post :is(.footnum, .footref) { @apply scroll-mt-6; }
-  .post .footdef:has(:target) { @apply text-bone; }
-  .post .footref { @apply no-underline; }
+  .post .footdef:has(:target) { @apply text-sand; }
+  .post .footref { @apply text-turq no-underline; }
+
+  /* ---- The footer: a pale band the width of the window */
+  .site-footer { @apply bg-mesa px-gutter pt-18 pb-10 text-dust; }
+  .footer-cols { @apply mx-auto grid max-w-[120rem] grid-cols-[1.4fr_1fr_1.4fr] gap-10; }
+  .site-footer h2 { @apply mb-4 font-sans text-[1.125rem] font-normal; }
+  .site-footer ul { @apply m-0 grid list-none gap-3 p-0 font-medium; }
+  .site-footer ul a { @apply no-underline; }
+  .footer-note { @apply m-0; }
+  .footer-legal { @apply mx-0 mt-16 mb-0 text-center text-[.875rem]; }
+  .heart { @apply inline-block align-[-.05em] text-chile; }
+
+  /* ---- Phones: one column. */
+  @variant phone {
+    #content { @apply pb-20; }
+    .hero { @apply pb-14; }
+    .hero-picture { @apply -mx-gutter; }
+    .about-band { @apply flex flex-col py-10; }
+    .hello-profile { @apply h-auto aspect-square; }
+    .home-link { @apply pt-8; }
+    :is(#text-quest-log, #text-slop-shelf) > ul { @apply grid-cols-1; }
+    .course { @apply my-20 flex flex-col; }
+    .course-player { @apply order-first mb-8; }
+    .entry { @apply grid-cols-1 gap-y-3 py-7; }
+    .footer-cols { @apply grid-cols-2; }
+    .footer-note { @apply col-span-full; }
+    .site-footer { @apply pt-12; }
+  }
 
   /* ---- The Store: index.org's products. The image floats left, the words run beside it,
      then wrap under it at full width; the buy and key boxes (js/store.ts) start below both.
@@ -313,9 +356,9 @@
   .product-zoom.is-open img { @apply invisible; }
   .zoom-dialog { @apply max-h-none max-w-none cursor-zoom-out touch-pinch-zoom overflow-visible border-0 bg-transparent p-0; }
   .zoom-dialog:focus { @apply outline-none; }
-  .zoom-dialog img { @apply block h-auto max-h-[90vh] w-auto max-w-[min(94vw,1220px)] shadow-[0_30px_80px_rgba(0,0,0,.55)] ring-1 ring-sand/15; }
+  .zoom-dialog img { @apply block h-auto max-h-[90vh] w-auto max-w-[min(94vw,1220px)] ; }
   /* --drag: how far the image has been swiped (zoom.ts), 0 to 1. */
-  .zoom-dialog::backdrop { @apply bg-[rgba(18,18,18,.9)] backdrop-blur-[6px]; opacity: calc(1 - .7 * var(--drag, 0)); }
+  .zoom-dialog::backdrop { @apply bg-[rgba(255,255,255,.95)]; opacity: calc(1 - .7 * var(--drag, 0)); }
   .zoom-dialog.is-closing::backdrop { @apply opacity-0 [transition:opacity_.35s]; }
   @variant motion-safe {
     .zoom-dialog[open]::backdrop { @apply animate-backdrop-in; }
