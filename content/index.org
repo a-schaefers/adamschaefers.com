@@ -160,10 +160,6 @@ Currently based in New Mexico, USA.
 <figcaption><img src="images/people/brian-venegas.jpg" width="100" height="100" alt="" draggable="false"><span><b>Brian Venegas</b><br>Head of Digital at Aequitas, formerly at Immaculata Studios</span></figcaption>
 </figure>
 <figure>
-<blockquote>"I've worked with Adam in a few projects, he's very analytics and solution-oriented. I found his support and patience facing problems very helpful then much appreciated. Adam demonstrated dedication moreover great skillset and experience on projects we have worked together. <mark>I do not hesitate to recommend Adam for any position.</mark>"</blockquote>
-<figcaption><img src="images/people/fabricio-bedoya-iriarte.jpg" width="100" height="100" alt="" draggable="false"><span><b>Fabricio Bedoya Iriarte</b><br>Senior software engineer</span></figcaption>
-</figure>
-<figure>
 <blockquote>"Aside from his technical skills, which speak for themselves, Adam is an entrepreneurial spirit through and through -- <mark>he's great on the 'fuzzy front' and always brings great ideas to the table.</mark> He's extraordinarily dependable, honest, hard-working, a loyal family man, and an all-around great person."</blockquote>
 <figcaption><img src="images/people/brandon-witt.jpg" width="100" height="100" alt="" draggable="false"><span><b>Brandon Witt</b><br>Colleague</span></figcaption>
 </figure>
