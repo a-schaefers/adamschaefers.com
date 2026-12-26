@@ -174,7 +174,7 @@ If a business uses Backseat Driver or has its people use it, training included, 
 
 -----
 
-** ✉️ Inquiries :view:
+** Inquiries :view:
 :PROPERTIES:
 :CUSTOM_ID: inquiries
 :DESCRIPTION: Get in touch with Adam Schaefers: work, or just to say hi.

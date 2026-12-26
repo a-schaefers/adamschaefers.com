@@ -1,4 +1,4 @@
-#+TITLE: 🎧 Off the clock
+#+TITLE: Off the clock
 #+POSTS_PER_PAGE: 12
 
 # The Off the clock page. site.el puts this text above the travelogs in
