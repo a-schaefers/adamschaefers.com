@@ -132,7 +132,7 @@ My code is on [[https://github.com/a-schaefers][GitHub]], and you can @@html:<a 
   @@html:<span class="links">@@[[https://github.com/emacs-os/emacs-os-commander][GitHub]]@@html:</span>@@
 - *Stasis Linux* \\
   My own Linux distro.
-  @@html:<span class="links">@@[[https://stasislinux.org][stasislinux.org]] [[https://github.com/stasislinux/stasis][GitHub]]@@html:</span>@@
+  @@html:<span class="links">@@[[https://stasislinux.github.io/][stasislinux.github.io]] [[https://github.com/stasislinux/stasis][GitHub]]@@html:</span>@@
 - *embr.el* \\
   A web browser inside Emacs.
   @@html:<span class="links">@@[[https://github.com/emacs-os/embr.el][GitHub]]@@html:</span>@@
