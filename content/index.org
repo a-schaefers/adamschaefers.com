@@ -60,7 +60,7 @@
 :END:
 
 #+BEGIN_EXPORT html
-<p class="roles"><span>Senior DevOps Engineer</span> <span>Full-Stack Developer</span> <span>Systems Architect</span> <span>Founder</span></p>
+<p class="roles"><span>Founder</span> <span>Systems Architect</span> <span>Full-Stack Developer</span> <span>Senior DevOps Engineer</span></p>
 #+END_EXPORT
 
 -----
