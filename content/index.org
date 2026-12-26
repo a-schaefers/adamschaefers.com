@@ -185,7 +185,7 @@ I ran the DevOps department and made all the technology decisions. I rebuilt the
 
 I attended meetings with the CEO, pitching potential clients and communicating the vision. I reviewed products and made technical decisions I could defend.
 
-Between there and Skvare, dozens of people have worked with what I built, on hundreds of sites, some with millions of viewers.
+Between there and Skvare, dozens of people have worked with what I built, on hundreds of sites, some with millions of users.
 
 #+HTML: <h3>At Upgrade</h3>
 
