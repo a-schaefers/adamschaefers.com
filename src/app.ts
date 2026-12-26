@@ -154,9 +154,9 @@ const icon = (paths: string) => unsafeHTML(`<svg viewBox="0 0 24 24" width="24" 
 // an entry's title link, the cards that say there's nothing here, and the pager's and a
 // post's newer/older links.
 const TITLE_LINK = 'text-sand no-underline hover:text-turq';
-const NOTE_CARD = 'mt-6 rounded-2xl bg-mesa px-7 py-6 text-dust inset-ring inset-ring-ridge';
-const PAGER_LINK = 'whitespace-nowrap rounded-full bg-mesa px-[1.2rem] py-[.6rem] font-semibold text-sand no-underline inset-ring inset-ring-ridge hover:text-turq hover:inset-ring-turq';
-const POST_LINK = 'block rounded-xl bg-mesa px-5 py-4 leading-[1.5] font-semibold text-sand no-underline inset-ring inset-ring-ridge hover:text-turq hover:inset-ring-turq';
+const NOTE_CARD = 'mt-6 bg-mesa px-7 py-6 text-dust inset-ring inset-ring-ridge';
+const PAGER_LINK = 'whitespace-nowrap py-[.6rem] font-semibold text-sand no-underline hover:text-turq hover:underline';
+const POST_LINK = 'block py-2 leading-[1.5] font-semibold text-sand no-underline hover:text-turq hover:underline';
 const POST_LINK_LABEL = 'mb-1 block text-[.85rem] font-medium text-dust';
 
 // An index.org section, wrapped the way Org exports it so index.org's styles apply.
@@ -169,7 +169,7 @@ const section = (s: Section) => html`
 // src on the element itself, not a <source>, so a reused element loads the new video; its HLS,
 // data-hls, streams it where it can (src/video.ts).
 const video = (e: Entry, cls = '') => html`
-    <video controls playsinline preload="metadata" src=${e.video} data-hls=${e.hls || nothing} poster=${e.poster || nothing} class="block aspect-[9/16] h-auto w-full rounded-xl bg-mesa ${cls}"></video>`;
+    <video controls playsinline preload="metadata" src=${e.video} data-hls=${e.hls || nothing} poster=${e.poster || nothing} class="block aspect-[9/16] h-auto w-full bg-mesa ${cls}"></video>`;
 
 const isVideo = (address: string) => /\.(mp4|webm|m4v|mov)$/i.test(address);
 // A post's #+FEATURED picture or video, its #+DESCRIPTION under it: beside its opening text,
@@ -220,12 +220,11 @@ const entry = (route: string, e: Entry) => e.video ? html`
         <h3 class="mx-0 mt-[.1rem] mb-[.35rem] text-[1.1rem] leading-[1.4] font-semibold"><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h3>
         ${unsafeHTML(e.excerpt)}
     </li>` : html`
-    <li class="entry flow-root border-t border-t-ridge py-7 [&_p]:m-0 [&_p]:mb-3 [&_p]:text-bone">
+    <li class="entry flow-root border-t border-t-ridge py-7 [&_p]:m-0 [&_p]:text-dust">
         ${thumb(e) ? html`<a class="float-right mb-2 ml-6 w-32 narrow:w-24" href=${address(route, e.slug)} tabindex="-1" aria-hidden="true"><img class="block aspect-[4/5] w-full bg-mesa object-cover" src=${thumb(e)} alt="" loading="lazy"></a>` : nothing}
         ${dated(e, 'text-[.85rem]')}
-        <h3 class="mx-0 mt-1 mb-[.6rem] text-[1.1rem] leading-[1.4] font-semibold"><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h3>
+        <h3 class="mx-0 mt-1 mb-1 text-[1.1rem] leading-[1.4] font-semibold"><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h3>
         ${unsafeHTML(e.excerpt)}
-        <a class="text-[.9375rem] font-semibold" href=${address(route, e.slug)}>Read post →</a>
     </li>`;
 
 // A page of a listing's entries (or its drafts).

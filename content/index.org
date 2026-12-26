@@ -75,7 +75,7 @@ My code is on [[https://github.com/a-schaefers][GitHub]], and you can @@html:<a 
 
 -----
 
-** What I'm working on :view:
+** Latest :view:
 :PROPERTIES:
 :CUSTOM_ID: quest-log
 :END:

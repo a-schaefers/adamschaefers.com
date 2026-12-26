@@ -37,6 +37,7 @@
   --color-*: initial;
   --color-sky: #FFFFFF;
   --color-mesa: #FFFBF4;
+  --color-band: #F9F9F9;
   --color-ridge: #E5E2DC;
   --color-sand: #000000;
   --color-dust: #6B6B6B;
@@ -126,7 +127,7 @@
   /* ---- The page: index.org's export */
 
   /* One column: the view (#app), then the Emacs course above the footer. */
-  #content { @apply mx-auto max-w-[48rem] px-8 pt-16 pb-12; }
+  #content { @apply mx-auto max-w-[48rem] px-8 pt-16; }
   #content hr { @apply hidden; }
   .outline-2 { @apply mb-20; }
   .outline-2:last-child { @apply mb-0; }
@@ -134,11 +135,12 @@
   #course { @apply absolute size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]; }
   .wordmark { -webkit-text-stroke: .025em currentColor; }
 
-  /* ---- About: the roles as labels, then the photo (it grows into a large view on a click,
+  /* ---- About: the roles in a line, then the photo (it grows into a large view on a click,
      src/profile.ts) with the words beside it. */
   #text-about { @apply flow-root text-[1.125rem] leading-[1.6]; }
-  .roles { @apply mx-0 mt-0 mb-10 flex flex-wrap gap-1.5; }
-  .roles span { @apply whitespace-nowrap rounded-full border border-turq/40 bg-turq/15 px-2.5 py-px text-[.8rem] leading-[1.6] font-medium text-turq; }
+  .roles { @apply mx-0 mt-0 mb-10 text-dust; }
+  .roles span { @apply whitespace-nowrap; }
+  .roles span:not(:last-child)::after { content: " \B7"; }
   .profile-zoom { all: unset; @apply float-right mb-6 ml-10 block w-72 cursor-zoom-in focus-visible:outline-[2px] focus-visible:outline-turq focus-visible:outline-offset-4; }
   .profile-zoom.is-open img { @apply invisible; }
   .hello-profile { @apply block aspect-[4/5] h-auto w-full object-cover object-[50%_12%]; }
@@ -154,7 +156,13 @@
   }
 
   /* The Emacs course: a thumbnail until played, then YouTube's player (js/course.ts). */
-  .course { @apply mt-24 grid grid-cols-[15rem_minmax(0,1fr)] grid-rows-[1fr_auto_auto_1fr] items-end gap-x-8 border-t border-t-ridge pt-10; }
+  .course { @apply mt-24 grid grid-cols-[15rem_minmax(0,1fr)] grid-rows-[1fr_auto_auto_1fr] items-end gap-x-8 pt-14 pb-12; }
+  /* The course and the footer lie on one pale band, edge to edge: a shadow as wide as the
+     window, cut off above (and under a short page's footer, let run to the bottom). */
+  .course, .site-footer { @apply bg-band [box-shadow:0_0_0_100vmax_var(--color-band)] [clip-path:inset(0_-100vmax)]; }
+  .site-footer { @apply [clip-path:inset(0_-100vmax_-100vmax)]; }
+  .site-footer a { @apply text-dust; }
+  .site-footer a:hover { @apply text-turq; }
   .course-player { @apply col-start-1 row-[1/span_4]; }
   .course-title { @apply m-0 text-[1.1rem] font-semibold; }
   /* Playing, the video takes the width of the page. */
@@ -162,7 +170,7 @@
   .course:has(iframe) .course-player { @apply row-auto mt-4; }
   .course-title a { @apply text-sand no-underline; }
   .course-title a:hover { @apply text-turq; }
-  .course-player { @apply aspect-video overflow-hidden rounded-xl bg-mesa; }
+  .course-player { @apply aspect-video overflow-hidden bg-mesa; }
   .course-player iframe { @apply block size-full border-0; }
   .course-play { all: unset; @apply relative block size-full cursor-pointer; }
   .course-play:focus-visible { @apply outline-3 -outline-offset-3 outline-turq; }
@@ -170,45 +178,41 @@
   .course-play::after {
     content: "";
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffffff' d='M4.5 2.5v11l9-5.5z'/%3E%3C/svg%3E");
-    @apply absolute inset-0 m-auto size-13 rounded-[50%] bg-turq bg-size-[1.2rem] bg-position-[58%_50%] bg-no-repeat shadow-[0_0_0_6px_rgba(255,255,255,.45)];
+    @apply absolute inset-0 m-auto box-border size-13 rounded-[50%] border-2 border-sky bg-sand/55 bg-size-[1.1rem] bg-position-[58%_50%] bg-no-repeat;
   }
-  .course-play:hover::after { @apply bg-surf; }
+  .course-play:hover::after { @apply bg-turq; }
   .course-now { @apply mx-0 mt-1 mb-4 text-[.85rem] leading-[1.5] text-bone; }
   .course-now b { @apply mr-1 text-turq tabular-nums; }
   .course-now .len { @apply whitespace-nowrap text-dust; }
-  .course-episodes { @apply m-0 flex list-none flex-wrap gap-2 p-0; }
+  .course-episodes { @apply m-0 -ml-1 flex list-none flex-wrap gap-3 p-0; }
   .course-episodes button {
-    @apply size-8 cursor-pointer rounded-lg border-0 bg-mesa text-[.8rem] leading-[normal] font-semibold text-dust tabular-nums inset-ring inset-ring-ridge;
+    @apply cursor-pointer border-0 border-b-2 border-b-transparent bg-transparent px-1 py-1.5 text-[.9rem] leading-[normal] font-medium text-dust tabular-nums;
   }
-  .course-episodes button:hover { @apply text-sand inset-ring-turq; }
-  .course-episodes button[aria-current] { @apply bg-turq text-sky inset-ring-0; }
+  .course-episodes button:hover { @apply text-turq; }
+  .course-episodes button[aria-current] { @apply border-b-turq text-turq; }
 
-  /* ---- Projects: the project list as a timeline (chile: the first, the one under way),
-     the shelf of more projects. */
+  /* ---- Projects: the project list and the shelf of more projects. */
   /* The home page's sections are headings, not titles: the text face, teal and italic. */
   :is(#outline-container-quest-log, #outline-container-slop-shelf) > h2 { @apply font-sans text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
-  #text-quest-log > ul { @apply m-0 list-none p-0; }
-  #text-quest-log > ul > li { @apply relative ml-[.45rem] border-l-2 border-l-ridge pt-0 pr-0 pb-10 pl-8; }
-  #text-quest-log > ul > li:last-child { @apply border-l-transparent pb-0; }
-  #text-quest-log > ul > li::before {
-    content: "";
-    @apply absolute top-[.35rem] -left-2 size-[10px] rounded-[50%] border-2 border-sky bg-dust [box-shadow:0_0_0_2px_var(--color-dust)];
-  }
-  #text-quest-log > ul > li:first-child::before { @apply bg-chile [box-shadow:0_0_0_2px_var(--color-chile)]; }
-  #text-quest-log > ul > li > b:first-child { @apply text-[.9375rem] leading-[1.5]; }
-  /* The title and its (Git) link share a line; the break after them leaves the gap the title's margin gave. */
-  #text-quest-log > ul > li > br { @apply mb-1 block content-['']; }
-  #text-slop-shelf ul { @apply mx-0 mt-6 mb-0 grid list-none grid-cols-[repeat(auto-fit,minmax(17rem,1fr))] gap-4 p-0; }
-  #text-slop-shelf li { @apply rounded-xl bg-mesa p-5 text-[.9375rem] text-bone inset-ring inset-ring-ridge; }
+  /* Two columns of items under thin rules: the title black until it is pointed at, the words gray. */
+  :is(#text-quest-log, #text-slop-shelf) > ul { @apply m-0 grid list-none grid-cols-2 gap-x-10 p-0 narrow:grid-cols-1; }
+  :is(#text-quest-log, #text-slop-shelf) > ul > li { @apply border-t border-t-ridge pt-6 pb-8 text-dust; }
+  /* An odd one out takes the whole row. */
+  :is(#text-quest-log, #text-slop-shelf) > ul > li:last-child:nth-child(odd) { @apply col-span-full; }
+  :is(#text-quest-log, #text-slop-shelf) > ul > li > b:first-child { @apply text-[1.1rem] leading-[1.4] font-semibold text-sand; }
+  :is(#text-quest-log, #text-slop-shelf) > ul > li > b:first-child a { @apply text-sand no-underline; }
+  :is(#text-quest-log, #text-slop-shelf) > ul > li > b:first-child a:hover { @apply text-turq underline decoration-current; }
+  /* The title and its (Git) link share a line; the break after them leaves a small gap. */
+  :is(#text-quest-log, #text-slop-shelf) > ul > li > br { @apply mb-1 block content-['']; }
 
   /* ---- Phones */
   @variant phone {
-    #content { @apply px-5 pt-12 pb-10; }
+    #content { @apply px-5 pt-12; }
     .outline-2 { @apply mb-16; }
     .profile-zoom { @apply float-none mb-8 ml-0 w-full; }
-    .course { @apply mt-16 grid-cols-1 grid-rows-none; }
+    .course { @apply mt-16 grid-cols-1 grid-rows-none pt-10; }
     .course-player { @apply row-auto mb-4; }
-    .course-title { @apply row-auto; }
+    .course-title { @apply row-auto mb-3; }
   }
 
   /* ---- A post (the Blog's and Off the clock's entries): the HTML Org exports for it. */
@@ -220,7 +224,7 @@
   .post :is(p, ul, ol, dl, blockquote, pre, table, figure) { @apply mx-0 mt-0 mb-5; }
   .post li + li { @apply mt-1; }
   .post blockquote { @apply ml-0 border-l-3 border-l-ridge pl-5 text-bone; }
-  .post pre { @apply overflow-x-auto rounded-xl bg-mesa px-5 py-4 font-mono text-[.85rem] leading-[1.55] font-normal not-italic inset-ring inset-ring-ridge; }
+  .post pre { @apply overflow-x-auto bg-mesa px-5 py-4 font-mono text-[.85rem] leading-[1.55] font-normal not-italic inset-ring inset-ring-ridge; }
   .post :is(img, video) { @apply h-auto max-w-full; }
   .post figure { @apply mx-0; }
   /* A picture or video in a post's text (Org's div.figure, site.el): floated to a side by
