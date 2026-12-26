@@ -90,7 +90,7 @@ New Mexico now.
 - [[https://lerinspress.com][LerinsPress.com]] \\
   The publishing arm of Mere Catholicity
 - *MereChristian.com | Mere.faith* (coming soon) \\
-  Ecumenical Christian social media and dating platform
+  Ecumenical Christian social media and dating platform for the web, iOS and Android, with MereAI and the MereCatholicity.com research library built in
 - *MereAI.app* (coming soon) \\
   Ecumenical alternative to Magisterium.ai
 - *MereWord.app* (coming soon) \\
