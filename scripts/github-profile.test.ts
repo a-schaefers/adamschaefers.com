@@ -14,6 +14,10 @@ test('every link and every item of the home page and Projects is on the GitHub p
     assert.equal(page.match(/^- /gm)!.length, listed.length);
 });
 
+test('the headings are the site\'s, in its order', () => {
+    assert.deepEqual(profile(org).match(/^### .*/gm), ['### About', '### Founder of', '### Latest', '### More projects']);
+});
+
 test('no Org markup is left in it', () => {
     assert.doesNotMatch(profile(org), /\[\[|@@|\\\\|#\+|:END:|~\w/);
 });

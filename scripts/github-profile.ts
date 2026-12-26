@@ -78,7 +78,7 @@ export function profile(org: string): string {
     }
     const blocks = [
         `**${roles.join(' · ')}**`,
-        inline(about),
+        '### About', inline(about),
         '### Founder of', companies.map(entry).join('\n'),
         '### Latest', items(section(org, 'quest-log')).map(entry).join('\n'),
         '### More projects', items(section(org, 'projects')).map(line).join('\n'),
