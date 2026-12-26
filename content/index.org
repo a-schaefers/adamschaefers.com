@@ -69,7 +69,7 @@ I'm a senior DevOps engineer and full-stack developer, a Linux and Emacs hacker,
 
 I founded [[https://enchant.games][Land of Enchantment Games]] and [[https://merecatholicity.com][Mere Catholicity]]. The rest of what I'm working on is on the @@html:<a href="/">front page</a>@@.
 
-I was born and raised in the Pacific Northwest, and I lived in Waiʻanae and worked hospitality in Waikīkī for most of my 20s. @@html:<a href="/off-the-clock/">Off the clock</a>@@ I play guitar, record music, fly fish and vacation in Greece.
+I was born and raised in the Pacific Northwest, and I lived in Waiʻanae and worked hospitality in Waikīkī for most of my 20s. @@html:<a href="/off-the-clock/">Off the clock</a>@@ I play guitar, record music, fly fish and vacation in Greece. Big fan of electronic music, house and techno.
 
 My code is on [[https://github.com/a-schaefers][GitHub]], and you can @@html:<a href="/inquiries/">send me an email</a>@@.
 
