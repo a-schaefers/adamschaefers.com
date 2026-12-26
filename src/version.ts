@@ -42,7 +42,7 @@ function offer(build: string) {
     msg.textContent = 'A new version of the site is ready.';
     const go = document.createElement('button');
     go.type = 'button';
-    go.className = 'cursor-pointer rounded-none border-0 bg-sand px-3 py-1 [font-family:inherit] [font-size:inherit] font-semibold text-sky hover:bg-surf';
+    go.className = 'cursor-pointer rounded-md border-0 bg-turq px-3 py-1 [font-family:inherit] [font-size:inherit] font-semibold text-sky hover:bg-surf';
     go.textContent = 'Reload';
     go.onclick = () => location.reload();
     const later = document.createElement('button');

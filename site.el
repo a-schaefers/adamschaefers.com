@@ -641,10 +641,10 @@ view is published (in `site--sections'; :noexport: switches it off)."
               site-tabs))
 
 (defconst site-tab-class
-  (concat "flex items-center border-b-2 border-transparent pb-[.2rem] text-[1rem] leading-[1.2] font-medium text-sand no-underline "
+  (concat "flex items-center border-b-2 border-transparent py-[.4rem] text-[.9375rem] font-medium text-sand no-underline "
           "hover:text-turq aria-[current]:border-turq aria-[current]:text-turq [&>svg]:hidden "
-          "phone:flex-1 phone:flex-col phone:gap-[.25rem] phone:border-b-0 phone:py-[.3rem] phone:text-[.75rem] "
-          "phone:whitespace-nowrap phone:[&>svg]:block")
+          "phone:flex-1 phone:flex-col phone:gap-[.2rem] phone:border-b-0 phone:py-[.3rem] phone:text-[.75rem] phone:font-medium "
+          "phone:whitespace-nowrap phone:aria-[current]:text-turq phone:[&>svg]:block")
   "A tab's classes (Tailwind's utilities, site.css, which reads this file for them):
 plain words at the top on desktop, the open one underlined; on phones, an icon over
 its label in the bottom bar.")
@@ -797,33 +797,14 @@ for the page at PATH (`site--frame')."
   "The menu, static HTML on every page: there before the script runs, and crawlers
 read it.  src/app.ts marks the open tab (aria-current), and `site--frame' marks it
 first for a page that has one.  The classes are Tailwind's (site.css)."
-  (concat "<nav id=\"site-nav\" class=\"site-nav mx-auto box-border flex max-w-[120rem] items-center justify-between px-gutter py-5\" aria-label=\"Main\">"
+  (concat "<nav id=\"site-nav\" class=\"site-nav mx-auto box-border flex max-w-[70rem] items-center justify-between px-8 pt-6 pb-0 phone:px-5 phone:pt-5\" aria-label=\"Main\">"
           "<a class=\"wordmark font-mark text-[2.75rem] leading-[1] whitespace-nowrap text-sand no-underline hover:text-sand phone:text-[2.1rem]\" href=\"/\">Adam Schaefers</a>"
-          "<div class=\"site-tabs flex justify-end gap-[1.9rem] phone:fixed phone:inset-x-0 phone:bottom-0 phone:z-10 phone:justify-around phone:gap-0 phone:border-t phone:border-t-ridge phone:bg-sky phone:px-0 phone:pt-[.4rem] phone:pb-[calc(.4rem+env(safe-area-inset-bottom))]\">"
+          "<div class=\"site-tabs flex justify-end gap-7 phone:fixed phone:inset-x-0 phone:bottom-0 phone:z-10 phone:justify-around phone:gap-0 phone:border-t phone:border-t-ridge phone:bg-sky/95 phone:px-0 phone:pt-[.4rem] phone:pb-[calc(.4rem+env(safe-area-inset-bottom))] phone:backdrop-blur-[8px]\">"
           (mapconcat (pcase-lambda (`(,route ,href ,label ,icon))
                        (format "<a class=\"%s\" href=\"%s\" data-route=\"%s\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">%s</svg><span>%s</span></a>"
                                site-tab-class href route icon label))
                      (site--tabs) "")
           "</div></nav>"))
-
-(defconst site-arrow "<span class=\"arrow\" aria-hidden=\"true\"></span>"
-  "The long arrow after a link (site.css's .arrow).")
-
-(defvar site--hero ""
-  "The home page's opening: the newest post with a featured picture, as HTML.")
-
-(defun site--hero-html (collections)
-  "The newest post of COLLECTIONS' blog whose #+FEATURED is a picture: the picture the
-width of the page, then its title (up to a colon), its description and an arrow."
-  (let ((e (seq-find (lambda (e) (and (alist-get 'featured e)
-                                      (string-match-p "\\.\\(jpe?g\\|png\\|webp\\)\\'" (alist-get 'featured e))))
-                     (append (alist-get 'entries (alist-get 'blog collections)) nil))))
-    (if (not e) ""
-      (let ((href (format "/blog/%s/" (alist-get 'slug e))))
-        (format "<section class=\"hero\"><a class=\"hero-picture\" href=\"%s\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"%s\" alt=\"\"></a><h2><a href=\"%s\">%s</a></h2><a class=\"hero-more\" href=\"%s\"><span>%s</span>%s</a></section>"
-                href (alist-get 'featured e) href
-                (site--attr (car (split-string (site--plain-title (alist-get 'title e)) ": ")))
-                href (site--attr (site--summary (alist-get 'excerpt e))) site-arrow)))))
 
 (defvar site--sections nil
   "This build's :view: sections as src/app.ts draws them: (ID . HTML).")
@@ -833,7 +814,7 @@ width of the page, then its title (up to a colon), its description and an arrow.
 Org exports a section, so site.css's rules apply."
   (let ((id (alist-get 'id view)))
     (format "<div id=\"outline-container-%s\" class=\"outline-2\"><h2>%s</h2><div class=\"outline-text-2\" id=\"text-%s\">%s</div></div>"
-            id (site--attr (site--plain-title (alist-get 'title view))) id (alist-get 'html view))))
+            id (site--attr (alist-get 'title view)) id (alist-get 'html view))))
 
 (defun site--frame (template path)
   "TEMPLATE framed for the page at PATH, its address under the site root (\"\" for
@@ -851,12 +832,8 @@ the script's alone: their <main> stays empty, as does every page's with PATH nil
     (unless (string-search empty template)
       (error "site: no %s in the exported page" empty))
     (setq template (string-replace empty (concat "<main id=\"app\">"
-                                                 (if (equal path "") site--hero "")
                                                  (mapconcat (lambda (id) (cdr (assoc id site--sections))) ids "")
                                                  "</main>")
-                                   template))
-    ;; The view, for the styles: the home page alone shows the portrait and the course.
-    (setq template (string-replace "<body>" (format "<body data-view=\"%s\">" (cond ((null path) "not-found") ((equal path "") (caar site-tabs)) (t first)))
                                    template))
     (if (and path (string-search tab template))
         (string-replace tab (concat tab " aria-current=\"page\"") template)
@@ -969,9 +946,7 @@ and the same page at every view's address under build/."
        (let* ((default-directory root)
               (views (site--views))
               (site--sections (mapcar (lambda (v) (cons (alist-get 'id v) (site--section-html v))) views))
-              (site--hero (site--hero-html collections))
               (data `((views . ,(vconcat views))
-                      (hero . ,site--hero)
                       (collections . ,collections)
                       (tabs . ,(mapcar (lambda (tab) (cons (intern (car tab)) (nth 2 tab))) (site--tabs)))
                       (feed . ,site-feed)
@@ -1001,9 +976,7 @@ and the same page at every view's address under build/."
               ;; Emacs icon is Emacs's own (static/images/emacs.svg, GPLv3+, its notice kept).
               (org-html-postamble
                (lambda (_)
-                 (format "<footer class=\"site-footer\"><div class=\"footer-cols\"><div><h2>Pages</h2><ul>%s</ul></div><div><h2>Connect</h2><ul><li><a href=\"/inquiries/\">Email</a></li><li><a href=\"https://github.com/a-schaefers\" target=\"_blank\" rel=\"noopener\">GitHub</a></li><li><a href=\"%s\">RSS feed</a></li></ul></div><p class=\"footer-note\">Made with <svg class=\"heart\" role=\"img\" aria-label=\"love\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 21s-7.5-4.6-10-9.3C.4 8.5 2 4.5 5.8 4c2.3-.3 4.4 1 6.2 3.2C13.8 5 15.9 3.7 18.2 4 22 4.5 23.6 8.5 22 11.7 19.5 16.4 12 21 12 21z\"/></svg> in <a target=\"_blank\" rel=\"noopener\" href=\"https://www.gnu.org/software/emacs/\">Emacs</a> <a target=\"_blank\" rel=\"noopener\" href=\"https://orgmode.org/\">Org mode</a>. Here is <a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/a-schaefers/adamschaefers.com/tree/master/content\">the source</a>.</p></div><p class=\"footer-legal\">© <span id=\"year\">%s</span> adamschaefers.com · <a href=\"/sitemap/\">Sitemap</a> · <a href=\"/privacy-policy/\">Privacy</a> · <a href=\"/terms-of-service/\">Terms</a></p></footer>"
-                         (mapconcat (lambda (tab) (format "<li><a href=\"%s\">%s</a></li>" (nth 1 tab) (nth 2 tab))) (site--tabs) "")
-                         site-feed
+                 (format "<footer class=\"site-footer mx-auto max-w-[70rem] px-8 pt-0 pb-12 text-center text-[.85rem] text-dust\">© <span id=\"year\">%s</span> adamschaefers.com · <a href=\"/sitemap/\">Sitemap</a> · <a href=\"/privacy-policy/\">Privacy</a> · <a href=\"/terms-of-service/\">Terms</a><br><span class=\"mt-2 inline-flex flex-wrap items-center justify-center gap-1\">Made with <svg class=\"text-chile\" role=\"img\" aria-label=\"love\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 21s-7.5-4.6-10-9.3C.4 8.5 2 4.5 5.8 4c2.3-.3 4.4 1 6.2 3.2C13.8 5 15.9 3.7 18.2 4 22 4.5 23.6 8.5 22 11.7 19.5 16.4 12 21 12 21z\"/></svg> in <a class=\"inline-flex\" target=\"_blank\" rel=\"noopener\" href=\"https://www.gnu.org/software/emacs/\"><img src=\"images/emacs.svg\" alt=\"GNU Emacs\" width=\"16\" height=\"16\" loading=\"lazy\"></a><span>Emacs <a target=\"_blank\" rel=\"noopener\" href=\"https://orgmode.org/\">Org mode</a> · <a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/a-schaefers/adamschaefers.com/tree/master/content\">the source</a></span></span></footer>"
                          (format-time-string "%Y")))))
          (random "index")
          (let* ((export (org-export-as 'html))

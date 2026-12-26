@@ -26,10 +26,9 @@
 :END:
 
 #+BEGIN_EXPORT html
-<div class="about-band">
 <div class="contact-head">
   <button type="button" class="profile-zoom" aria-label="Enlarge photo of Adam Schaefers">
-    <img src="me.jpeg" width="1080" height="1920" class="hello-profile" alt="">
+    <img src="images/me-thumb.webp" width="480" height="480" class="hello-profile" alt="">
   </button>
   <a class="home-link" href="/" aria-label="Adam Schaefers, back to top">
     <h1 class="name">Adam Schaefers</h1>
@@ -46,7 +45,6 @@
 - Github: [[https://github.com/a-schaefers][a-schaefers]]
 
 #+BEGIN_EXPORT html
-</div>
 <div class="course">
   <p class="course-title"><a href="https://www.youtube.com/playlist?list=PLFf4Ibrb-mjTcoaVv6orVtH93K47GPrwl">Watch my free Emacs course!</a></p>
   <div class="course-player">
