@@ -24,7 +24,7 @@ interface ContactForm extends HTMLFormElement {
 
 // Its styles are Tailwind's utilities (site.css). The card that takes a form's place once it's
 // sent, its check drawing itself, is the store's too (src/store.ts, "Lost your key?").
-export const SENT_CARD = 'inquiry-sent flex origin-[50%_0] items-center gap-5 rounded-2xl bg-mesa px-7 py-6 inset-ring inset-ring-ridge '
+export const SENT_CARD = 'inquiry-sent flex origin-[50%_0] items-center gap-5 bg-mesa px-7 py-6 inset-ring inset-ring-ridge '
     + 'focus:outline-none [&.is-arriving]:animate-sent-arrive';
 export const SENT_CHECK = '<svg class="sent-check size-13 flex-none fill-none stroke-turq [stroke-linecap:round] [stroke-linejoin:round]" viewBox="0 0 52 52" aria-hidden="true">'
     + '<circle class="stroke-[2.5] [stroke-dasharray:145] in-[.is-arriving]:animate-draw-circle in-[.is-arriving]:[--len:145]" cx="26" cy="26" r="23"/>'
@@ -32,7 +32,7 @@ export const SENT_CHECK = '<svg class="sent-check size-13 flex-none fill-none st
 export const SENT_TITLE = 'sent-title m-0 text-[.9375rem] leading-[1.5] font-semibold text-sand';
 export const SENT_NOTE = 'sent-note m-0 mt-[.2rem] text-dust';
 const LABEL = 'mb-[.35rem] block text-[.85rem] text-dust';
-const FIELD = 'box-border w-full rounded-[10px] border border-ridge bg-mesa px-[.85rem] py-[.7rem] text-sand '
+const FIELD = 'box-border w-full rounded-none border border-ridge bg-mesa px-[.85rem] py-[.7rem] text-sand '
     + 'focus-visible:border-transparent focus-visible:outline-[2px] focus-visible:outline-offset-1 focus-visible:outline-turq';
 const FORM_HTML = `
 <div class="inquiry-card perspective-[1100px] perspective-origin-top [transition:height_.45s_cubic-bezier(.3,.7,.2,1)]">
@@ -45,7 +45,7 @@ const FORM_HTML = `
     <textarea class="${FIELD} min-h-36 resize-y" id="cf-message" name="message" maxlength="5000" rows="6" required></textarea></div>
   <input class="${FIELD} absolute -left-[9999px]" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="cf-turnstile col-span-full"></div>
-  <button class="cursor-pointer [justify-self:start] rounded-full border-0 bg-turq px-8 py-3 font-semibold text-sky hover:bg-surf disabled:cursor-progress disabled:opacity-60" type="submit">Send</button>
+  <button class="cursor-pointer [justify-self:start] border-0 bg-sand px-12 py-3 font-medium text-sky hover:bg-turq disabled:cursor-progress disabled:opacity-60" type="submit">Send</button>
   <p id="contact-status" class="col-span-full m-0 text-dust empty:hidden" role="status"></p>
 </form>
 <div class="${SENT_CARD}" tabindex="-1" hidden>
@@ -89,7 +89,7 @@ export function mountContactForms(root: ParentNode) {
     loadTurnstile()
         .then(turnstile => {
             if (!mount.isConnected) return;
-            widget = turnstile.render(form.querySelector<HTMLElement>('.cf-turnstile')!, { sitekey: SITEKEY, theme: 'dark' });
+            widget = turnstile.render(form.querySelector<HTMLElement>('.cf-turnstile')!, { sitekey: SITEKEY, theme: 'light' });
         })
         .catch(() => { status.textContent = 'Could not load the verification check. Reload the page and try again.'; });
 

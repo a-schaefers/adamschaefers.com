@@ -1,10 +1,10 @@
-// The site is one page. The sidebar and the menu are static HTML (index.org, site.el);
-// this marks the open tab and renders one view at a time beside them from the #site-data
+// The site is one page. The menu and the Emacs course are static HTML (site.el, index.org);
+// this marks the open tab and renders one view at a time between them from the #site-data
 // JSON that site.el builds, so every view is already loaded and switching never loads a
 // page. Each view has its own address, where site.el writes the same page with that
 // view's link preview (and the view itself drawn, so it shows before this script runs),
 // so the address bar always holds a link that shares as the view on screen:
-//   / (Projects)  /store/  /store/backseat-driver/ (the store at that product; the Store
+//   / (About)  /projects/  /store/  /store/backseat-driver/ (the store at that product; the Store
 //   is switched off since 2026-12-07, below, and its addresses redirect to /inquiries/)
 //   /inquiries/  /sitemap/
 //   /privacy-policy/  /terms-of-service/ (linked from the footer)
@@ -62,7 +62,8 @@ const collections = data.collections;
 // label and icon; the labels come here in #site-data): the route each opens and what it
 // shows (index.org sections by CUSTOM_ID, or a collection by name).
 const SHOWS: Omit<View, 'label'>[] = [
-    { route: 'quest-log', sections: ['about', 'quest-log', 'slop-shelf'] },
+    { route: 'about', sections: ['tagline', 'about', 'quest-log'] },
+    { route: 'projects', sections: ['projects'] },
     { route: 'blog', collection: 'blog' },
     { route: 'off-the-clock', collection: 'off-the-clock' },
     { route: 'store', sections: ['store'] },
@@ -80,7 +81,7 @@ const PAGES: View[] = ([
     { route: 'privacy-policy', label: 'Privacy policy', sections: ['privacy-policy'] },
     { route: 'terms-of-service', label: 'Terms of service', sections: ['terms-of-service'] },
 ] as View[]).filter(published);
-const DEFAULT = 'quest-log';
+const DEFAULT = 'about';
 const RSS_ICON = '<path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.2"/>';
 
 const findView = (route: string) => TABS.find(t => t.route === route) || PAGES.find(p => p.route === route);
@@ -89,7 +90,8 @@ const pageCount = (c: Collection) => Math.max(1, Math.ceil(c.entries.length / c.
 // The view a route names ('store', 'blog/2', 'blog/<entry slug>', '' for the home page), or
 // null when it names none (an entry since removed among them).
 function parse(route: string): Route | null {
-    if (!route || route === 'about' || route === 'slop-shelf') return { tab: DEFAULT };
+    if (!route || route === 'tagline' || route === 'quest-log') return { tab: DEFAULT };
+    if (route === 'slop-shelf') return { tab: 'projects' }; // its old name
     if (route === 'sitemap') return { tab: 'sitemap' };
     const [name, rest] = route.split(/\/(.*)/s);
     if (name === 'license' && rest) return { tab: 'license', session: rest };
@@ -152,10 +154,10 @@ const icon = (paths: string) => unsafeHTML(`<svg viewBox="0 0 24 24" width="24" 
 // The styles of the elements drawn here are Tailwind's utilities (site.css). Some repeat:
 // an entry's title link, the cards that say there's nothing here, and the pager's and a
 // post's newer/older links.
-const TITLE_LINK = 'text-sand no-underline hover:text-turq';
-const NOTE_CARD = 'mt-6 rounded-2xl bg-mesa px-7 py-6 text-dust inset-ring inset-ring-ridge';
-const PAGER_LINK = 'whitespace-nowrap rounded-full bg-mesa px-[1.2rem] py-[.6rem] font-semibold text-sand no-underline inset-ring inset-ring-ridge hover:text-turq hover:inset-ring-turq';
-const POST_LINK = 'block rounded-xl bg-mesa px-5 py-4 leading-[1.5] font-semibold text-sand no-underline inset-ring inset-ring-ridge hover:text-turq hover:inset-ring-turq';
+const TITLE_LINK = 'text-turq hover:text-surf';
+const NOTE_CARD = 'mt-6 bg-mesa px-7 py-6 text-dust inset-ring inset-ring-ridge';
+const PAGER_LINK = 'whitespace-nowrap py-[.6rem] font-semibold text-sand no-underline hover:text-turq hover:underline';
+const POST_LINK = 'block py-2 leading-[1.5] font-semibold text-sand no-underline hover:text-turq hover:underline';
 const POST_LINK_LABEL = 'mb-1 block text-[.85rem] font-medium text-dust';
 
 // An index.org section, wrapped the way Org exports it so index.org's styles apply.
@@ -168,7 +170,7 @@ const section = (s: Section) => html`
 // src on the element itself, not a <source>, so a reused element loads the new video; its HLS,
 // data-hls, streams it where it can (src/video.ts).
 const video = (e: Entry, cls = '') => html`
-    <video controls playsinline preload="metadata" src=${e.video} data-hls=${e.hls || nothing} poster=${e.poster || nothing} class="block aspect-[9/16] h-auto w-full rounded-xl bg-mesa ${cls}"></video>`;
+    <video controls playsinline preload="metadata" src=${e.video} data-hls=${e.hls || nothing} poster=${e.poster || nothing} class="block aspect-[9/16] h-auto w-full bg-mesa ${cls}"></video>`;
 
 const isVideo = (address: string) => /\.(mp4|webm|m4v|mov)$/i.test(address);
 // A post's #+FEATURED picture or video, its #+DESCRIPTION under it: beside its opening text,
@@ -216,20 +218,19 @@ const entry = (route: string, e: Entry) => e.video ? html`
     <li class="travelog [&_p]:m-0 [&_p]:text-[.85rem] [&_p]:text-dust">
         ${video(e)}
         ${dated(e, 'mt-[.6rem] block text-[.85rem]')}
-        <h3 class="mx-0 mt-[.1rem] mb-[.35rem] text-[.9375rem] leading-[1.5] font-semibold"><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h3>
+        <h3 class="mx-0 mt-[.1rem] mb-[.35rem] text-[1.1rem] leading-[1.4] font-semibold"><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h3>
         ${unsafeHTML(e.excerpt)}
     </li>` : html`
-    <li class="entry flow-root border-t border-t-ridge py-7 [&_p]:m-0 [&_p]:mb-3 [&_p]:text-bone">
+    <li class="entry flow-root border-t border-t-ridge py-7 [&_p]:m-0 [&_p]:text-dust">
         ${thumb(e) ? html`<a class="float-right mb-2 ml-6 w-32 narrow:w-24" href=${address(route, e.slug)} tabindex="-1" aria-hidden="true"><img class="block aspect-[4/5] w-full bg-mesa object-cover" src=${thumb(e)} alt="" loading="lazy"></a>` : nothing}
         ${dated(e, 'text-[.85rem]')}
-        <h3 class="mx-0 mt-1 mb-[.6rem] text-[.9375rem] leading-[1.5] font-semibold"><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h3>
+        <h3 class="mx-0 mt-1 mb-1 text-[1.1rem] leading-[1.4] font-semibold"><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h3>
         ${unsafeHTML(e.excerpt)}
-        <a class="text-[.9375rem] font-semibold" href=${address(route, e.slug)}>Read post →</a>
     </li>`;
 
 // A page of a listing's entries (or its drafts).
 const entries = (route: string, shown: Entry[]) => html`<ol class=${shown.some(e => e.video)
-    ? 'travelogs m-0 mt-6 grid list-none grid-cols-[repeat(2,minmax(0,17rem))] gap-x-4 gap-y-8 p-0'
+    ? 'travelogs m-0 mt-6 grid list-none grid-cols-[repeat(3,minmax(0,1fr))] phone:grid-cols-[repeat(2,minmax(0,1fr))] gap-x-4 gap-y-8 p-0'
     : 'entries m-0 mt-6 list-none p-0'}>${shown.map(e => entry(route, e))}</ol>`;
 
 function listing(route: string, c: Collection, page: number) {
@@ -269,7 +270,7 @@ function single(route: string, label: string, c: Collection, i: number, draft?: 
     <article class="outline-2 post flow-root">
         <header class="mb-10">
             <a class="mb-5 inline-block text-[.85rem] font-semibold text-dust no-underline hover:text-turq" href=${pageHref(route, draft ? 1 : Math.floor(i / c.perPage) + 1)}>← ${label}</a>
-            <h2 class="mx-0 mt-0 mb-[.9rem] text-[.9375rem] leading-[1.5] font-semibold">${e.title}</h2>
+            <h2 class="mx-0 mt-0 mb-[.9rem] text-[2.6rem] leading-[1.1] text-balance phone:text-[2.1rem]">${e.title}</h2>
             ${dated(e, 'block')}
         </header>
         ${e.video ? video(e, 'mb-6') : nothing}
@@ -394,6 +395,7 @@ function show() {
     mountContactForms(app);
     mountStore(app);
     mountLicense(app);
+    mountProfileZoom(app);
     zoomPictures(app);
     linkHeadings(app);
     anchorLinks(app, at);
@@ -453,8 +455,7 @@ nav.addEventListener('click', e => {
     }
 });
 
-// The sidebar's photo and course player (index.org's Contact section, on every page).
-mountProfileZoom();
+// The Emacs course's player (index.org), above the footer on every page.
 mountCourse();
 document.getElementById('year')!.textContent = String(new Date().getFullYear());
 addEventListener('popstate', show);

@@ -1,16 +1,13 @@
-// Profile photo (index.org's Contact section, the sidebar): grows out of the avatar into a
-// large view (zoom.ts). The avatar is a small picture; the large one (me.jpeg, lazy in
-// index.org, so a closed dialog doesn't fetch it) loads once the avatar is pointed at or
-// focused, ahead of the click.
+// The About page's photo (index.org): grows out of its place into a large view (zoom.ts).
 
 import { mountZoom } from './zoom.ts';
 
-export function mountProfileZoom() {
-    const thumb = document.querySelector<HTMLButtonElement>('.profile-zoom')!;
-    const dialog = document.querySelector<HTMLDialogElement>('.photo-dialog')!;
+export function mountProfileZoom(root: ParentNode) {
+    const thumb = root.querySelector<HTMLButtonElement>('.profile-zoom:not([data-mounted])');
+    if (!thumb) return;
+    thumb.dataset.mounted = '1';
+    const dialog = root.querySelector<HTMLDialogElement>('.photo-dialog')!;
     const big = dialog.querySelector('img')!;
-    const fetchBig = () => { big.loading = 'eager'; };
-    thumb.addEventListener('pointerenter', fetchBig, { once: true });
-    thumb.addEventListener('focus', fetchBig, { once: true });
+    big.loading = 'eager'; // the same file as the photo's, already here
     mountZoom(thumb, thumb.querySelector('img')!, dialog, big);
 }

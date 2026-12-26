@@ -7,7 +7,7 @@
      contact form) and site.el writes (the menu and the footer) carries Tailwind's utility
      classes itself.
    - Markup Org writes (the sections, lists and posts exported from index.org and the
-     collections) and index.org's own HTML blocks (the sidebar, the products) keep their
+     collections) and index.org's own HTML blocks (About's photo, the course, the products) keep their
      semantic class names, styled below with @apply as components. Their rules keep the
      selectors and order they always had, so the cascade among them is unchanged.
    Tailwind's own reset (preflight) is left out: the site is built on the browser's
@@ -25,30 +25,32 @@
 @source not inline("outline-2");
 
 /* The site's breakpoints, exactly: phones and narrow windows get the one-column page and
-   the bottom tab bar; narrower still, products stack; tall windows keep the sidebar in view. */
+   the bottom tab bar; narrower still, products stack. */
 @custom-variant phone (@media (max-width: 56rem));
 @custom-variant narrow (@media (max-width: 40rem));
-@custom-variant tall (@media (min-height: 56rem));
 
 @theme {
-  /* enchant.games' colors (../enchant.games, css/style.css). The names are the roles the
-     markup already uses: sky the page, mesa a raised surface, ridge a hairline; sand, bone
-     and dust the three text roles; turq the link and action blue, surf its lighter hover;
-     chile enchant's pink, for the quest under way and for errors. */
+  /* makotofujimura.com's colors: ink on white, one deep teal, cream. The names are the roles
+     the markup uses: sky the page, mesa a raised surface, ridge a hairline; sand, bone and
+     dust the text (dust is darker than theirs, 5.3:1 on white); turq the accent, surf it
+     under the pointer; chile the quest under way, drafts and errors. */
   --color-*: initial;
-  --color-sky: #121212;
-  --color-mesa: #1A1A1A;
-  --color-ridge: #2A2A2A;
-  --color-sand: #E0E0E0;
-  --color-dust: #AAAAAA;
-  --color-turq: #89B4FA;
-  --color-chile: #FF9DA4;
-  --color-bone: #CCCCCC;      /* body text a shade under sand: lists, excerpts, notes */
-  --color-surf: #ADD2FF;      /* the blue, lit: a link or button under the pointer */
+  --color-sky: #FFFFFF;
+  --color-mesa: #FFFBF4;
+  --color-band: #F9F9F9;
+  --color-ridge: #E5E2DC;
+  --color-sand: #000000;
+  --color-dust: #6B6B6B;
+  --color-turq: #2B6774;
+  --color-chile: #9C3B2A;
+  --color-bone: #333333;
+  --color-surf: #1D4A54;
 
   --font-*: initial;
-  /* Flags first: Windows has no flag emoji (fonts/README.md). */
-  --font-sans: "Twemoji Country Flags", "Fira Code", ui-monospace, monospace;
+  /* Free faces near theirs: Belleza for Vanitas (the name and the headings; Italiana is closer,
+     but its thin strokes vanish at these sizes), Hanken Grotesk for Scto (the text). Flags first: Windows has no flag emoji. */
+  --font-sans: "Twemoji Country Flags", "Hanken Grotesk", system-ui, sans-serif;
+  --font-mark: "Belleza", "Hanken Grotesk", sans-serif;
   --font-mono: "Fira Code", ui-monospace, monospace;
   /* Font sizes are each element's own (text-[.85rem]): the default scale would set line heights too. */
   --text-*: initial;
@@ -73,10 +75,10 @@
 }
 
 /* The fonts, served from here (site-fonts in site.el gives each a hashed name and publishes
-   it from its npm package; fonts/README.md). Fira Code, enchant.games' typeface: the
-   variable font from firacode, the font project's own release, every weight and glyph in
-   one file. Its line metrics are enchant.games' (the Google Fonts copy's), so both sites
-   set it alike. Without it, the system's monospace until it arrives. */
+   it from its npm package; fonts/README.md). Fira Code is for code only. */
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("/fonts/HankenGrotesk.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-style: italic; font-weight: 400 900; font-display: swap; src: url("/fonts/HankenGrotesk-Italic.woff2") format("woff2"); }
+@font-face { font-family: "Belleza"; font-weight: 400; font-display: swap; src: url("/fonts/Belleza.woff2") format("woff2"); }
 @font-face {
   font-family: "Fira Code";
   font-style: normal;
@@ -96,10 +98,11 @@
 
 @layer base {
   html {
-    @apply bg-sky text-sand motion-safe:scroll-smooth;
+    /* Everything is sized in rem: this one number sets the whole page larger or smaller. */
+    @apply bg-sky text-[112.5%] text-sand motion-safe:scroll-smooth phone:text-[106.25%];
   }
   body {
-    @apply m-0 font-sans text-[.9375rem] leading-[1.5] font-normal antialiased;
+    @apply m-0 font-sans text-[1rem] leading-[1.5] font-normal antialiased;
     /* Room for the bottom tab bar. */
     @apply phone:pb-[calc(4.5rem+env(safe-area-inset-bottom))];
   }
@@ -109,7 +112,8 @@
   :focus-visible { @apply rounded-[3px] outline-[2px] outline-turq outline-offset-3; }
   b, strong { @apply font-semibold; }
   code { @apply rounded-sm bg-mesa px-[.35em] py-[.1em] font-mono text-[.85em] leading-[normal] font-normal not-italic; }
-  h2 { @apply m-0 mb-5 text-[.9375rem] leading-[1.5] font-semibold; }
+  h2 { @apply m-0 mb-6 font-mark text-[2.6rem] leading-[1.1] font-normal phone:text-[2.2rem]; }
+  li::marker { font-variant-numeric: proportional-nums; }
   /* Form controls take the page's type, as every one here always has. */
   button, input, textarea { font: inherit; }
   /* hidden hides, whatever display a class gives. */
@@ -122,137 +126,117 @@
 @layer components {
   /* ---- The page: index.org's export */
 
-  /* The sidebar (index.org's Contact section) on the left, the view (#app) on the right. */
-  #content {
-    @apply mx-auto grid max-w-[70rem] grid-cols-[17rem_minmax(0,44rem)] justify-center gap-x-[clamp(3rem,7vw,6.5rem)] px-8 pt-16 pb-24;
-  }
+  /* One column: the view (#app), then the Emacs course above the footer. */
+  #content { @apply mx-auto max-w-[48rem] px-8 pt-16; }
   #content hr { @apply hidden; }
-  #app { @apply col-start-2 row-start-1 min-w-0; }
-  .outline-2 { @apply col-start-2 mb-20; }
+  .outline-2 { @apply mb-20; }
   .outline-2:last-child { @apply mb-0; }
-  #outline-container-contact { align-self: start; @apply col-start-1 row-[1/span_12] m-0 tall:sticky tall:top-16; }
-  /* Section headings that are there for screen readers only. */
-  #contact, #outline-container-about > h2 { @apply absolute size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]; }
+  /* The course's heading is for screen readers: its title link says it. */
+  #course { @apply absolute size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]; }
+  .wordmark { -webkit-text-stroke: .025em currentColor; }
 
-  /* ---- The sidebar: the profile photo (it grows into a large view on a click,
-     js/profile.ts), the name as a link home, the roles as labels in the link blue, drawn
-     like GitHub's issue labels. */
-  .hello-profile { @apply block size-34 rounded-[50%] object-cover object-[50%_30%] ring-1 ring-sand/25 ring-offset-3 ring-offset-sky; }
-  .name { @apply mx-0 mt-6 mb-2 text-[.9375rem] leading-[1.5] font-semibold; }
-  .roles { @apply mx-0 mt-0 mb-7 flex flex-wrap gap-1.5; }
-  .roles span { @apply whitespace-nowrap rounded-full border border-turq/40 bg-turq/15 px-2 py-px text-[.75rem] leading-[1.5] font-medium text-turq; }
-  .profile-zoom { all: unset; @apply block w-fit cursor-zoom-in rounded-[50%] focus-visible:outline-[2px] focus-visible:outline-turq focus-visible:outline-offset-6; }
+  /* ---- The front page's roles, in a line; and About, the photo (it grows into a large view on a click,
+     src/profile.ts) with the words beside it. */
+  #text-about { @apply flow-root text-[1.125rem] leading-[1.6]; }
+  .roles { @apply m-0 text-[1.125rem] leading-[1.6] text-dust; }
+  .roles span { @apply whitespace-nowrap; }
+  .roles span:not(:last-child)::after { content: " \B7"; }
+  .profile-zoom { all: unset; @apply float-right mb-6 ml-10 block w-72 cursor-zoom-in focus-visible:outline-[2px] focus-visible:outline-turq focus-visible:outline-offset-4; }
   .profile-zoom.is-open img { @apply invisible; }
-  .home-link { @apply block text-inherit no-underline; }
-  .home-link:hover .name { @apply text-turq; }
+  .hello-profile { @apply block aspect-[4/5] h-auto w-full object-cover object-[50%_12%]; }
+  #text-about > .profile-zoom ~ p { @apply mt-0 mb-6 text-[1.35rem] leading-[1.5] text-pretty; }
+  .founded-title { @apply clear-both m-0 pt-10 pb-6 text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
+  .founded { @apply m-0 grid list-none grid-cols-2 gap-x-10 p-0 text-[1rem] leading-[1.5] text-dust narrow:grid-cols-1; }
+  .founded > li { @apply border-t border-t-ridge pt-5 pb-6; }
+  .founded > li > a { @apply text-[1.1rem] font-semibold; }
+  .founded > li > a::after { content: "\2197" / ""; @apply ml-1 inline-block text-[.8em]; }
+  .founded > li > b { @apply text-[1.1rem] text-sand; }
+  .founded > li > br { @apply mb-1 block content-['']; }
   .photo-dialog { @apply max-h-none max-w-none cursor-zoom-out touch-pinch-zoom overflow-visible border-0 bg-transparent p-0; }
   .photo-dialog:focus { @apply outline-none; }
-  .photo-dialog img { @apply block h-auto max-h-[86vh] w-auto max-w-[min(86vw,640px)] shadow-[0_30px_80px_rgba(0,0,0,.55)] ring-1 ring-sand/15; }
+  .photo-dialog img { @apply block h-auto max-h-[86vh] w-auto max-w-[min(86vw,640px)] shadow-[0_30px_80px_rgba(0,0,0,.18)] ring-1 ring-sand/15; }
   /* --drag: how far the photo has been swiped (zoom.ts), 0 to 1. */
-  .photo-dialog::backdrop { @apply bg-[rgba(18,18,18,.9)] backdrop-blur-[6px]; opacity: calc(1 - .7 * var(--drag, 0)); }
+  .photo-dialog::backdrop { @apply bg-[rgba(255,255,255,.92)] backdrop-blur-[6px]; opacity: calc(1 - .7 * var(--drag, 0)); }
   .photo-dialog.is-closing::backdrop { @apply opacity-0 [transition:opacity_.35s]; }
   @variant motion-safe {
     .photo-dialog[open]::backdrop { @apply animate-backdrop-in; }
-    .name { transition: color .15s; }
   }
 
-  /* The contact list: the latest work and a way to get in touch as featured links, the
-     socials as a row of icons (their labels stay, for screen readers). */
-  #text-contact > ul { @apply m-0 flex list-none flex-wrap gap-2 p-0; }
-  #text-contact > ul > li { @apply text-[0px]; }
-  #text-contact > ul > li:nth-child(-n+2) { @apply basis-full border-t border-t-ridge px-0 py-4 text-[.85rem] text-dust; }
-  #text-contact > ul > li:nth-child(2) { @apply mx-0 -mt-2 mb-2 border-b border-b-ridge; }
-  #text-contact > ul > li:nth-child(-n+2) a { @apply block text-[.9375rem] font-semibold text-sand no-underline; }
-  #text-contact > ul > li:nth-child(n+3) a { @apply flex size-10 items-center justify-center rounded-[50%] bg-mesa text-sand no-underline inset-ring inset-ring-ridge; }
-  #text-contact > ul > li:nth-child(n+3) a::before { content: ""; @apply size-[1.1rem] bg-current mask-(--icon) mask-contain mask-center mask-no-repeat; }
-  #text-contact > ul > li a:hover { @apply text-turq; }
-  #text-contact > ul > li:nth-child(n+3) a:hover { @apply inset-ring-turq; }
-  #text-contact > ul a[href*="github.com"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8'/%3E%3C/svg%3E"); }
-
   /* The Emacs course: a thumbnail until played, then YouTube's player (js/course.ts). */
-  .course { @apply mt-8; }
-  .course-title { @apply mx-0 mt-0 mb-3 text-[.9375rem] font-semibold; }
+  .course { @apply mt-24 grid grid-cols-[15rem_minmax(0,1fr)] grid-rows-[1fr_auto_auto_1fr] items-end gap-x-8 pt-14 pb-12; }
+  /* The course and the footer lie on one pale band, edge to edge: a shadow as wide as the
+     window, cut off above (and under a short page's footer, let run to the bottom). */
+  .course, .site-footer { @apply bg-band [box-shadow:0_0_0_100vmax_var(--color-band)] [clip-path:inset(0_-100vmax)]; }
+  .site-footer { @apply [clip-path:inset(0_-100vmax_-100vmax)]; }
+  .site-footer a { @apply text-dust; }
+  .site-footer a:hover { @apply text-turq; }
+  .course-player { @apply col-start-1 row-[1/span_4]; }
+  .course-title { @apply m-0 text-[1.1rem] font-semibold; }
+  /* Playing, the video takes the width of the page. */
+  .course:has(iframe) { @apply grid-cols-1 grid-rows-none; }
+  .course:has(iframe) .course-player { @apply row-auto mt-4; }
   .course-title a { @apply text-sand no-underline; }
   .course-title a:hover { @apply text-turq; }
-  .course-player { @apply aspect-video overflow-hidden rounded-xl bg-mesa; }
+  .course-player { @apply aspect-video overflow-hidden bg-mesa; }
   .course-player iframe { @apply block size-full border-0; }
   .course-play { all: unset; @apply relative block size-full cursor-pointer; }
   .course-play:focus-visible { @apply outline-3 -outline-offset-3 outline-turq; }
   .course-play img { @apply block size-full object-cover; }
   .course-play::after {
     content: "";
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23121212' d='M4.5 2.5v11l9-5.5z'/%3E%3C/svg%3E");
-    @apply absolute inset-0 m-auto size-13 rounded-[50%] bg-turq bg-size-[1.2rem] bg-position-[58%_50%] bg-no-repeat shadow-[0_0_0_6px_rgba(18,18,18,.45)];
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffffff' d='M4.5 2.5v11l9-5.5z'/%3E%3C/svg%3E");
+    @apply absolute inset-0 m-auto box-border size-13 rounded-[50%] border-2 border-sky bg-sand/55 bg-size-[1.1rem] bg-position-[58%_50%] bg-no-repeat;
   }
-  .course-play:hover::after { @apply bg-surf; }
-  .course-now { @apply mx-0 my-3 min-h-[2.8em] text-[.85rem] leading-[1.5] text-bone; }
+  .course-play:hover::after { @apply bg-turq; }
+  .course-now { @apply mx-0 mt-1 mb-4 text-[.85rem] leading-[1.5] text-bone; }
   .course-now b { @apply mr-1 text-turq tabular-nums; }
   .course-now .len { @apply whitespace-nowrap text-dust; }
-  .course-episodes { @apply m-0 flex list-none flex-wrap gap-2 p-0; }
+  .course-episodes { @apply m-0 -ml-1 flex list-none flex-wrap gap-3 p-0; }
   .course-episodes button {
-    @apply size-8 cursor-pointer rounded-lg border-0 bg-mesa text-[.8rem] leading-[normal] font-semibold text-dust tabular-nums inset-ring inset-ring-ridge;
+    @apply cursor-pointer border-0 border-b-2 border-b-transparent bg-transparent px-1 py-1.5 text-[.9rem] leading-[normal] font-medium text-dust tabular-nums;
   }
-  .course-episodes button:hover { @apply text-sand inset-ring-turq; }
-  .course-episodes button[aria-current] { @apply bg-turq text-sky inset-ring-0; }
+  .course-episodes button:hover { @apply text-turq; }
+  .course-episodes button[aria-current] { @apply border-b-turq text-turq; }
 
-  /* ---- Projects: the project list as a timeline (chile: the first, the one under way),
-     the shelf of more projects. About's sentence stays in the page's data as every
-     preview's fallback text (site--fallback), but the sidebar's roles already say it. */
-  #outline-container-about { @apply hidden; }
-  #text-quest-log > ul { @apply m-0 list-none p-0; }
-  #text-quest-log > ul > li { @apply relative ml-[.45rem] border-l-2 border-l-ridge pt-0 pr-0 pb-10 pl-8; }
-  #text-quest-log > ul > li:last-child { @apply border-l-transparent pb-0; }
-  #text-quest-log > ul > li::before {
-    content: "";
-    @apply absolute top-[.35rem] -left-2 size-[10px] rounded-[50%] border-2 border-sky bg-dust [box-shadow:0_0_0_2px_var(--color-dust)];
-  }
-  #text-quest-log > ul > li:first-child::before { @apply bg-chile [box-shadow:0_0_0_2px_var(--color-chile)]; }
-  #text-quest-log > ul > li > b:first-child { @apply text-[.9375rem] leading-[1.5]; }
-  /* The title and its (Git) link share a line; the break after them leaves the gap the title's margin gave. */
-  #text-quest-log > ul > li > br { @apply mb-1 block content-['']; }
-  #text-slop-shelf ul { @apply mx-0 mt-6 mb-0 grid list-none grid-cols-[repeat(auto-fit,minmax(17rem,1fr))] gap-4 p-0; }
-  #text-slop-shelf li { @apply rounded-xl bg-mesa p-5 text-[.9375rem] text-bone inset-ring inset-ring-ridge; }
+  /* ---- Projects: the project list and the shelf of more projects. */
+  #outline-container-tagline { @apply mb-16 phone:mb-12; }
+  #outline-container-tagline > h2 { @apply mb-4 text-balance; }
+  /* Latest is a heading, not a title: the text face, teal and italic. */
+  #outline-container-quest-log > h2 { @apply font-sans text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
+  /* Two columns of items under thin rules: the title black, the words gray, the links teal. */
+  :is(#text-quest-log, #text-projects) > ul { @apply m-0 grid list-none grid-cols-2 gap-x-10 p-0 narrow:grid-cols-1; }
+  :is(#text-quest-log, #text-projects) > ul > li { @apply border-t border-t-ridge pt-6 pb-8 text-dust; }
+  /* An odd one out takes the whole row. */
+  :is(#text-quest-log, #text-projects) > ul > li:last-child:nth-child(odd) { @apply col-span-full; }
+  :is(#text-quest-log, #text-projects) > ul > li > b:first-child { @apply text-[1.1rem] leading-[1.4] font-semibold text-sand; }
+  /* The break after the title leaves a small gap. */
+  :is(#text-quest-log, #text-projects) > ul > li > br { @apply mb-1 block content-['']; }
+  /* Where a project lives: its own line of links, each named by its address, the arrow for
+     a site that opens in a new tab. */
+  .links { @apply mt-3 flex flex-wrap gap-x-5 gap-y-1 font-medium; }
+  .links a { @apply py-0.5; }
+  .links a::after { content: "\2197" / ""; @apply ml-1 inline-block text-[.85em]; }
 
-  /* ---- Phones: the sidebar becomes a compact header, then one column: name through
-     socials on top, then the view, then the course. */
+  /* ---- Phones */
   @variant phone {
-    #content { @apply flex flex-col px-5 pt-8 pb-16; }
-    #outline-container-contact, #text-contact { @apply contents; }
-    #app { @apply order-1 mt-14; }
-    .course { @apply order-2 mt-16 border-t border-t-ridge pt-12; }
-    .contact-head { @apply mb-6 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-5; }
-    .hello-profile { @apply size-22; }
-    .name { @apply mx-0 mt-0 mb-1 text-[.9375rem]; }
-    .roles { @apply m-0 gap-1; }
-    .roles span { @apply text-[.7rem]; }
-    /* Latest Work and Contact side by side, sized like the roles line. */
-    #text-contact > ul { @apply gap-0; }
-    #text-contact > ul > li:nth-child(-n+2) { @apply m-0 min-w-0 flex-1 basis-0 border-t border-b border-t-ridge border-b-ridge px-0 py-3 text-[.8rem]; }
-    #text-contact > ul > li:nth-child(2) { @apply pl-4; }
-    #text-contact > ul > li:nth-child(-n+2) a { @apply text-[.85rem] wrap-anywhere; }
-    /* The socials sit small in the page's top right corner, above the name and out of the
-       flow; they scroll away with the page. */
-    #content { @apply relative; }
-    #text-contact > ul > li:nth-child(n+3) { @apply absolute top-1 right-[calc(.5rem+var(--k)*2.25rem)]; }
-    #text-contact > ul > li:nth-child(n+3) a { @apply size-8; }
-    #text-contact > ul > li:nth-child(n+3) a::before { @apply size-[.9rem]; }
-    #text-contact > ul > li:nth-child(n+3):nth-last-child(1) { --k: 0; }
-    #text-contact > ul > li:nth-child(n+3):nth-last-child(2) { --k: 1; }
-    #text-contact > ul > li:nth-child(n+3):nth-last-child(3) { --k: 2; }
-    #text-contact > ul > li:nth-child(n+3):nth-last-child(4) { --k: 3; }
+    #content { @apply px-5 pt-12; }
     .outline-2 { @apply mb-16; }
+    .profile-zoom { @apply float-none mb-8 ml-0 w-full; }
+    .course { @apply mt-16 grid-cols-1 grid-rows-none pt-10; }
+    .course-player { @apply row-auto mb-4; }
+    .course-title { @apply row-auto mb-3; }
   }
 
   /* ---- A post (the Blog's and Off the clock's entries): the HTML Org exports for it. */
-  .post { @apply leading-[1.6]; }
+  .post { @apply text-[1.125rem] leading-[1.6]; }
   .post h3, .post h4, .post h5 { @apply mx-0 mt-10 mb-3 leading-[1.5] font-semibold; }
-  .post h3 { @apply text-[.9375rem]; }
-  .post h4 { @apply text-[.9375rem]; }
+  .post h3 { @apply text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
+  .post h4 { @apply text-[1.2rem] leading-[1.35] font-medium; }
   .post h5 { @apply text-[.9375rem]; }
   .post :is(p, ul, ol, dl, blockquote, pre, table, figure) { @apply mx-0 mt-0 mb-5; }
   .post li + li { @apply mt-1; }
   .post blockquote { @apply ml-0 border-l-3 border-l-ridge pl-5 text-bone; }
-  .post pre { @apply overflow-x-auto rounded-xl bg-mesa px-5 py-4 font-mono text-[.85rem] leading-[1.55] font-normal not-italic inset-ring inset-ring-ridge; }
+  .post pre { @apply overflow-x-auto bg-mesa px-5 py-4 font-mono text-[.85rem] leading-[1.55] font-normal not-italic inset-ring inset-ring-ridge; }
   .post :is(img, video) { @apply h-auto max-w-full; }
   .post figure { @apply mx-0; }
   /* A picture or video in a post's text (Org's div.figure, site.el): floated to a side by
@@ -313,9 +297,9 @@
   .product-zoom.is-open img { @apply invisible; }
   .zoom-dialog { @apply max-h-none max-w-none cursor-zoom-out touch-pinch-zoom overflow-visible border-0 bg-transparent p-0; }
   .zoom-dialog:focus { @apply outline-none; }
-  .zoom-dialog img { @apply block h-auto max-h-[90vh] w-auto max-w-[min(94vw,1220px)] shadow-[0_30px_80px_rgba(0,0,0,.55)] ring-1 ring-sand/15; }
+  .zoom-dialog img { @apply block h-auto max-h-[90vh] w-auto max-w-[min(94vw,1220px)] shadow-[0_30px_80px_rgba(0,0,0,.18)] ring-1 ring-sand/15; }
   /* --drag: how far the image has been swiped (zoom.ts), 0 to 1. */
-  .zoom-dialog::backdrop { @apply bg-[rgba(18,18,18,.9)] backdrop-blur-[6px]; opacity: calc(1 - .7 * var(--drag, 0)); }
+  .zoom-dialog::backdrop { @apply bg-[rgba(255,255,255,.92)] backdrop-blur-[6px]; opacity: calc(1 - .7 * var(--drag, 0)); }
   .zoom-dialog.is-closing::backdrop { @apply opacity-0 [transition:opacity_.35s]; }
   @variant motion-safe {
     .zoom-dialog[open]::backdrop { @apply animate-backdrop-in; }

@@ -6,7 +6,12 @@
 #+OPTIONS: toc:nil
 #+OPTIONS: title:nil
 
-#+HTML_HEAD: <meta name="theme-color" content="#161A33">
+#+HTML_HEAD: <meta name="theme-color" content="#FFFFFF">
+# The icon is the A of the name (Belleza) in white on the teal. favicon.svg is the source,
+# the .ico (16, 32, 48) and the phone's PNG (180) are drawn from it.
+#+HTML_HEAD: <link rel="icon" href="/favicon.ico" sizes="32x32">
+#+HTML_HEAD: <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+#+HTML_HEAD: <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 # The page's styles are site.css (Tailwind): the classes in the HTML blocks below
 # are styled there, by name. The fonts are site.css's too, served from here.
 
@@ -20,29 +25,11 @@
 
 -----
 
-** Contact
+# On every page, above the footer.
+** Emacs course
 :PROPERTIES:
-:CUSTOM_ID: contact
+:CUSTOM_ID: course
 :END:
-
-#+BEGIN_EXPORT html
-<div class="contact-head">
-  <button type="button" class="profile-zoom" aria-label="Enlarge photo of Adam Schaefers">
-    <img src="images/me-thumb.webp" width="480" height="480" class="hello-profile" alt="">
-  </button>
-  <a class="home-link" href="/" aria-label="Adam Schaefers, back to top">
-    <h1 class="name">Adam Schaefers</h1>
-    <p class="roles"><span>Senior DevOps Engineer</span> <span>Full-Stack Developer</span> <span>Systems Architect</span> <span>Founder</span></p>
-  </a>
-</div>
-<dialog class="photo-dialog" aria-label="Photo of Adam Schaefers">
-  <img src="me.jpeg" width="1080" height="1920" alt="Adam Schaefers" loading="lazy">
-</dialog>
-#+END_EXPORT
-
-- Latest Work: @@html:<a href="https://enchant.games" target="_blank" rel="noopener">@LandOfEnchantment</a>@@
-- Contact: @@html:<a href="/inquiries/">Send me an email</a>@@
-- Github: [[https://github.com/a-schaefers][a-schaefers]]
 
 #+BEGIN_EXPORT html
 <div class="course">
@@ -66,62 +53,120 @@
 
 -----
 
-** About :view:
+# The top of the front page: what I am, and the roles in a line under it.
+** Independent Systems Engineer & Creative Technologist :view:
 :PROPERTIES:
-:CUSTOM_ID: about
+:CUSTOM_ID: tagline
 :END:
 
-Senior DevOps engineer / Full Stack developer, Linux and Emacs hacker, indie developer in New Mexico.
+#+BEGIN_EXPORT html
+<p class="roles"><span>Founder</span> <span>Systems Architect</span> <span>Full-Stack Developer</span> <span>Senior DevOps Engineer</span></p>
+#+END_EXPORT
 
 -----
 
-** What I'm working on :view:
+# DESCRIPTION is also the home page's link preview, and that of any page without its own.
+** About :view:
+:PROPERTIES:
+:CUSTOM_ID: about
+:DESCRIPTION: I start companies. I guide others into the AI age.
+:END:
+
+#+BEGIN_EXPORT html
+<button type="button" class="profile-zoom" aria-label="Enlarge photo of Adam Schaefers">
+  <img src="me.jpeg" width="1080" height="1920" class="hello-profile" alt="Adam Schaefers">
+</button>
+<dialog class="photo-dialog" aria-label="Photo of Adam Schaefers">
+  <img src="me.jpeg" width="1080" height="1920" alt="Adam Schaefers" loading="lazy">
+</dialog>
+#+END_EXPORT
+
+I start companies. \\
+I guide others into the AI age.
+
+From the Pacific Northwest, by way of Hawaiʻi. \\
+New Mexico now.
+
+@@html:<a href="/inquiries/">Write to me</a>@@.
+
+#+HTML: <h3 class="founded-title">Founder of</h3>
+
+# One that isn't up yet is bold and says (coming soon). When it is, make it a link like the others.
+#+ATTR_HTML: :class founded
+- [[https://enchant.games][Enchant.games]] \\
+  Land of Enchantment Games, an independent game studio
+- [[https://heartlandmetalindustries.com][HeartlandMetalIndustries.com]] \\
+  Metal things for the garden, the grill and the garage
+- [[https://americanpaperbacks.com][AmericanPaperbacks.com]] \\
+  A subdivision of Lérins Press specializing in early American writing
+- [[https://lerinspress.com][LerinsPress.com]] \\
+  The publishing arm of Mere Catholicity
+- *MeerChristian.com | Meer.faith* (coming soon) \\
+  Ecumenical Christian social media and dating platform for the web, iOS and Android, with MeerAI and the MereCatholicity.com research library built in
+- *MeerAI.app* (coming soon) \\
+  Ecumenical alternative to Magisterium.ai
+- *MeerWord.app* (coming soon) \\
+  Ecumenical alternative to Logos and Verbum Bible software, written in Rust, with MeerAI integration
+- [[https://merecatholicity.com][MereCatholicity.com]] \\
+  Online ecumenical Christian research library
+
+-----
+
+** Latest :view:
 :PROPERTIES:
 :CUSTOM_ID: quest-log
 :END:
 
-- *[[https://enchant.games][Land of Enchantment Games]]* ([[https://github.com/LandOfEnchantment/enchant.games][Git]]) \\
-  Land of Enchantment Games is an independent game studio based in New Mexico, USA.
-- *[[https://merecatholicity.com][Mere Catholicity]], [[https://press.merecatholicity.com][Lérins Press]] and [[https://americanpaperbacks.com][American Paperbacks]]* ([[https://github.com/merecatholicity/merecatholicity.com][Git]]) \\
-  A research library, social network and online Christian community, with its own publishing house, Lérins Press. American Paperbacks is the press's imprint for the books, speeches, letters and state papers Americans wrote.
-- *[[https://heartlandmetalindustries.com][Heartland Metal Industries]]* ([[https://github.com/a-schaefers/heartlandmetalindustries.com][Git]]) \\
-  Metal things for the garden, the grill and the garage, designed in FreeCAD, for sale on Amazon, Etsy and more.
-- *[[https://pineroot.net][The Pineroot Network]]* ([[https://github.com/The-Pineroot-Network/digital-commonwealth][Git]]) \\
-  A private, peer-to-peer digital commonwealth where your identity lives on your own hardware.
-- *[[https://github.com/a-schaefers/workbench][WorkbenchAI]]* ([[https://github.com/a-schaefers/workbench][Git]]) \\
+- *WorkbenchAI* \\
   AI harness plugin. It turns your coding agent into an orchestrated creative studio. The lead agent plans, reviews and makes images, audio and video while subagents, on your GPU or an API, write, test and run the work. Works with Claude Code, OpenCode and Antigravity.
-- *[[https://emacs-os.github.io/EaaLM/][EaaLM]]* ([[https://github.com/emacs-os/EaaLM][Git]]) \\
+  @@html:<span class="links">@@[[https://github.com/a-schaefers/workbench][GitHub]]@@html:</span>@@
+- *EaaLM* \\
   Emacs as a Lisp Machine, an AI-native environment where you and an agent work in the same Emacs, on the same screen.
-- *DevOps* \\
-  7 years of DevOps, and 3 before in open source. I've seen the industry shift from Ansible and monoliths to Terraformed cloud microservices on Kubernetes, and now AI. Senior DevOps @immaculatastudios.com, DevOps @skvare.com and @upgrade.com, and before that the [[https://github.com/dylanaraps/community/issues/1165#issue-688389481][GNU stack maintainer]] for [[https://github.com/dylanaraps/community/graphs/contributors?all=1][KISS Linux]] under Dylan Araps.
+  @@html:<span class="links">@@[[https://emacs-os.github.io/EaaLM/][emacs-os.github.io/EaaLM]] [[https://github.com/emacs-os/EaaLM][GitHub]]@@html:</span>@@
+- *The Pineroot Network* \\
+  A private, peer-to-peer digital commonwealth where your identity lives on your own hardware.
+  @@html:<span class="links">@@[[https://pineroot.net][pineroot.net]] [[https://github.com/The-Pineroot-Network/digital-commonwealth][GitHub]]@@html:</span>@@
+- *Story* \\
+  7 years of DevOps, and 3 before in open source. I've seen the industry shift from Ansible and monoliths to Terraformed cloud microservices on Kubernetes, and now AI. Senior DevOps @immaculatastudios.com, DevOps @skvare.com and @upgrade.com, and before that the [[https://github.com/dylanaraps/community/issues/1165#issue-688389481][GNU stack maintainer]] for [[https://github.com/dylanaraps/community/graphs/contributors?all=1][KISS Linux]] under Dylan Araps (Neofetch).
 
 -----
 
 ** More projects :view:
 :PROPERTIES:
-:CUSTOM_ID: slop-shelf
+:CUSTOM_ID: projects
+:DESCRIPTION: Emacs packages, a Linux distro and other things I've made.
 :END:
 
-- *[[https://github.com/emacs-os/emacs-os-mcp][emacs-os-mcp]]* \\
+- *emacs-os-mcp* \\
   A pure Emacs Lisp MCP server that lets an agent press keys, run commands and see the screen.
-- *[[https://github.com/emacs-os/emacs-os-commander][emacs-os-commander]]* \\
+  @@html:<span class="links">@@[[https://github.com/emacs-os/emacs-os-mcp][GitHub]]@@html:</span>@@
+- *emacs-os-commander* \\
   The buffer where you talk to the agent, on ~C-`~ or ~F12~.
-- *[[https://stasislinux.org][Stasis Linux]]* ([[https://github.com/stasislinux/stasis][Git]]) \\
+  @@html:<span class="links">@@[[https://github.com/emacs-os/emacs-os-commander][GitHub]]@@html:</span>@@
+- *Stasis Linux* \\
   My own Linux distro.
-- *[[https://github.com/emacs-os/embr.el][embr.el]]* \\
+  @@html:<span class="links">@@[[https://stasislinux.github.io/][stasislinux.github.io]] [[https://github.com/stasislinux/stasis][GitHub]]@@html:</span>@@
+- *embr.el* \\
   A web browser inside Emacs.
-- *[[https://github.com/emacs-os/mpv-canvas][mpv-canvas.el]]* \\
+  @@html:<span class="links">@@[[https://github.com/emacs-os/embr.el][GitHub]]@@html:</span>@@
+- *mpv-canvas.el* \\
   Video inside an Emacs buffer, played by mpv straight into an Emacs 32 canvas image.
-- *[[https://github.com/emacs-os/el-init][el-init]]* \\
+  @@html:<span class="links">@@[[https://github.com/emacs-os/mpv-canvas][GitHub]]@@html:</span>@@
+- *el-init* \\
   Emacs as PID 1.
-- *[[https://github.com/emacs-os/elcava][elcava]]* \\
+  @@html:<span class="links">@@[[https://github.com/emacs-os/el-init][GitHub]]@@html:</span>@@
+- *elcava* \\
   An audio spectrum visualizer in pure Emacs Lisp.
-- *[[https://github.com/emacs-os/jellyfin-emms-mpv.el][jellyfin-emms-mpv.el]]* \\
+  @@html:<span class="links">@@[[https://github.com/emacs-os/elcava][GitHub]]@@html:</span>@@
+- *jellyfin-emms-mpv.el* \\
   Your Jellyfin library, played from Emacs.
-- *[[https://github.com/emacs-os/jellyfin.el][jellyfin.el]]* \\
+  @@html:<span class="links">@@[[https://github.com/emacs-os/jellyfin-emms-mpv.el][GitHub]]@@html:</span>@@
+- *jellyfin.el* \\
   A Jellyfin API client library for Emacs.
-- *[[https://github.com/a-schaefers/backseat-driver][backseat-driver]]* \\
+  @@html:<span class="links">@@[[https://github.com/emacs-os/jellyfin.el][GitHub]]@@html:</span>@@
+- *backseat-driver* \\
   A tutor for keeping a programmer's fundamentals sharp.
+  @@html:<span class="links">@@[[https://github.com/a-schaefers/backseat-driver][GitHub]]@@html:</span>@@
 
 -----
 
@@ -174,7 +219,7 @@ If a business uses Backseat Driver or has its people use it, training included, 
 
 -----
 
-** ✉️ Inquiries :view:
+** Inquiries :view:
 :PROPERTIES:
 :CUSTOM_ID: inquiries
 :DESCRIPTION: Get in touch with Adam Schaefers: work, or just to say hi.
