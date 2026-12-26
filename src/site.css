@@ -148,6 +148,13 @@
   .wordmark { -webkit-text-stroke: .025em currentColor; }
   .roles { @apply mx-0 mt-6 mb-7 flex flex-wrap gap-1.5; }
   .roles span { @apply whitespace-nowrap rounded-full border border-turq/40 bg-turq/15 px-2 py-px text-[.75rem] leading-[1.5] font-medium text-turq; }
+  /* Beside the page, two even rows the width of the sidebar: the last role goes up beside
+     the first, and each row fills. */
+  @media (min-width: 56.01rem) {
+    .roles span { @apply order-2 grow text-center; }
+    .roles span:first-child { @apply order-0; }
+    .roles span:last-child { @apply order-1; }
+  }
   .profile-zoom { all: unset; @apply block w-fit cursor-zoom-in rounded-[50%] focus-visible:outline-[2px] focus-visible:outline-turq focus-visible:outline-offset-6; }
   .profile-zoom.is-open img { @apply invisible; }
   .home-link { @apply block text-inherit no-underline; }
