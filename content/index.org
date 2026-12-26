@@ -139,15 +139,15 @@ New Mexico now.
 
 # The best work: this list is also at the top of Projects, which includes it by its name.
 #+NAME: best-work
-- *WorkbenchAI* \\
-  AI harness plugin. It turns your coding agent into an orchestrated creative studio. The lead agent plans, reviews and makes images, audio and video while subagents, on your GPU or an API, write, test and run the work. Works with Claude Code, OpenCode and Antigravity.
-  @@html:<span class="links">@@[[https://github.com/a-schaefers/workbench][GitHub]]@@html:</span>@@
-- *EaaLM* \\
-  Emacs as a Lisp Machine, an AI-native environment where you and an agent work in the same Emacs, on the same screen.
-  @@html:<span class="links">@@[[https://emacs-os.github.io/EaaLM/][emacs-os.github.io/EaaLM]] [[https://github.com/emacs-os/EaaLM][GitHub]]@@html:</span>@@
 - *The Pineroot Network* \\
   A private, peer-to-peer digital commonwealth where your identity lives on your own hardware.
   @@html:<span class="links">@@[[https://pineroot.net][pineroot.net]] [[https://github.com/The-Pineroot-Network/digital-commonwealth][GitHub]]@@html:</span>@@
+- *EaaLM* \\
+  Emacs as a Lisp Machine, an AI-native environment where you and an agent work in the same Emacs, on the same screen.
+  @@html:<span class="links">@@[[https://emacs-os.github.io/EaaLM/][emacs-os.github.io/EaaLM]] [[https://github.com/emacs-os/EaaLM][GitHub]]@@html:</span>@@
+- *WorkbenchAI* \\
+  AI harness plugin. It turns your coding agent into an orchestrated creative studio. The lead agent plans, reviews and makes images, audio and video while subagents, on your GPU or an API, write, test and run the work. Works with Claude Code, OpenCode and Antigravity.
+  @@html:<span class="links">@@[[https://github.com/a-schaefers/workbench][GitHub]]@@html:</span>@@
 
 #+ATTR_HTML: :class story
 - *Story* \\
@@ -158,7 +158,7 @@ New Mexico now.
 ** Projects :view:
 :PROPERTIES:
 :CUSTOM_ID: projects
-:DESCRIPTION: WorkbenchAI, EaaLM and The Pineroot Network, then Emacs packages, a Linux distro and other things I've made.
+:DESCRIPTION: The Pineroot Network, EaaLM and WorkbenchAI, then Emacs packages, a Linux distro and other things I've made.
 :END:
 
 #+INCLUDE: "content/index.org::best-work" :only-contents t
