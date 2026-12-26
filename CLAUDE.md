@@ -9,13 +9,13 @@ build output: git ignores them, and CI builds and deploys them on every merge.
 The layout: `content/` is what the site says (`index.org`; `blog.org` and
 `blog/`; `off-the-clock.org` and `off-the-clock/`, each travelog's poster
 beside its entry). `static/` is served as it is at the site root (`images/`,
-`me.jpeg`, `robots.txt`; its `fonts/README.md` documents the fonts, which come
+`me-2026-12-25.jpg`, `robots.txt`; its `fonts/README.md` documents the fonts, which come
 from npm). `src/` is the TypeScript and `site.css`. `site.el` and `scripts/`
 are the build; the three Workers have their folders. Everything generated goes
 to `build/` (the compiled script and styles, every page, the feed, the sitemap)
 and then `public/` (exactly what is served); neither is committed. Paths in
 Org files and, unless said otherwise, in this file are the site's addresses:
-`images/me.jpeg` is `static/me.jpeg` in the repository.
+`images/me-2026-12-25.jpg` is `static/me-2026-12-25.jpg` in the repository.
 
 Every change reaches `master` through a pull request (`scripts/ship.sh`), and
 the merge is the deploy: `.claude/rules/cicd.md` is the pipeline. The
@@ -63,7 +63,7 @@ wrangler compiles the Workers.
 The menu (the name at its left), the Emacs course (index.org's Emacs course
 section) and the footer (`site.el`, with the GitHub, Sitemap, Privacy and Terms
 links) are written once and frame every view, in one column. The profile photo
-(`me.jpeg`) is on the home page only, and grows on a click. The
+(`me-2026-12-25.jpg`) is on the home page only, whole, and grows on a click. The
 course's thumbnails are `images/course/<video id>.jpg`, served from here so a
 page view reaches no YouTube server.
 The privacy policy and terms of service (`/privacy-policy/`,
@@ -81,7 +81,7 @@ the Org sources: `:DESCRIPTION:` and `:IMAGE:` properties on a view's heading,
 `#+DESCRIPTION` and `#+IMAGE` in `blog.org`, `off-the-clock.org` and each
 entry, `data-share-image` on a product's `<article>` (previews want PNG or
 JPEG, not WebP). Without them: the first paragraph or excerpt, a travelog's
-poster, and `images/og-2026-12-25.jpg` (the 1200x630 card of the name, title, profile photo and
+poster, and `images/og-2026-12-25-b.jpg` (the 1200x630 card of the name, title, profile photo and
 roles). `index.html` carries the home page's preview tags.
 The styles are Tailwind (v4), configured in `src/site.css`: the palette, fonts and
 animations are its theme, and its breakpoints are `phone:` (the bottom tab bar

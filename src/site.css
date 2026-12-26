@@ -141,9 +141,9 @@
   .roles { @apply m-0 text-[1.125rem] leading-[1.6] text-dust; }
   .roles span { @apply whitespace-nowrap; }
   .roles span:not(:last-child)::after { content: " \B7"; }
-  .profile-zoom { all: unset; @apply float-right mb-6 ml-10 block w-72 cursor-zoom-in focus-visible:outline-[2px] focus-visible:outline-turq focus-visible:outline-offset-4; }
+  .profile-zoom { all: unset; @apply float-right mb-6 ml-10 block w-60 cursor-zoom-in focus-visible:outline-[2px] focus-visible:outline-turq focus-visible:outline-offset-4; }
   .profile-zoom.is-open img { @apply invisible; }
-  .hello-profile { @apply block aspect-[4/5] h-auto w-full object-cover object-[50%_12%]; }
+  .hello-profile { @apply block h-auto w-full; }
   #text-about > .profile-zoom ~ p { @apply mt-0 mb-6 text-[1.35rem] leading-[1.5] text-pretty; }
   .founded-title { @apply clear-both m-0 pt-10 pb-6 text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
   .founded { @apply m-0 grid list-none grid-cols-2 gap-x-10 p-0 text-[1rem] leading-[1.5] text-dust narrow:grid-cols-1; }
@@ -276,7 +276,7 @@
   @variant phone {
     #content { @apply px-5 pt-12; }
     .outline-2 { @apply mb-16; }
-    .profile-zoom { @apply float-none mb-8 ml-0 w-full; }
+    .profile-zoom { @apply float-none mb-8 ml-0 w-4/5; }
     .course { @apply mt-16 grid-cols-1 grid-rows-none pt-10; }
     .course-player { @apply row-auto mb-4; }
     .course-title { @apply row-auto mb-3; }
