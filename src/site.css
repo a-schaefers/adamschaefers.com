@@ -259,7 +259,7 @@
   .words blockquote { @apply col-start-2 row-start-1 m-0 text-[1rem] leading-[1.5] text-dust phone:col-start-1 phone:text-[.95rem]; }
   .words mark { @apply bg-transparent text-sand; }
   .words .word { @apply opacity-0 print:opacity-100; }
-  .words .said .word { @apply opacity-100; transition: opacity .45s ease-out calc(var(--i) * 40ms); }
+  .words .said .word { @apply opacity-100; transition: opacity .45s ease-out calc(var(--i) * 15ms); }
   .words figcaption { @apply col-start-1 row-start-1 flex items-center gap-3.5 text-[.95rem] leading-[1.35] text-dust phone:row-start-2 phone:mt-4; }
   .words figcaption img { @apply size-13 shrink-0 rounded-full object-cover; }
   .words figcaption b { @apply font-semibold text-sand; }
