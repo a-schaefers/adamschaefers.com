@@ -89,7 +89,7 @@
 ** About :view:
 :PROPERTIES:
 :CUSTOM_ID: about
-:DESCRIPTION: Guiding organizations into the AI age.
+:DESCRIPTION: Guiding organizations into the age of AI.
 :END:
 
 #+BEGIN_EXPORT html
@@ -101,7 +101,7 @@
 </dialog>
 #+END_EXPORT
 
-Guiding organizations into the AI age.
+Guiding organizations into the age of AI.
 
 From the Pacific Northwest, by way of Hawaiʻi. \\
 Currently based in New Mexico, USA.
