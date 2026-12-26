@@ -81,7 +81,7 @@ the Org sources: `:DESCRIPTION:` and `:IMAGE:` properties on a view's heading,
 `#+DESCRIPTION` and `#+IMAGE` in `blog.org`, `off-the-clock.org` and each
 entry, `data-share-image` on a product's `<article>` (previews want PNG or
 JPEG, not WebP). Without them: the first paragraph or excerpt, a travelog's
-poster, and `images/og-2026-12-13.jpg` (the 1200x630 card of the profile photo, name and
+poster, and `images/og-2026-12-25.jpg` (the 1200x630 card of the name, title, profile photo and
 roles). `index.html` carries the home page's preview tags.
 The styles are Tailwind (v4), configured in `src/site.css`: the palette, fonts and
 animations are its theme, and its breakpoints are `phone:` (the bottom tab bar
