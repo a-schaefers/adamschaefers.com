@@ -135,10 +135,10 @@
   #course { @apply absolute size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]; }
   .wordmark { -webkit-text-stroke: .025em currentColor; }
 
-  /* ---- About: the roles in a line, then the photo (it grows into a large view on a click,
+  /* ---- The front page's roles, in a line; and About, the photo (it grows into a large view on a click,
      src/profile.ts) with the words beside it. */
   #text-about { @apply flow-root text-[1.125rem] leading-[1.6]; }
-  .roles { @apply mx-0 mt-0 mb-10 text-dust; }
+  .roles { @apply m-0 text-[1.125rem] leading-[1.6] text-dust; }
   .roles span { @apply whitespace-nowrap; }
   .roles span:not(:last-child)::after { content: " \B7"; }
   .profile-zoom { all: unset; @apply float-right mb-6 ml-10 block w-72 cursor-zoom-in focus-visible:outline-[2px] focus-visible:outline-turq focus-visible:outline-offset-4; }
@@ -192,6 +192,8 @@
   .course-episodes button[aria-current] { @apply border-b-turq text-turq; }
 
   /* ---- Projects: the project list and the shelf of more projects. */
+  #outline-container-tagline { @apply mb-16 phone:mb-12; }
+  #outline-container-tagline > h2 { @apply mb-4 text-balance; }
   /* The home page's sections are headings, not titles: the text face, teal and italic. */
   :is(#outline-container-quest-log, #outline-container-slop-shelf) > h2 { @apply font-sans text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
   /* Two columns of items under thin rules: the title black, the words gray, the links teal. */

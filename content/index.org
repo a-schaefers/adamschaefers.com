@@ -56,7 +56,6 @@
 :END:
 
 #+BEGIN_EXPORT html
-<p class="roles"><span>Senior DevOps Engineer</span> <span>Full-Stack Developer</span> <span>Systems Architect</span> <span>Founder</span></p>
 <button type="button" class="profile-zoom" aria-label="Enlarge photo of Adam Schaefers">
   <img src="me.jpeg" width="1080" height="1920" class="hello-profile" alt="Adam Schaefers">
 </button>
@@ -72,6 +71,18 @@ I founded [[https://enchant.games][Land of Enchantment Games]] and [[https://mer
 I was born and raised in the Pacific Northwest, and I lived in Waiʻanae and worked hospitality in Waikīkī for most of my 20s. @@html:<a href="/off-the-clock/">Off the clock</a>@@ I play guitar, record music, fly fish and vacation in Greece. Big fan of electronic music, house and techno.
 
 My code is on [[https://github.com/a-schaefers][GitHub]], and you can @@html:<a href="/inquiries/">send me an email</a>@@.
+
+-----
+
+# The top of the front page: what I am, and the roles in a line under it.
+** Independent Systems Engineer & Creative Technologist :view:
+:PROPERTIES:
+:CUSTOM_ID: tagline
+:END:
+
+#+BEGIN_EXPORT html
+<p class="roles"><span>Senior DevOps Engineer</span> <span>Full-Stack Developer</span> <span>Systems Architect</span> <span>Founder</span></p>
+#+END_EXPORT
 
 -----
 

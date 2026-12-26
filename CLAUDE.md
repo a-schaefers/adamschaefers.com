@@ -29,7 +29,7 @@ exported without its `:view:` sections; those sections and the collections
 load carries everything. The menu is static HTML (`site-tabs` in `site.el`:
 each tab's route, address, label and icon); `src/app.ts` (lit-html, from npm)
 marks the open tab and renders one view at a time from it. The build also draws
-each page's own view into its `<main>` (the home's two sections, a view's
+each page's own view into its `<main>` (the home's three sections, a view's
 section; the collections' listings and the sitemap only app.ts draws), so it is
 on screen before the script runs, which clears and redraws it. Each view
 has a real address (`/` for Projects, `/inquiries/`, `/sitemap/`, and for
@@ -45,7 +45,7 @@ and app.ts follows bare `#anchors` on the page they're on. Old hash routes
 (`/#store`, still in links out there) show the view and give way to its
 address. Link views by address (`<a href="/inquiries/">`), not `#inquiries`.
 A section is shown by tagging it `:view:` and listing it under a tab
-in `TABS` in `src/app.ts` (Projects shows the project list, `quest-log`, and More projects, `slop-shelf`; About's `:DESCRIPTION:` is the previews' fallback text); the tab itself is in `site-tabs` in `site.el`.
+in `TABS` in `src/app.ts` (Projects shows the line at its top, `tagline`, the project list, `quest-log`, and More projects, `slop-shelf`; About's `:DESCRIPTION:` is the previews' fallback text); the tab itself is in `site-tabs` in `site.el`.
 All the code is TypeScript, and npm manages everything from outside
 (`package.json`, pinned; nothing vendored). `make build` compiles first
 (`scripts/build.ts`): esbuild bundles `src/app.ts` and all it imports (lit-html,
