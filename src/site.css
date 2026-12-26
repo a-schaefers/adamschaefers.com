@@ -201,6 +201,9 @@
   /* ---- Projects: the project list and the shelf of more projects. */
   #outline-container-tagline { @apply mb-16 phone:mb-12; }
   #outline-container-tagline > h2 { @apply mb-4 text-balance; }
+  /* GitHub's logo and name, small, under the roles. */
+  .github { @apply mt-3 inline-flex items-center gap-2 text-[1.05rem] font-medium text-sand no-underline hover:text-turq; }
+  .github svg { @apply size-[1.4rem]; }
   /* Featured: one post on a strip wider than the column (1320px at most, as Kind words'
      cards), its picture at the left, the words beside it. All of it is the link. */
   #outline-container-featured > h2 { @apply absolute size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]; }
