@@ -201,16 +201,16 @@
   /* ---- Projects: the project list and the shelf of more projects. */
   #outline-container-tagline { @apply mb-16 phone:mb-12; }
   #outline-container-tagline > h2 { @apply mb-4 text-balance; }
-  /* The home page's sections are headings, not titles: the text face, teal and italic. */
-  :is(#outline-container-quest-log, #outline-container-slop-shelf) > h2 { @apply font-sans text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
+  /* Latest is a heading, not a title: the text face, teal and italic. */
+  #outline-container-quest-log > h2 { @apply font-sans text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
   /* Two columns of items under thin rules: the title black, the words gray, the links teal. */
-  :is(#text-quest-log, #text-slop-shelf) > ul { @apply m-0 grid list-none grid-cols-2 gap-x-10 p-0 narrow:grid-cols-1; }
-  :is(#text-quest-log, #text-slop-shelf) > ul > li { @apply border-t border-t-ridge pt-6 pb-8 text-dust; }
+  :is(#text-quest-log, #text-projects) > ul { @apply m-0 grid list-none grid-cols-2 gap-x-10 p-0 narrow:grid-cols-1; }
+  :is(#text-quest-log, #text-projects) > ul > li { @apply border-t border-t-ridge pt-6 pb-8 text-dust; }
   /* An odd one out takes the whole row. */
-  :is(#text-quest-log, #text-slop-shelf) > ul > li:last-child:nth-child(odd) { @apply col-span-full; }
-  :is(#text-quest-log, #text-slop-shelf) > ul > li > b:first-child { @apply text-[1.1rem] leading-[1.4] font-semibold text-sand; }
+  :is(#text-quest-log, #text-projects) > ul > li:last-child:nth-child(odd) { @apply col-span-full; }
+  :is(#text-quest-log, #text-projects) > ul > li > b:first-child { @apply text-[1.1rem] leading-[1.4] font-semibold text-sand; }
   /* The break after the title leaves a small gap. */
-  :is(#text-quest-log, #text-slop-shelf) > ul > li > br { @apply mb-1 block content-['']; }
+  :is(#text-quest-log, #text-projects) > ul > li > br { @apply mb-1 block content-['']; }
   /* Where a project lives: its own line of links, each named by its address, the arrow for
      a site that opens in a new tab. */
   .links { @apply mt-3 flex flex-wrap gap-x-5 gap-y-1 font-medium; }

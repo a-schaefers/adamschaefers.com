@@ -4,9 +4,9 @@
 // page. Each view has its own address, where site.el writes the same page with that
 // view's link preview (and the view itself drawn, so it shows before this script runs),
 // so the address bar always holds a link that shares as the view on screen:
-//   / (Projects)  /store/  /store/backseat-driver/ (the store at that product; the Store
+//   / (About)  /projects/  /store/  /store/backseat-driver/ (the store at that product; the Store
 //   is switched off since 2026-12-07, below, and its addresses redirect to /inquiries/)
-//   /about/  /inquiries/  /sitemap/
+//   /inquiries/  /sitemap/
 //   /privacy-policy/  /terms-of-service/ (linked from the footer)
 //   /blog/  /blog/2/  /blog/<entry slug>/, and the same under /off-the-clock/
 //   (and in a local build, /blog/<draft slug>/: the address it will have once it's live)
@@ -62,11 +62,11 @@ const collections = data.collections;
 // label and icon; the labels come here in #site-data): the route each opens and what it
 // shows (index.org sections by CUSTOM_ID, or a collection by name).
 const SHOWS: Omit<View, 'label'>[] = [
-    { route: 'quest-log', sections: ['tagline', 'quest-log', 'slop-shelf'] },
+    { route: 'about', sections: ['tagline', 'about', 'quest-log'] },
+    { route: 'projects', sections: ['projects'] },
     { route: 'blog', collection: 'blog' },
     { route: 'off-the-clock', collection: 'off-the-clock' },
     { route: 'store', sections: ['store'] },
-    { route: 'about', sections: ['about'] },
     { route: 'inquiries', sections: ['inquiries'] },
 ];
 // A view whose sections this build didn't publish is switched off: no tab, no address, no
@@ -81,7 +81,7 @@ const PAGES: View[] = ([
     { route: 'privacy-policy', label: 'Privacy policy', sections: ['privacy-policy'] },
     { route: 'terms-of-service', label: 'Terms of service', sections: ['terms-of-service'] },
 ] as View[]).filter(published);
-const DEFAULT = 'quest-log';
+const DEFAULT = 'about';
 const RSS_ICON = '<path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.2"/>';
 
 const findView = (route: string) => TABS.find(t => t.route === route) || PAGES.find(p => p.route === route);
@@ -90,7 +90,8 @@ const pageCount = (c: Collection) => Math.max(1, Math.ceil(c.entries.length / c.
 // The view a route names ('store', 'blog/2', 'blog/<entry slug>', '' for the home page), or
 // null when it names none (an entry since removed among them).
 function parse(route: string): Route | null {
-    if (!route || route === 'tagline' || route === 'slop-shelf') return { tab: DEFAULT };
+    if (!route || route === 'tagline' || route === 'quest-log') return { tab: DEFAULT };
+    if (route === 'slop-shelf') return { tab: 'projects' }; // its old name
     if (route === 'sitemap') return { tab: 'sitemap' };
     const [name, rest] = route.split(/\/(.*)/s);
     if (name === 'license' && rest) return { tab: 'license', session: rest };

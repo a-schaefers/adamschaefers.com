@@ -31,3 +31,6 @@
 /store/* /inquiries/ 302
 /backseat-driver /inquiries/ 302
 /backseat-driver/ /inquiries/ 302
+# About is the home page.
+/about / 302
+/about/ / 302

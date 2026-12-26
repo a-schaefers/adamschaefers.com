@@ -32,7 +32,7 @@ marks the open tab and renders one view at a time from it. The build also draws
 each page's own view into its `<main>` (the home's three sections, a view's
 section; the collections' listings and the sitemap only app.ts draws), so it is
 on screen before the script runs, which clears and redraws it. Each view
-has a real address (`/` for Projects, `/inquiries/`, `/sitemap/`, and for
+has a real address (`/` for About, `/projects/`, `/inquiries/`, `/sitemap/`, and for
 each collection `/blog/`, `/blog/2/`, `/blog/<entry slug>/`), and the build
 writes the page at each: `index.html` again, with that view's title and
 preview tags (below), plus `404.html` for any other path (served with a
@@ -45,7 +45,7 @@ and app.ts follows bare `#anchors` on the page they're on. Old hash routes
 (`/#store`, still in links out there) show the view and give way to its
 address. Link views by address (`<a href="/inquiries/">`), not `#inquiries`.
 A section is shown by tagging it `:view:` and listing it under a tab
-in `TABS` in `src/app.ts` (Projects shows the line at its top, `tagline`, the project list, `quest-log`, and More projects, `slop-shelf`; About's `:DESCRIPTION:` is the previews' fallback text); the tab itself is in `site-tabs` in `site.el`.
+in `TABS` in `src/app.ts` (About, the home page, shows the line at its top, `tagline`, then `about` and Latest, `quest-log`; Projects shows `projects`; About's `:DESCRIPTION:` is the previews' fallback text); the tab itself is in `site-tabs` in `site.el`.
 All the code is TypeScript, and npm manages everything from outside
 (`package.json`, pinned; nothing vendored). `make build` compiles first
 (`scripts/build.ts`): esbuild bundles `src/app.ts` and all it imports (lit-html,
@@ -63,7 +63,7 @@ wrangler compiles the Workers.
 The menu (the name at its left), the Emacs course (index.org's Emacs course
 section) and the footer (`site.el`, with the GitHub, Sitemap, Privacy and Terms
 links) are written once and frame every view, in one column. The profile photo
-(`me.jpeg`) is on the About page (`/about/`) only, and grows on a click. The
+(`me.jpeg`) is on the home page only, and grows on a click. The
 course's thumbnails are `images/course/<video id>.jpg`, served from here so a
 page view reaches no YouTube server.
 The privacy policy and terms of service (`/privacy-policy/`,

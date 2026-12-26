@@ -53,6 +53,18 @@
 
 -----
 
+# The top of the front page: what I am, and the roles in a line under it.
+** Independent Systems Engineer & Creative Technologist :view:
+:PROPERTIES:
+:CUSTOM_ID: tagline
+:END:
+
+#+BEGIN_EXPORT html
+<p class="roles"><span>Senior DevOps Engineer</span> <span>Full-Stack Developer</span> <span>Systems Architect</span> <span>Founder</span></p>
+#+END_EXPORT
+
+-----
+
 # DESCRIPTION is also the home page's link preview, and that of any page without its own.
 ** About :view:
 :PROPERTIES:
@@ -100,49 +112,29 @@ New Mexico now.
 
 -----
 
-# The top of the front page: what I am, and the roles in a line under it.
-** Independent Systems Engineer & Creative Technologist :view:
-:PROPERTIES:
-:CUSTOM_ID: tagline
-:END:
-
-#+BEGIN_EXPORT html
-<p class="roles"><span>Senior DevOps Engineer</span> <span>Full-Stack Developer</span> <span>Systems Architect</span> <span>Founder</span></p>
-#+END_EXPORT
-
------
-
 ** Latest :view:
 :PROPERTIES:
 :CUSTOM_ID: quest-log
 :END:
 
-- *Land of Enchantment Games* \\
-  Land of Enchantment Games is an independent game studio based in New Mexico, USA.
-  @@html:<span class="links">@@[[https://enchant.games][enchant.games]] [[https://github.com/LandOfEnchantment/enchant.games][GitHub]]@@html:</span>@@
-- *Mere Catholicity, Lérins Press and American Paperbacks* \\
-  A research library, social network and online Christian community, with its own publishing house, Lérins Press. American Paperbacks is a subdivision of Lérins Press specializing in early American writing.
-  @@html:<span class="links">@@[[https://merecatholicity.com][merecatholicity.com]] [[https://lerinspress.com][lerinspress.com]] [[https://americanpaperbacks.com][americanpaperbacks.com]] [[https://github.com/merecatholicity/merecatholicity.com][GitHub]]@@html:</span>@@
-- *Heartland Metal Industries* \\
-  Metal things for the garden, the grill and the garage, designed in FreeCAD, for sale on Amazon, Etsy and more.
-  @@html:<span class="links">@@[[https://heartlandmetalindustries.com][heartlandmetalindustries.com]] [[https://github.com/a-schaefers/heartlandmetalindustries.com][GitHub]]@@html:</span>@@
-- *The Pineroot Network* \\
-  A private, peer-to-peer digital commonwealth where your identity lives on your own hardware.
-  @@html:<span class="links">@@[[https://pineroot.net][pineroot.net]] [[https://github.com/The-Pineroot-Network/digital-commonwealth][GitHub]]@@html:</span>@@
 - *WorkbenchAI* \\
   AI harness plugin. It turns your coding agent into an orchestrated creative studio. The lead agent plans, reviews and makes images, audio and video while subagents, on your GPU or an API, write, test and run the work. Works with Claude Code, OpenCode and Antigravity.
   @@html:<span class="links">@@[[https://github.com/a-schaefers/workbench][GitHub]]@@html:</span>@@
 - *EaaLM* \\
   Emacs as a Lisp Machine, an AI-native environment where you and an agent work in the same Emacs, on the same screen.
   @@html:<span class="links">@@[[https://emacs-os.github.io/EaaLM/][emacs-os.github.io/EaaLM]] [[https://github.com/emacs-os/EaaLM][GitHub]]@@html:</span>@@
-- *DevOps* \\
+- *The Pineroot Network* \\
+  A private, peer-to-peer digital commonwealth where your identity lives on your own hardware.
+  @@html:<span class="links">@@[[https://pineroot.net][pineroot.net]] [[https://github.com/The-Pineroot-Network/digital-commonwealth][GitHub]]@@html:</span>@@
+- *Story* \\
   7 years of DevOps, and 3 before in open source. I've seen the industry shift from Ansible and monoliths to Terraformed cloud microservices on Kubernetes, and now AI. Senior DevOps @immaculatastudios.com, DevOps @skvare.com and @upgrade.com, and before that the [[https://github.com/dylanaraps/community/issues/1165#issue-688389481][GNU stack maintainer]] for [[https://github.com/dylanaraps/community/graphs/contributors?all=1][KISS Linux]] under Dylan Araps.
 
 -----
 
 ** More projects :view:
 :PROPERTIES:
-:CUSTOM_ID: slop-shelf
+:CUSTOM_ID: projects
+:DESCRIPTION: Emacs packages, a Linux distro and other things I've made.
 :END:
 
 - *emacs-os-mcp* \\

@@ -623,11 +623,11 @@ Missing is an error in CI; a local build without the network writes 0."
 
 (defconst site-name "Adam Schaefers")
 (defconst site-tabs
-  '(("quest-log" "/" "Projects" "<path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z\"/><path d=\"M9 4v14M15 6v14\"/>")
+  '(("about" "/" "About" "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>")
+    ("projects" "/projects/" "Projects" "<path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z\"/><path d=\"M9 4v14M15 6v14\"/>")
     ("blog" "/blog/" "Blog" "<path d=\"M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z\"/><path d=\"M4 21V5M8 7h6M8 11h6\"/>")
     ("off-the-clock" "/off-the-clock/" "Off the clock" "<path d=\"M4 15v-3a8 8 0 0 1 16 0v3\"/><rect x=\"3\" y=\"14\" width=\"4\" height=\"7\" rx=\"1.5\"/><rect x=\"17\" y=\"14\" width=\"4\" height=\"7\" rx=\"1.5\"/>")
     ("store" "/store/" "Store" "<path d=\"M5 8h14l-1 12H6z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/>")
-    ("about" "/about/" "About" "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>")
     ("inquiries" "/inquiries/" "Contact" "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3 7 9 6 9-6\"/>"))
   "The menu, in order: each tab's route (TABS in src/app.ts says what it shows),
 address, label and icon (24x24 paths drawn with currentColor; phones show it over
@@ -651,7 +651,7 @@ plain words at the top on desktop, the open one underlined; on phones, an icon o
 its label in the bottom bar.")
 (defconst site-share-image "images/og-2026-12-13.jpg"
   "The preview picture (1200x630): the profile photo, name and roles.")
-(defconst site-home-views '("tagline" "quest-log" "slop-shelf")
+(defconst site-home-views '("tagline" "about" "quest-log")
   "Views shown together as the home page: no page of their own.")
 (defconst site-sitemap-description "Every page and post on adamschaefers.com."
   "The sitemap view's preview text (src/app.ts draws the view; no Org section).")
