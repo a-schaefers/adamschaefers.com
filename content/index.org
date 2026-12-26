@@ -69,9 +69,11 @@
 </dialog>
 #+END_EXPORT
 
-I start companies. I guide others into the AI age.
+I start companies. \\
+I guide others into the AI age.
 
-From the Pacific Northwest, by way of Hawaiʻi. New Mexico now.
+From the Pacific Northwest, by way of Hawaiʻi. \\
+New Mexico now.
 
 @@html:<a href="/inquiries/">Write to me</a>@@.
 
