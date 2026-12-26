@@ -11,18 +11,18 @@
     "@fontsource/belleza": "6.0.0",
     "country-flag-emoji-polyfill": "0.1.10",
     "firacode": "6.2.0",
-    "hls.js": "1.7.4",
+    "hls.js": "1.7.5",
     "lit-html": "3.3.3",
-    "mediabunny": "1.66.5"
+    "mediabunny": "1.66.8"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "5.20261129.1",
+    "@cloudflare/workers-types": "5.20261217.1",
     "@tailwindcss/cli": "4.3.5",
     "@types/cloudflare-turnstile": "0.2.2",
-    "@types/node": "24.19.4",
+    "@types/node": "24.19.5",
     "esbuild": "0.28.2",
     "tailwindcss": "4.3.5",
-    "typescript": "7.0.2",
-    "wrangler": "4.169.1"
+    "typescript": "7.1.2",
+    "wrangler": "4.176.0"
   }
 }
