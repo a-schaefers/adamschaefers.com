@@ -84,7 +84,7 @@ My code is on [[https://github.com/a-schaefers][GitHub]], and you can @@html:<a 
   Land of Enchantment Games is an independent game studio based in New Mexico, USA.
   @@html:<span class="links">@@[[https://enchant.games][enchant.games]] [[https://github.com/LandOfEnchantment/enchant.games][GitHub]]@@html:</span>@@
 - *Mere Catholicity, Lérins Press and American Paperbacks* \\
-  A research library, social network and online Christian community, with its own publishing house, Lérins Press. American Paperbacks is the Lérins imprint for American history, told by the people who lived it.
+  A research library, social network and online Christian community, with its own publishing house, Lérins Press. American Paperbacks is a subdivision of Lérins Press specializing in American history.
   @@html:<span class="links">@@[[https://merecatholicity.com][merecatholicity.com]] [[https://press.merecatholicity.com][press.merecatholicity.com]] [[https://americanpaperbacks.com][americanpaperbacks.com]] [[https://github.com/merecatholicity/merecatholicity.com][GitHub]]@@html:</span>@@
 - *Heartland Metal Industries* \\
   Metal things for the garden, the grill and the garage, designed in FreeCAD, for sale on Amazon, Etsy and more.
