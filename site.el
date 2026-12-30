@@ -651,7 +651,7 @@ plain words at the top on desktop, the open one underlined; on phones, an icon o
 its label in the bottom bar.")
 (defconst site-share-image "images/og-2026-12-25-e.jpg"
   "The preview picture (1200x630): the name, title, roles and profile photo.")
-(defconst site-home-views '("tagline" "about" "kind-words" "story")
+(defconst site-home-views '("tagline" "featured" "about" "kind-words" "story" "quest-log")
   "Views shown together as the home page: no page of their own.")
 (defconst site-sitemap-description "Every page and post on adamschaefers.com."
   "The sitemap view's preview text (src/app.ts draws the view; no Org section).")
