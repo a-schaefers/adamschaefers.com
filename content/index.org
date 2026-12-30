@@ -176,8 +176,6 @@ Between there and Skvare, dozens of people have worked with what I built, on hun
 #+HTML: <h3>At Upgrade</h3>
 
 I was a cog in a machine, one of about 25 DevOps engineers. I wanted to help drive a company, so I left to start my own.
-
-Michael Jordan tried baseball. Then he went back to basketball and won three more championships.
 #+END_aside
 
 -----
