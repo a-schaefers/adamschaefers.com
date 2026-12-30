@@ -74,13 +74,13 @@ addresses. Every view, product, entry and later listing page has its page
 (`build/store/index.html`, `build/store/backseat-driver/index.html`,
 `build/off-the-clock/<slug>/index.html`; listed in `build/share-pages.txt`, which the
 build uses to drop pages that are gone), and each carries its
-title, a description and a picture. Set them in
+title, a description and, if it has one, a picture. Set them in
 the Org sources: `:DESCRIPTION:` and `:IMAGE:` properties on a view's heading,
 `#+DESCRIPTION` and `#+IMAGE` in `blog.org`, `off-the-clock.org` and each
 entry, `data-share-image` on a product's `<article>` (previews want PNG or
 JPEG, not WebP). Without them: the first paragraph or excerpt, a travelog's
-poster, and `images/og-2026-12-25-e.jpg` (the 1200x630 card of the name, title, profile photo and
-roles). `index.html` carries the home page's preview tags.
+poster, and otherwise no picture: the preview is words only, as schaefersgroup.com's is, and never
+the owner's photo (owner, 2026-12-30). `index.html` carries the home page's preview tags.
 The styles are Tailwind (v4), configured in `src/site.css`: the palette, fonts and
 animations are its theme, and its breakpoints are `phone:` (the bottom tab bar
 up to 56rem) and `narrow:` (40rem). Markup the

@@ -619,7 +619,8 @@ Missing is an error in CI; a local build without the network writes 0."
 ;; IMAGE properties, #+DESCRIPTION and #+IMAGE in blog.org, off-the-clock.org and
 ;; each entry (an entry's #+DESCRIPTION is also its listing excerpt), and a
 ;; product's data-share-image.  With none, the first paragraph or excerpt, a
-;; travelog's poster, and `site-share-image'.
+;; travelog's poster, and otherwise no picture: the preview is words only, as
+;; schaefersgroup.com's is.
 
 (defconst site-name "Adam Schaefers")
 (defconst site-tabs
@@ -649,8 +650,6 @@ view is published (in `site--sections'; :noexport: switches it off)."
   "A tab's classes (Tailwind's utilities, site.css, which reads this file for them):
 plain words at the top on desktop, the open one underlined; on phones, an icon over
 its label in the bottom bar.")
-(defconst site-share-image "images/og-2026-12-25-e.jpg"
-  "The preview picture (1200x630): the name, title, roles and profile photo.")
 (defconst site-home-views '("tagline" "featured" "about" "kind-words" "story" "quest-log")
   "Views shown together as the home page: no page of their own.")
 (defconst site-sitemap-description "Every page and post on adamschaefers.com."
@@ -689,23 +688,23 @@ its label in the bottom bar.")
   (replace-regexp-in-string "[&\"<>]" (lambda (c) (pcase c ("&" "&amp;") ("\"" "&quot;") ("<" "&lt;") (_ "&gt;"))) text t t))
 
 (defun site--meta (title description url image &optional type)
-  "The tags a link preview reads."
-  (let ((image (site--url image)))
+  "The tags a link preview reads.  With no IMAGE (nil), it is words only."
+  (let ((image (and image (site--url image))))
     (mapconcat
      #'identity
-     (list (format "<meta name=\"description\" content=\"%s\">" (site--attr description))
-           (format "<link rel=\"canonical\" href=\"%s\">" url)
-           (format "<meta property=\"og:site_name\" content=\"%s\">" site-name)
-           (format "<meta property=\"og:type\" content=\"%s\">" (or type "website"))
-           (format "<meta property=\"og:title\" content=\"%s\">" (site--attr title))
-           (format "<meta property=\"og:description\" content=\"%s\">" (site--attr description))
-           (format "<meta property=\"og:url\" content=\"%s\">" url)
-           (format "<meta property=\"og:image\" content=\"%s\">" image)
-           (format "<meta property=\"og:image:alt\" content=\"%s\">" (site--attr title))
-           "<meta name=\"twitter:card\" content=\"summary_large_image\">"
-           (format "<meta name=\"twitter:title\" content=\"%s\">" (site--attr title))
-           (format "<meta name=\"twitter:description\" content=\"%s\">" (site--attr description))
-           (format "<meta name=\"twitter:image\" content=\"%s\">" image))
+     (delq nil (list (format "<meta name=\"description\" content=\"%s\">" (site--attr description))
+                     (format "<link rel=\"canonical\" href=\"%s\">" url)
+                     (format "<meta property=\"og:site_name\" content=\"%s\">" site-name)
+                     (format "<meta property=\"og:type\" content=\"%s\">" (or type "website"))
+                     (format "<meta property=\"og:title\" content=\"%s\">" (site--attr title))
+                     (format "<meta property=\"og:description\" content=\"%s\">" (site--attr description))
+                     (format "<meta property=\"og:url\" content=\"%s\">" url)
+                     (and image (format "<meta property=\"og:image\" content=\"%s\">" image))
+                     (and image (format "<meta property=\"og:image:alt\" content=\"%s\">" (site--attr title)))
+                     (format "<meta name=\"twitter:card\" content=\"%s\">" (if image "summary_large_image" "summary"))
+                     (format "<meta name=\"twitter:title\" content=\"%s\">" (site--attr title))
+                     (format "<meta name=\"twitter:description\" content=\"%s\">" (site--attr description))
+                     (and image (format "<meta name=\"twitter:image\" content=\"%s\">" image))))
      "\n")))
 
 (defun site--fallback (views)
@@ -718,7 +717,7 @@ its label in the bottom bar.")
     (list (concat route "/" (alist-get 'slug entry))
           (site--plain-title (alist-get 'title entry))
           (if (string-empty-p excerpt) fallback excerpt)
-          (or (alist-get 'image entry) (alist-get 'poster entry) site-share-image) "article")))
+          (or (alist-get 'image entry) (alist-get 'poster entry)) "article")))
 
 (defun site--draft-pages (views collections)
   "The drafts' pages, as `site--share-pages' lists pages: not in the sitemap."
@@ -746,13 +745,13 @@ page, its preview naming ADDRESS, and not in the sitemap."
                           (cond ((not (string-empty-p described)) described)
                                 ((not (string-empty-p summary)) summary)
                                 (t fallback))
-                          (if (string-empty-p (alist-get 'image v)) site-share-image (alist-get 'image v))
+                          (if (string-empty-p (alist-get 'image v)) nil (alist-get 'image v))
                           "website")
                     (let (products (start 0))
                       (while (string-match "<article class=\"product\" id=\"product-\\([^\"]+\\)\"\\([^>]*\\)>\\(\\(?:.\\|\n\\)*?\\)</article>" html start)
                         (let* ((pid (match-string 1 html)) (attrs (match-string 2 html)) (body (match-string 3 html))
                                (next (match-end 0))
-                               (picture (if (string-match "data-share-image=\"\\([^\"]+\\)\"" attrs) (match-string 1 attrs) site-share-image)))
+                               (picture (if (string-match "data-share-image=\"\\([^\"]+\\)\"" attrs) (match-string 1 attrs) nil)))
                           (setq start next)
                           (let ((page (list (concat id "/" pid)
                                             (site--plain-title (if (string-match "<h3>\\(\\(?:.\\|\n\\)*?\\)</h3>" body) (match-string 1 body) pid))
@@ -763,7 +762,7 @@ page, its preview naming ADDRESS, and not in the sitemap."
                       (nreverse products)))))))
       views)
      ;; The sitemap, which src/app.ts draws.
-     (list (list "sitemap" "Sitemap" site-sitemap-description site-share-image "website"))
+     (list (list "sitemap" "Sitemap" site-sitemap-description nil "website"))
      ;; Collections, the later pages of their listings, and their entries.
      (mapcan
       (lambda (c)
@@ -772,7 +771,7 @@ page, its preview naming ADDRESS, and not in the sitemap."
                (description (cond ((not (string-empty-p (alist-get 'description col))) (alist-get 'description col))
                                   ((not (string-empty-p intro)) intro)
                                   (t fallback)))
-               (image (if (string-empty-p (alist-get 'image col)) site-share-image (alist-get 'image col)))
+               (image (if (string-empty-p (alist-get 'image col)) nil (alist-get 'image col)))
                (pages (max 1 (ceiling (length (alist-get 'entries col)) (float (alist-get 'perPage col))))))
           (append
            (list (list route title description image "website"))
@@ -985,7 +984,7 @@ and the same page at every view's address under build/."
                 ;; index.org's style): from every page's address, relative URLs start at
                 ;; the site root.
                 (template (replace-regexp-in-string "<meta charset=\"utf-8\" />\n" "\\&<base href=\"/\">\n" export t))
-                (home-tags (site--meta site-name home site-url site-share-image)))
+                (home-tags (site--meta site-name home site-url nil)))
            (when (equal template export)
              (error "site: no <meta charset> in the exported page to put <base> after"))
            (site--write (site--out "index.html") (site--page template site-name home-tags ""))
