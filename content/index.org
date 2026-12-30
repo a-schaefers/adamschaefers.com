@@ -69,6 +69,26 @@
 
 -----
 
+# One post, shown off like a poster: its picture, title and description, all one link.
+** Featured :view:
+:PROPERTIES:
+:CUSTOM_ID: featured
+:END:
+
+#+BEGIN_EXPORT html
+<a class="feature" href="/blog/2026-10-13-a-week-on-the-farm/">
+<img src="https://media.adamschaefers.com/farming.jpg" width="720" height="1280" alt="A hand-painted sign at the farm that says WILD!">
+<span class="feature-words">
+<span class="feature-kicker">From the blog</span>
+<span class="feature-title">A week on the farm with Dylan&nbsp;Araps</span>
+<span class="feature-text">An old friend from KISS Linux took up farming in Greece, so I went to see it.</span>
+<span class="feature-go">Read the story →</span>
+</span>
+</a>
+#+END_EXPORT
+
+-----
+
 # DESCRIPTION is also the home page's link preview, and that of any page without its own.
 ** About :view:
 :PROPERTIES:
@@ -90,9 +110,28 @@ Guiding organizations into the age of AI.
 From the Pacific Northwest, by way of Hawaiʻi. \\
 Currently based in New Mexico, USA.
 
-Founder of [[https://schaefersgroup.com][Schaefers Group]].
-
 @@html:<a href="/inquiries/">Write to me</a>@@.
+
+#+HTML: <h3 class="founded-title">Founder of</h3>
+
+# One that isn't up yet is bold and says (coming soon). When it is, make it a link like the others.
+#+ATTR_HTML: :class founded
+- [[https://enchant.games][Enchant.games]] \\
+  Land of Enchantment Games, an independent game studio
+- [[https://heartlandmetalindustries.com][HeartlandMetalIndustries.com]] \\
+  Metal things for the garden, the grill and the garage
+- [[https://americanpaperbacks.com][AmericanPaperbacks.com]] \\
+  A subdivision of Lérins Press specializing in early American writing
+- [[https://lerinspress.com][LerinsPress.com]] \\
+  The publishing arm of Mere Catholicity
+- *MeerChristian.com | Meer.faith* (coming soon) \\
+  Ecumenical Christian social media and dating platform for the web, iOS and Android, with MeerAI and the MereCatholicity.com research library built in
+- *MeerAI.app* (coming soon) \\
+  Ecumenical alternative to Magisterium.ai
+- *MeerWord.app* (coming soon) \\
+  Ecumenical alternative to Logos and Verbum Bible software, written in Rust, with MeerAI integration
+- [[https://merecatholicity.com][MereCatholicity.com]] \\
+  Online ecumenical Christian research library
 
 -----
 
@@ -157,20 +196,31 @@ Michael Jordan tried baseball. Then he went back to basketball and won three mor
 
 -----
 
-** Projects :view:
+** Latest :view:
 :PROPERTIES:
-:CUSTOM_ID: projects
-:DESCRIPTION: The Pineroot Network and WorkbenchAI, then EaaLM, Emacs packages, a Linux distro and other things I've made.
+:CUSTOM_ID: quest-log
 :END:
 
 AI agents are a workforce. Somebody has to plan their work, set their limits and check what comes back, and that's leadership before it's programming. The people doing the work should also own what it runs on. I'm building for both.
 
+# The best work: this list is also at the top of Projects, which includes it by its name.
+#+NAME: best-work
 - *The Pineroot Network* \\
   A private, peer-to-peer digital commonwealth where your identity lives on your own hardware.
   @@html:<span class="links">@@[[https://pineroot.net][pineroot.net]] [[https://github.com/The-Pineroot-Network/digital-commonwealth][GitHub]]@@html:</span>@@
 - *WorkbenchAI* \\
   AI harness plugin. It turns your coding agent into an orchestrated creative studio. The lead agent plans, reviews and makes images, audio and video while subagents, on your GPU or an API, write, test and run the work. Works with Claude Code, OpenCode and Antigravity.
   @@html:<span class="links">@@[[https://github.com/a-schaefers/workbench][GitHub]]@@html:</span>@@
+
+-----
+
+** Projects :view:
+:PROPERTIES:
+:CUSTOM_ID: projects
+:DESCRIPTION: The Pineroot Network and WorkbenchAI, then EaaLM, Emacs packages, a Linux distro and other things I've made.
+:END:
+
+#+INCLUDE: "content/index.org::best-work" :only-contents t
 
 #+HTML: <h3 class="founded-title">More projects</h3>
 

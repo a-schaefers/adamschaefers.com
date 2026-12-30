@@ -146,6 +146,12 @@
   .hello-profile { @apply block h-auto w-full; }
   #text-about > .profile-zoom ~ p { @apply mt-0 mb-6 text-[1.35rem] leading-[1.5] text-pretty; }
   .founded-title { @apply clear-both m-0 pt-10 pb-6 text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
+  .founded { @apply m-0 grid list-none grid-cols-2 gap-x-10 p-0 text-[1rem] leading-[1.5] text-dust narrow:grid-cols-1; }
+  .founded > li { @apply border-t border-t-ridge pt-5 pb-6; }
+  .founded > li > a { @apply text-[1.1rem] font-semibold; }
+  .founded > li > a::after { content: "\2197" / ""; @apply ml-1 inline-block text-[.8em]; }
+  .founded > li > b { @apply text-[1.1rem] text-sand; }
+  .founded > li > br { @apply mb-1 block content-['']; }
   .photo-dialog { @apply max-h-none max-w-none cursor-zoom-out touch-pinch-zoom overflow-visible border-0 bg-transparent p-0; }
   .photo-dialog:focus { @apply outline-none; }
   .photo-dialog img { @apply block h-auto max-h-[86vh] w-auto max-w-[min(86vw,640px)] shadow-[0_30px_80px_rgba(0,0,0,.18)] ring-1 ring-sand/15; }
@@ -198,31 +204,44 @@
   /* GitHub's logo and name, small, under the roles. */
   .github { @apply mt-3 inline-flex items-center gap-2 text-[1.05rem] font-medium text-sand no-underline hover:text-turq; }
   .github svg { @apply size-[1.4rem]; }
-  /* Story is a heading, not a title: the text face, teal and italic. */
-  #outline-container-story > h2, .words-title { @apply font-sans text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
+  /* Featured: one post on a strip wider than the column (1320px at most, as Kind words'
+     cards), its picture at the left, the words beside it. All of it is the link. */
+  #outline-container-featured > h2 { @apply absolute size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]; }
+  .feature { --wide: min(100vw - 3.5rem, 1320px); @apply mx-[calc(50%-var(--wide)/2)] grid phone:[--wide:calc(100vw-2.5rem)] min-h-[8.5rem] grid-cols-[22rem_minmax(0,1fr)] bg-band text-sand no-underline hover:text-sand narrow:grid-cols-[8.5rem_minmax(0,1fr)]; }
+  .feature img { @apply block h-0 min-h-full w-full object-cover object-[50%_15.5%]; }
+  .feature-words { @apply grid grid-cols-[minmax(0,1fr)_auto] content-center items-center gap-x-10 px-10 py-3 narrow:block narrow:px-4 narrow:py-4; }
+  .feature-words > :not(.feature-go) { @apply col-start-1 block; }
+  .feature-kicker { @apply text-[.95rem] font-medium text-turq italic; }
+  .feature-title { @apply font-mark text-[1.6rem] leading-[1.2] narrow:text-[1.25rem]; }
+  .feature-text { @apply text-[1rem] text-bone narrow:mt-1 narrow:text-[.9rem] narrow:leading-[1.4]; }
+  .feature-go { @apply col-start-2 row-span-3 row-start-1 bg-sand px-5 py-2 text-[1rem] font-medium whitespace-nowrap text-sky narrow:mt-2 narrow:inline-block narrow:px-3 narrow:py-1 narrow:text-[.9rem]; }
+  .feature:hover .feature-go { @apply bg-turq; }
+  /* Latest is a heading, not a title: the text face, teal and italic. */
+  :is(#outline-container-quest-log, #outline-container-story) > h2, .words-title { @apply font-sans text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
   /* Two columns of items under thin rules: the title black, the words gray, the links teal. */
-  #text-projects > ul { @apply m-0 grid list-none grid-cols-2 gap-x-10 p-0 narrow:grid-cols-1; }
-  /* Projects opens on what the first of them have in common. */
-  #text-projects > p { @apply m-0 mb-8 max-w-[44rem] text-[1.125rem] leading-[1.6] text-pretty; }
-  #text-projects > ul > li { @apply border-t border-t-ridge pt-6 pb-8 text-dust; }
+  :is(#text-quest-log, #text-projects > ul) { @apply m-0 grid list-none grid-cols-2 gap-x-10 p-0 narrow:grid-cols-1; }
+  /* Latest opens on what its projects have in common. Its list is also on Projects. */
+  #text-quest-log > p { @apply col-span-full m-0 mb-8 max-w-[44rem] text-[1.125rem] leading-[1.6] text-pretty; }
+  #text-quest-log > ul { @apply contents list-none; }
+  :is(#text-quest-log, #text-projects) > ul > li { @apply border-t border-t-ridge pt-6 pb-8 text-dust; }
   /* An odd one out takes the whole row. */
-  #text-projects > ul > li:last-child:nth-child(odd) { @apply col-span-full; }
-  #text-projects > ul > li > b:first-child { @apply text-[1.1rem] leading-[1.4] font-semibold text-sand; }
+  :is(#text-quest-log, #text-projects) > ul > li:last-child:nth-child(odd) { @apply col-span-full; }
+  :is(#text-quest-log, #text-projects) > ul > li > b:first-child { @apply text-[1.1rem] leading-[1.4] font-semibold text-sand; }
   /* The break after the title leaves a small gap. */
-  #text-projects > ul > li > br { @apply mb-1 block content-['']; }
+  :is(#text-quest-log, #text-projects) > ul > li > br { @apply mb-1 block content-['']; }
   /* Where a project lives: its own line of links, each named by its address, the arrow for
      a site that opens in a new tab. */
   .links { @apply mt-3 flex flex-wrap gap-x-5 gap-y-1 font-medium; }
   .links a { @apply py-0.5; }
   .links a::after { content: "\2197" / ""; @apply ml-1 inline-block text-[.85em]; }
 
-  /* Story: the whole of it at the left, one job closer up at the right, as wide as Projects' two. */
+  /* Story: the whole of it at the left, one job closer up at the right, as wide as Latest's two. */
   #text-story { @apply grid grid-cols-2 gap-x-10 text-[1.125rem] leading-[1.6] phone:grid-cols-1 phone:gap-y-8; }
   #text-story > * { @apply m-0 border-0 border-t border-solid border-ridge pt-5; }
   #text-story .aside h3 { @apply m-0 mb-1 text-[1.125rem] font-semibold text-sand not-first:mt-6; }
   #text-story .aside p { @apply m-0 mb-3 text-[1rem] text-dust last:mb-0; }
 
-  /* Kind words (src/words.ts): one card at a time, wider than the column (1320px at most), the
+  /* Kind words (src/words.ts): one card at a time, as wide as the featured post's strip, the
      person at the left and the quotation running across. An arrow stands on each edge (a
      phone has the swipe and the dots). */
   html, body { @apply overflow-x-clip; } /* 100vw counts the scrollbar */
