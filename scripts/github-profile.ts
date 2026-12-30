@@ -3,20 +3,14 @@
 //
 //   node scripts/github-profile.ts [README.md]     (without a file: to the terminal)
 //
-// What differs, since people come to GitHub for code: every project links its repository, the
-// companies' too (CODE), and the photo is left out (GitHub shows the account's own beside it). A section or a repository gone missing is an error, never a
+// What differs, since people come to GitHub for code: every project links its repository,
+// and the photo is left out (GitHub shows the account's own beside it). A section or a repository gone missing is an error, never a
 // shorter page. The profile repository's own workflow runs this on what master has.
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const SITE = 'https://adamschaefers.com';
-// The public code behind the companies in Founder of, which the site doesn't link.
-const CODE: Record<string, string> = {
-    'https://enchant.games': 'https://github.com/LandOfEnchantment/enchant.games',
-    'https://heartlandmetalindustries.com': 'https://github.com/a-schaefers/heartlandmetalindustries.com',
-    'https://merecatholicity.com': 'https://github.com/merecatholicity/merecatholicity.com',
-};
 const isCode = (url: string) => url.startsWith('https://github.com/');
 
 // The body of the section with this CUSTOM_ID: no heading, properties, comments or HTML blocks.
@@ -54,7 +48,7 @@ function items(body: string): Item[] {
         return {
             title: m[2] ?? m[3], note: m[4] ?? '', text,
             site: m[1] ?? urls.find(u => !isCode(u)),
-            repo: m[1] ? CODE[m[1]] : urls.find(isCode),
+            repo: urls.find(isCode),
         };
     });
 }
@@ -72,20 +66,15 @@ export function profile(org: string): string {
     if (!roles.length) throw new Error('index.org has no roles');
     const title = org.match(/^\*\* (.+?) :view:\n:PROPERTIES:\n:CUSTOM_ID: tagline\n/m)?.[1];
     if (!title) throw new Error('index.org has no section tagline');
-    const [about, founded] = section(org, 'about').split(/^#\+HTML: <h3 class="founded-title">Founder of<\/h3>\n/m);
-    if (!founded) throw new Error('index.org has no Founder of');
-    const companies = items(founded);
-    for (const site of Object.keys(CODE)) {
-        if (!companies.some(c => c.site === site)) throw new Error(`Founder of has no ${site}: see CODE`);
-    }
+    const [best, more] = section(org, 'projects').split(/^#\+HTML: <h3 class="founded-title">More projects<\/h3>\n/m);
+    if (!more) throw new Error('index.org has no More projects');
     const blocks = [
         `## ${title}`,
         roles.join(' · '),
-        '### About', inline(about),
-        '### Founder of', companies.map(entry).join('\n'),
+        '### About', inline(section(org, 'about')),
         '### Story', inline(section(org, 'story').replace(/^#\+(BEGIN|END)_aside\n/gm, '').replace(/^#\+HTML: <h3>(.*)<\/h3>$/gm, '**$1**')),
-        '### Latest', inline(section(org, 'quest-log').split(/^- /m)[0]), items(section(org, 'quest-log')).map(entry).join('\n'),
-        '### More projects', items(section(org, 'projects')).map(line).join('\n'),
+        '### Projects', inline(best.split(/^- /m)[0]), items(best).map(entry).join('\n'),
+        '### More projects', items(more).map(line).join('\n'),
     ];
     return `<!-- Written by scripts/github-profile.ts in a-schaefers/adamschaefers.com from the site's own words. Edit content/index.org there. -->\n\n${blocks.join('\n\n')}\n`;
 }

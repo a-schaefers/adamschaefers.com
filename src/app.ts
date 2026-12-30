@@ -62,7 +62,7 @@ const collections = data.collections;
 // label and icon; the labels come here in #site-data): the route each opens and what it
 // shows (index.org sections by CUSTOM_ID, or a collection by name).
 const SHOWS: Omit<View, 'label'>[] = [
-    { route: 'about', sections: ['tagline', 'featured', 'about', 'kind-words', 'story', 'quest-log'] },
+    { route: 'about', sections: ['tagline', 'about', 'kind-words', 'story'] },
     { route: 'projects', sections: ['projects'] },
     { route: 'blog', collection: 'blog' },
     { route: 'off-the-clock', collection: 'off-the-clock' },
