@@ -45,7 +45,7 @@ function items(body: string): Item[] {
     return body.split(/^- /m).slice(1).map(raw => {
         const [head, ...lines] = raw.trim().split('\n').map(l => l.trim());
         const links = lines.filter(l => l.startsWith('@@html:<span class="links">')).join(' ');
-        const text = inline(lines.filter(l => !l.startsWith('@@html:<span')).join(' '));
+        const text = inline(lines.filter(l => !l.startsWith('@@html:<span')).join(' ').replace(/ \\\\ /g, '<br>'));
         const m = head.match(/^(?:\[\[([^\]]+)\]\[([^\]]+)\]\]|\*(.+?)\*)\s*(\(.*\))?\s*\\\\$/);
         if (!m || !text) throw new Error(`index.org: can't read the item "${head}"`);
         const urls = [...links.matchAll(/\[\[([^\]]+)\]/g)].map(u => u[1]);

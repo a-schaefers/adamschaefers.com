@@ -116,7 +116,8 @@ Currently based in New Mexico, USA.
 
 #+ATTR_HTML: :class founded
 - [[https://schaefersgroup.com][SchaefersGroup.com]] \\
-  Schaefers Group, an independent firm in metalwork, publishing, software, games and IT
+  An independent firm \\
+  Metalwork · Publishing · Software · Games
 
 -----
 
