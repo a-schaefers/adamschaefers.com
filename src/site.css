@@ -148,6 +148,7 @@
   .founded-title { @apply clear-both m-0 pt-10 pb-6 text-[1.55rem] leading-[1.25] font-medium text-turq italic; }
   .founded { @apply m-0 grid list-none grid-cols-2 gap-x-10 p-0 text-[1rem] leading-[1.5] text-dust narrow:grid-cols-1; }
   .founded > li { @apply border-t border-t-ridge pt-5 pb-6; }
+  .founded > li:last-child:nth-child(odd) { @apply col-span-full; }
   .founded > li > a { @apply text-[1.1rem] font-semibold; }
   .founded > li > a::after { content: "\2197" / ""; @apply ml-1 inline-block text-[.8em]; }
   .founded > li > b { @apply text-[1.1rem] text-sand; }

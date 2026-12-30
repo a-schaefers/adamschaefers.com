@@ -26,5 +26,5 @@ test('a section gone missing is an error, not a shorter page', () => {
     for (const id of ['tagline', 'about', 'story', 'quest-log', 'projects']) {
         assert.throws(() => profile(org.replace(`:CUSTOM_ID: ${id}\n`, ':CUSTOM_ID: gone\n')), new RegExp(id));
     }
-    assert.throws(() => profile(org.replace('[[https://enchant.games]', '[[https://example.com]')), /enchant\.games/);
+    assert.throws(() => profile(org.replace('[[https://schaefersgroup.com]', '[[https://example.com]')), /schaefersgroup\.com/);
 });

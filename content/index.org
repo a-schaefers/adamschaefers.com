@@ -114,24 +114,9 @@ Currently based in New Mexico, USA.
 
 #+HTML: <h3 class="founded-title">Founder of</h3>
 
-# One that isn't up yet is bold and says (coming soon). When it is, make it a link like the others.
 #+ATTR_HTML: :class founded
-- [[https://enchant.games][Enchant.games]] \\
-  Land of Enchantment Games, an independent game studio
-- [[https://heartlandmetalindustries.com][HeartlandMetalIndustries.com]] \\
-  Metal things for the garden, the grill and the garage
-- [[https://americanpaperbacks.com][AmericanPaperbacks.com]] \\
-  A subdivision of Lérins Press specializing in early American writing
-- [[https://lerinspress.com][LerinsPress.com]] \\
-  The publishing arm of Mere Catholicity
-- *MeerChristian.com | Meer.faith* (coming soon) \\
-  Ecumenical Christian social media and dating platform for the web, iOS and Android, with MeerAI and the MereCatholicity.com research library built in
-- *MeerAI.app* (coming soon) \\
-  Ecumenical alternative to Magisterium.ai
-- *MeerWord.app* (coming soon) \\
-  Ecumenical alternative to Logos and Verbum Bible software, written in Rust, with MeerAI integration
-- [[https://merecatholicity.com][MereCatholicity.com]] \\
-  Online ecumenical Christian research library
+- [[https://schaefersgroup.com][SchaefersGroup.com]] \\
+  Schaefers Group, an independent firm in metalwork, publishing, software, games and IT
 
 -----
 
