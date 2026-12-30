@@ -13,9 +13,7 @@ import { pathToFileURL } from 'node:url';
 const SITE = 'https://adamschaefers.com';
 // The public code behind the companies in Founder of, which the site doesn't link.
 const CODE: Record<string, string> = {
-    'https://enchant.games': 'https://github.com/LandOfEnchantment/enchant.games',
-    'https://heartlandmetalindustries.com': 'https://github.com/a-schaefers/heartlandmetalindustries.com',
-    'https://merecatholicity.com': 'https://github.com/merecatholicity/merecatholicity.com',
+    'https://schaefersgroup.com': 'https://github.com/a-schaefers/schaefersgroup.com',
 };
 const isCode = (url: string) => url.startsWith('https://github.com/');
 
