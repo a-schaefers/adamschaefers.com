@@ -105,10 +105,9 @@
 </dialog>
 #+END_EXPORT
 
-Guiding organizations into the age of AI and building infrastructure and tools for agents.
+Hey, I'm Adam. I work on guiding organizations into the age of AI and building infrastructure and tools for agents.
 
-From the Pacific Northwest, by way of Hawaiʻi. \\
-Currently based in New Mexico, USA.
+I'm originally from the Pacific Northwest, but I'm currently based in New Mexico, USA, by way of Hawaiʻi.
 
 I am passionate about books. If you'd like a free book, @@html:<a href="/inquiries/">send me an email</a>@@ with your address. I am trying to do this in honor of the memory of [[https://www.uk.om.org/about-george-verwer][George Verwer]], the founder of Operation Mobilization.
 
