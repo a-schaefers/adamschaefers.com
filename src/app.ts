@@ -62,7 +62,7 @@ const collections = data.collections;
 // label and icon; the labels come here in #site-data): the route each opens and what it
 // shows (index.org sections by CUSTOM_ID, or a collection by name).
 const SHOWS: Omit<View, 'label'>[] = [
-    { route: 'about', sections: ['tagline', 'featured', 'about', 'kind-words', 'story', 'quest-log'] },
+    { route: 'about', sections: ['tagline', 'featured', 'about', 'kind-words', 'story', 'quest-log', 'free-books'] },
     { route: 'projects', sections: ['projects'] },
     { route: 'blog', collection: 'blog' },
     { route: 'off-the-clock', collection: 'off-the-clock' },
@@ -88,7 +88,7 @@ const pageCount = (c: Collection) => Math.max(1, Math.ceil(c.entries.length / c.
 // The view a route names ('store', 'blog/2', 'blog/<entry slug>', '' for the home page), or
 // null when it names none (an entry since removed among them).
 function parse(route: string): Route | null {
-    if (!route || ['tagline', 'featured', 'quest-log', 'kind-words', 'story'].includes(route)) return { tab: DEFAULT };
+    if (!route || ['tagline', 'featured', 'quest-log', 'kind-words', 'story', 'free-books'].includes(route)) return { tab: DEFAULT };
     if (route === 'slop-shelf') return { tab: 'projects' }; // its old name
     if (route === 'sitemap') return { tab: 'sitemap' };
     const [name, rest] = route.split(/\/(.*)/s);

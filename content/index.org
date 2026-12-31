@@ -201,6 +201,26 @@ AI agents are a workforce. Somebody has to plan their work, set their limits and
 
 -----
 
+# The newest offer, in the Featured style, after Latest.
+** Free books :view:
+:PROPERTIES:
+:CUSTOM_ID: free-books
+:END:
+
+#+BEGIN_EXPORT html
+<a class="feature" href="/blog/2026-12-31-free-books-in-memory-of-george-verwer/">
+<img src="images/george-verwer.jpg" width="900" height="559" alt="George Verwer speaking, holding a large inflatable globe">
+<span class="feature-words">
+<span class="feature-kicker">From the blog</span>
+<span class="feature-title">Free books, in memory of George&nbsp;Verwer</span>
+<span class="feature-text">If you'd like a free book, send me an email with your address.</span>
+<span class="feature-go">Read the story →</span>
+</span>
+</a>
+#+END_EXPORT
+
+-----
+
 ** Projects :view:
 :PROPERTIES:
 :CUSTOM_ID: projects
