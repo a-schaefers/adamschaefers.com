@@ -219,7 +219,7 @@ const entry = (route: string, e: Entry) => e.video ? html`
         <h3 class="mx-0 mt-[.1rem] mb-[.35rem] text-[1.1rem] leading-[1.4] font-semibold"><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h3>
         ${unsafeHTML(e.excerpt)}
     </li>` : html`
-    <li class="entry flow-root border-t border-t-ridge py-7 [&_p]:m-0 [&_p]:text-dust">
+    <li class="entry flow-root border-t border-t-ridge py-rule [&_p]:m-0 [&_p]:text-dust">
         ${thumb(e) ? html`<a class="float-right mb-2 ml-6 w-32 narrow:w-24" href=${address(route, e.slug)} tabindex="-1" aria-hidden="true"><img class="block aspect-[4/5] w-full bg-mesa object-cover" src=${thumb(e)} alt="" loading="lazy"></a>` : nothing}
         ${dated(e, 'text-[.85rem]')}
         <h3 class="mx-0 mt-1 mb-1 text-[1.1rem] leading-[1.4] font-semibold"><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h3>
