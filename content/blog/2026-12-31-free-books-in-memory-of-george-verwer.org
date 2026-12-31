@@ -1,4 +1,5 @@
 #+TITLE: Free books, in memory of George Verwer
+#+FEATURED: images/george-verwer.jpg
 
 I am passionate about books. If you'd like a free book, @@html:<a href="/inquiries/">send me an email</a>@@ with your address. I am trying to do this in honor of the memory of [[https://www.uk.om.org/about-george-verwer][George Verwer]], the founder of Operation Mobilization.
 
