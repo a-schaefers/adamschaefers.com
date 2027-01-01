@@ -1,7 +1,7 @@
 #+TITLE: Free books, in memory of George Verwer
 #+FEATURED: images/george-verwer.jpg
 
-I am passionate about books. If you'd like a free copy of The Pursuit of God by A.W. Tozer, @@html:<a href="/inquiries/">send me an email</a>@@ with your address. I am trying to do this in honor of the memory of [[https://www.uk.om.org/about-george-verwer][George Verwer]], the founder of Operation Mobilization.
+I am passionate about books. If you'd like a free copy of The Pursuit of God by A.W. Tozer, @@html:<a href="/inquiries/">send me an email</a>@@ with your address. I am doing this in honor of the memory of [[https://www.uk.om.org/about-george-verwer][George Verwer]], the founder of Operation Mobilization.
 
 When I was in high school I had the joy of meeting George Verwer after he had spoken at my childhood church. My father invited him over, and he and his host, John Perky, came by the house in Coos Bay, Oregon. I remember how excited my parents were to meet him, talk about Operation Mobilization and his ministry, and ask him for prayers for our family and my parents' goals.
 
