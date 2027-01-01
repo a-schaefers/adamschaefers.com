@@ -1,7 +1,7 @@
 #+TITLE: Free books, in memory of George Verwer
 #+FEATURED: images/george-verwer.jpg
 
-I am passionate about books. If you'd like a free book, @@html:<a href="/inquiries/">send me an email</a>@@ with your address. I am trying to do this in honor of the memory of [[https://www.uk.om.org/about-george-verwer][George Verwer]], the founder of Operation Mobilization.
+I am passionate about books. If you'd like a free copy of The Pursuit of God by A.W. Tozer, @@html:<a href="/inquiries/">send me an email</a>@@ with your address. I am trying to do this in honor of the memory of [[https://www.uk.om.org/about-george-verwer][George Verwer]], the founder of Operation Mobilization.
 
 When I was in high school I had the joy of meeting George Verwer after he had spoken at my childhood church. My father invited him over, and he and his host, John Perky, came by the house in Coos Bay, Oregon. I remember how excited my parents were to meet him, talk about Operation Mobilization and his ministry, and ask him for prayers for our family and my parents' goals.
 
@@ -22,11 +22,15 @@ I remember Verwer would call himself a New Jersey loudmouth. He always wore the 
 
 He was really a likeable guy, popular in public but humble in person. He would treat you like an important person if you were in front of him in that moment. I'm sure he had his days, but I remember feeling like he must have thought everybody he ran into was for a reason, and there must be a greater purpose behind it. And I always have appreciated people like that.
 
+Verwer loved books, and he gave them away his whole life. Anyone who emailed him could get a book, that was his deal. He even sent me one when I was younger.
+
+And the author Verwer loved was A.W. Tozer. Verwer went to Moody Bible Institute in Chicago and met his wife there, and later he would always talk about Tozer, a pastor he called a prophet, and he would recommend his books so highly.
+
 [[file:blog/the-pursuit-of-god.jpg]]
 
-For that reason, this year, anyone who asks, as long as I'm able, I intend to send you a copy of [[https://lerinspress.com/titles/the-pursuit-of-god-journaling-edition/][The Pursuit of God]].
+So this year I want to do what Verwer did, and give away a book by the author he loved. Anyone who asks, as long as I'm able, I intend to send you a copy of Tozer's [[https://lerinspress.com/titles/the-pursuit-of-god-journaling-edition/][The Pursuit of God]].
 
-George Verwer went to Moody Bible Institute in Chicago and met his wife there, and later he would always talk about a pastor he called a prophet, named A.W. Tozer, and he would recommend his books so highly. The book impacted me as a young man. And so at Lérins Press it was one of the first books I wanted to get into print. But not just any print with generic annotations yada yada. I took a lot of time getting it printed in an old school marble covered look, in workbook 8.5x11 inch format with ruled margins and pages, and old pictures of Chicago on the chapter openings.
+The Pursuit of God impacted me as a young man. And so at Lérins Press it was one of the first books I wanted to get into print. But not just any print with generic annotations yada yada. I took a lot of time getting it printed in an old school marble covered look, in workbook 8.5x11 inch format with ruled margins and pages, and old pictures of Chicago on the chapter openings.
 
 #+ATTR_HTML: :class wide
 [[file:blog/pursuit-of-god-spread-2.webp]]
@@ -38,6 +42,6 @@ Tozer never was much a fan of modernity and neither am I. Over the years, he has
 #+ATTR_HTML: :class wide
 [[file:blog/pursuit-of-god-spread.webp]]
 
-If you want a book, @@html:<a href="/inquiries/">send me an email</a>@@.
+If you want a copy of The Pursuit of God, @@html:<a href="/inquiries/">send me an email</a>@@.
 
 So, tomorrow is the first day of the new year, Jan 1, 2027, and I'm saying it now, and putting it on the line, offer stands, come get your book. Happy New Year. May God bless.
